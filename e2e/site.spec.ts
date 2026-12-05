@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const ROUTES = [
   { path: '', heading: 'Crypto Classroom' },
@@ -18,6 +18,20 @@ const ROUTES = [
 
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 const expectedScheme = (projectName: string) => (projectName.endsWith('dark') ? 'dark' : 'light');
+
+/** Scripted focus on <main> must still show a 3px theme ring. */
+async function expectVisibleFocusRing(target: Locator) {
+  await expect(target).toBeFocused();
+  const outline = await target.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { width: style.outlineWidth, style: style.outlineStyle, color: style.outlineColor };
+  });
+  expect(outline.style, 'focus ring style').not.toBe('none');
+  expect(parseFloat(outline.width), 'focus ring width').toBeGreaterThanOrEqual(3);
+  // Matches --color-focus in src/styles/theme.css.
+  const dark = await target.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  expect(outline.color).toBe(dark ? 'rgb(143, 182, 255)' : 'rgb(11, 87, 208)');
+}
 
 /** Track every page error, console error, and network request origin. */
 function watch(page: Page) {
@@ -102,7 +116,7 @@ test.describe('navigation', () => {
         .click();
       await expect(page).toHaveURL(new RegExp(`/Crypto-Classroom/${route.path}$`));
       await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
-      await expect(page.getByRole('main')).toBeFocused();
+      await expectVisibleFocusRing(page.getByRole('main'));
     }
   });
 
@@ -135,7 +149,7 @@ test.describe('navigation', () => {
     await expect(skip).toBeFocused();
     await expect(skip).toBeVisible();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('main')).toBeFocused();
+    await expectVisibleFocusRing(page.getByRole('main'));
   });
 
   test('an unknown path shows the not-found page', async ({ page }) => {

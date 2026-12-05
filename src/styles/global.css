@@ -256,7 +256,14 @@ meter {
 .site-main {
   padding: 1.25rem 1rem 2rem;
   max-width: 48rem;
-  outline: none;
+}
+
+/* Scripted focus (the skip link, or a client-side navigation) does not match
+   :focus-visible in current browsers, so the skip and route target uses :focus
+   for a visible ring in both themes. */
+.site-main:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .site-footer {
@@ -404,5 +411,107 @@ meter {
   * {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Topic-page diagrams. The flow is a wrapping row on a wide screen and a
+   stack on a narrow one. Arrow labels for the unused direction are hidden, so
+   each step is announced once in the caption and shown once visually. */
+.diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.diagram figcaption {
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--color-text);
+}
+.diagram-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+}
+.diagram-card {
+  flex: 1 1 10rem;
+  max-width: 16rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+}
+.diagram-card-title {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+.diagram-card-body {
+  margin: 0;
+  color: var(--color-text);
+}
+.diagram-arrow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  min-width: 7rem;
+}
+.diagram-arrow-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.diagram-arrow-svg {
+  width: 4.5rem;
+  height: 1rem;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.diagram-arrow-down .diagram-arrow-svg {
+  width: 1rem;
+  height: 2.5rem;
+}
+
+/* Wide layout: hide the downward arrows. Narrow layout: stack the cards and
+   hide the sideways arrows. */
+.diagram-arrow-down {
+  display: none;
+}
+@media (max-width: 40rem) {
+  .diagram-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .diagram-card {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+  .diagram-arrow-right {
+    display: none;
+  }
+  .diagram-arrow-down {
+    display: flex;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-arrow-svg path {
+    stroke-dasharray: 6 6;
+    animation: diagram-flow 1.2s linear infinite;
+  }
+}
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -24;
   }
 }

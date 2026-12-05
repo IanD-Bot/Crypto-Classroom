@@ -72,6 +72,8 @@ Playwright builds the site in `e2e` mode into `dist-e2e/`, serves it on `http://
 
 The `e2e` build also contains a `/_gallery` page that shows every shared component and form control so tests can check them. It is included only in development and in the `e2e` build. The production build (`npm run build`) does not contain it, and `scripts/check-dist.mjs` enforces that.
 
+Task 2 adds `e2e/task-2.spec.ts`, which smokes the home page and `/how-encryption-works` in all four projects: it checks the illustrations, keyboard use of "Go deeper," citation links, axe, and that body text, the illustration, and the open disclosure meet WCAG AA contrast.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration
