@@ -55,6 +55,8 @@ describe('RSA-OAEP encrypt and decrypt', () => {
   it('rejects a message that is too long for the OAEP size bound', async () => {
     const keys = await generateRsaOaepKeyPair();
     const tooLong = 'a'.repeat(RSA_OAEP_MAX_MESSAGE_BYTES + 1);
-    await expect(encryptWithPublicKey(keys.publicKey, tooLong)).rejects.toBeInstanceOf(RsaOaepError);
+    await expect(encryptWithPublicKey(keys.publicKey, tooLong)).rejects.toBeInstanceOf(
+      RsaOaepError,
+    );
   });
 });

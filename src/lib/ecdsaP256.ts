@@ -18,11 +18,10 @@ export interface EcdsaKeyPair {
 }
 
 export async function generateEcdsaP256KeyPair(): Promise<EcdsaKeyPair> {
-  const pair = (await getSubtle().generateKey(
-    { name: 'ECDSA', namedCurve: ECDSA_CURVE },
-    true,
-    ['sign', 'verify'],
-  )) as CryptoKeyPair;
+  const pair = (await getSubtle().generateKey({ name: 'ECDSA', namedCurve: ECDSA_CURVE }, true, [
+    'sign',
+    'verify',
+  ])) as CryptoKeyPair;
   return { publicKey: pair.publicKey, privateKey: pair.privateKey };
 }
 
