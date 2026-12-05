@@ -147,6 +147,17 @@ test.describe('Task 3: Types, everyday uses, and the AES demo', () => {
         name: 'PKCS #5: Password-Based Cryptography Specification Version 2.1',
       }),
     ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc8018');
+    await expect(
+      sources.getByRole('link', {
+        name: 'The Transport Layer Security (TLS) Protocol Version 1.3',
+      }),
+    ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9846');
+    await expect(
+      sources.getByRole('link', { name: 'Password Storage Cheat Sheet' }),
+    ).toHaveAttribute(
+      'href',
+      'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
+    );
   });
 
   test('encrypt and decrypt round-trip, and a wrong password fails clearly', async ({ page }) => {

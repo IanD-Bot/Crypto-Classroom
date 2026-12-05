@@ -3,6 +3,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import {
   DEMO_PBKDF2_ITERATIONS,
   DecryptFailedError,
+  MAX_PBKDF2_ITERATIONS,
+  MIN_PBKDF2_ITERATIONS,
   PackedValueError,
   SALT_BYTES,
   IV_BYTES,
@@ -18,7 +20,7 @@ beforeAll(() => {
   }
 });
 
-const TEST_ITERATIONS = 10;
+const TEST_ITERATIONS = 1_000;
 const MESSAGE = 'Meet me at noon';
 const PASSWORD = 'correct-horse';
 
@@ -93,6 +95,15 @@ describe('password encrypt and decrypt', () => {
     await expect(decryptWithPassword(packed, '')).rejects.toBeInstanceOf(PackedValueError);
   });
 
+  it('refuses an iteration count outside 1,000 to 1,000,000 when encrypting', async () => {
+    await expect(
+      encryptWithPassword(MESSAGE, PASSWORD, { iterations: 10 }),
+    ).rejects.toBeInstanceOf(PackedValueError);
+    await expect(
+      encryptWithPassword(MESSAGE, PASSWORD, { iterations: 4_294_967_296 }),
+    ).rejects.toBeInstanceOf(PackedValueError);
+  });
+
   it('uses a new salt and nonce each time', async () => {
     const first = unpack(
       await encryptWithPassword(MESSAGE, PASSWORD, { iterations: TEST_ITERATIONS }),
@@ -103,5 +114,113 @@ describe('password encrypt and decrypt', () => {
     expect(first.salt).not.toEqual(second.salt);
     expect(first.iv).not.toEqual(second.iv);
     expect(first.ciphertext).not.toEqual(second.ciphertext);
+  });
+});
+
+
+describe('iteration count in the packed value', () => {
+  const salt = new Uint8Array(SALT_BYTES).map((_, i) => i + 1);
+  const iv = new Uint8Array(IV_BYTES).map((_, i) => i + 20);
+  const ciphertext = new Uint8Array(32).map((_, i) => i + 40);
+  const valid = pack({ iterations: MIN_PBKDF2_ITERATIONS, salt, iv, ciphertext });
+
+  function withIterations(field: string): string {
+    const fields = valid.split('.');
+    fields[1] = field;
+    return fields.join('.');
+  }
+
+  it('accepts the inclusive bounds 1,000 and 1,000,000', () => {
+    expect(unpack(withIterations('1000')).iterations).toBe(MIN_PBKDF2_ITERATIONS);
+    expect(unpack(withIterations('1000000')).iterations).toBe(MAX_PBKDF2_ITERATIONS);
+  });
+
+  it('rejects values below 1,000 and above 1,000,000 as PackedValueError', () => {
+    for (const field of ['1', '999', '1000001']) {
+      expect(() => unpack(withIterations(field))).toThrow(PackedValueError);
+      expect(() => unpack(withIterations(field))).toThrow(
+        'The iteration count must be a whole number from 1,000 to 1,000,000.',
+      );
+    }
+  });
+
+  it('rejects 2^32 and other values that would overflow Web Crypto', async () => {
+    for (const field of ['4294967296', '4294967295', '9007199254740993', '99999999999999999999']) {
+      expect(() => unpack(withIterations(field))).toThrow(PackedValueError);
+      await expect(decryptWithPassword(withIterations(field), PASSWORD)).rejects.toBeInstanceOf(
+        PackedValueError,
+      );
+      await expect(decryptWithPassword(withIterations(field), PASSWORD)).rejects.not.toBeInstanceOf(
+        TypeError,
+      );
+    }
+  });
+
+  it('rejects each non-canonical iteration form', () => {
+    const rejected = [
+      '1e5',
+      '0x186a0',
+      '+100000',
+      ' 100000',
+      '100000 ',
+      '0100000',
+      '0b11000011010100000',
+    ];
+    for (const field of rejected) {
+      expect(() => unpack(withIterations(field)), field).toThrow(PackedValueError);
+      expect(() => unpack(withIterations(field)), field).toThrow(
+        'The iteration count must be a whole number from 1,000 to 1,000,000.',
+      );
+    }
+  });
+});
+
+describe('canonical packed-value encoding', () => {
+  const salt = new Uint8Array(SALT_BYTES).map((_, i) => i + 1);
+  const iv = new Uint8Array(IV_BYTES).map((_, i) => i + 20);
+  const ciphertext = new Uint8Array(32).map((_, i) => i + 40);
+  const valid = pack({ iterations: MIN_PBKDF2_ITERATIONS, salt, iv, ciphertext });
+
+  it('rejects leading or trailing whitespace on the packed value', () => {
+    expect(() => unpack(` ${valid}`)).toThrow(PackedValueError);
+    expect(() => unpack(`${valid} `)).toThrow(PackedValueError);
+    expect(() => unpack(`\n${valid}`)).toThrow(PackedValueError);
+  });
+
+  it('rejects whitespace inside a Base64 field', () => {
+    const fields = valid.split('.');
+    const cipher = fields[4] ?? '';
+    fields[4] = `${cipher.slice(0, 4)} ${cipher.slice(4)}`;
+    expect(() => unpack(fields.join('.'))).toThrow(PackedValueError);
+  });
+
+  it('rejects unpadded or non-canonical Base64', () => {
+    const fields = valid.split('.');
+    const saltField = fields[1 + 1] ?? '';
+    expect(saltField.endsWith('==') || saltField.endsWith('=') || saltField.length % 4 === 0).toBe(
+      true,
+    );
+    const stripped = saltField.replace(/=+$/, '');
+    expect(stripped).not.toBe(saltField);
+    fields[2] = stripped;
+    expect(() => unpack(fields.join('.'))).toThrow(PackedValueError);
+
+    const urlSafe = valid.split('.');
+    urlSafe[2] = (urlSafe[2] ?? '').replaceAll('+', '-').replaceAll('/', '_');
+    if (urlSafe[2] !== valid.split('.')[2]) {
+      expect(() => unpack(urlSafe.join('.'))).toThrow(PackedValueError);
+    }
+  });
+});
+
+describe('password Unicode normalization', () => {
+  it('treats NFC and NFD forms of the same password as the same', async () => {
+    const nfc = '\u00e9'; // e acute
+    const nfd = 'e\u0301';
+    expect(nfc.normalize('NFC')).toBe(nfd.normalize('NFC'));
+    expect(nfc).not.toBe(nfd);
+    const packed = await encryptWithPassword(MESSAGE, nfd, { iterations: TEST_ITERATIONS });
+    expect(await decryptWithPassword(packed, nfc)).toBe(MESSAGE);
+    expect(await decryptWithPassword(packed, nfd)).toBe(MESSAGE);
   });
 });

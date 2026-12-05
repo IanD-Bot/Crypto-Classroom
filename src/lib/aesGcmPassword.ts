@@ -8,6 +8,21 @@ const TEXT_OUT = new TextDecoder();
 /** Teaching default. Stored in the packed value so decryption can use it. Not a recommendation. */
 export const DEMO_PBKDF2_ITERATIONS = 100_000;
 
+/** Inclusive bounds accepted in a packed value and when encrypting. */
+export const MIN_PBKDF2_ITERATIONS = 1_000;
+export const MAX_PBKDF2_ITERATIONS = 1_000_000;
+
+const CANONICAL_ITERATION_FIELD = /^[1-9][0-9]*$/;
+const ITERATION_RANGE_MESSAGE =
+  'The iteration count must be a whole number from 1,000 to 1,000,000.';
+
+/**
+ * Canonical Base64 (RFC 4648 section 4): A–Z, a–z, 0–9, +, /, and the required
+ * padding. No whitespace, no missing padding, no URL-safe alphabet.
+ */
+const CANONICAL_B64 =
+  /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/;
+
 /** 128-bit salt, the minimum random salt length in NIST SP 800-132. */
 export const SALT_BYTES = 16;
 
@@ -59,15 +74,44 @@ function bytesToB64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-function b64ToBytes(value: string): Uint8Array {
+function b64ToBytesCanonical(value: string): Uint8Array {
+  if (!CANONICAL_B64.test(value)) {
+    throw new PackedValueError('This is not a valid packed value.');
+  }
+  let binary: string;
   try {
-    const binary = atob(value);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-    return bytes;
+    binary = atob(value);
   } catch {
     throw new PackedValueError('This is not a valid packed value.');
   }
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  if (bytesToB64(bytes) !== value) {
+    throw new PackedValueError('This is not a valid packed value.');
+  }
+  return bytes;
+}
+
+export function parseIterationCount(field: string): number {
+  // Canonical decimal only: no 1e5, 0x, 0b, +, spaces, or leading zeros.
+  // Cap the digit length before converting so a huge string cannot reach Web Crypto
+  // (for example 2^32) or stall the page.
+  if (!CANONICAL_ITERATION_FIELD.test(field) || field.length > String(MAX_PBKDF2_ITERATIONS).length) {
+    throw new PackedValueError(ITERATION_RANGE_MESSAGE);
+  }
+  const iterations = Number(field);
+  if (
+    !Number.isInteger(iterations) ||
+    iterations < MIN_PBKDF2_ITERATIONS ||
+    iterations > MAX_PBKDF2_ITERATIONS
+  ) {
+    throw new PackedValueError(ITERATION_RANGE_MESSAGE);
+  }
+  return iterations;
+}
+
+function normalizePassword(password: string): string {
+  return password.normalize('NFC');
 }
 
 /**
@@ -78,12 +122,10 @@ function b64ToBytes(value: string): Uint8Array {
  */
 export function pack(parts: Omit<PackedParts, 'version'> & { version?: string }): string {
   const version = parts.version ?? VERSION;
-  if (parts.iterations <= 0 || !Number.isInteger(parts.iterations)) {
-    throw new PackedValueError('The iteration count must be a positive integer.');
-  }
+  const iterations = parseIterationCount(String(parts.iterations));
   return [
     version,
-    String(parts.iterations),
+    String(iterations),
     bytesToB64(parts.salt),
     bytesToB64(parts.iv),
     bytesToB64(parts.ciphertext),
@@ -91,7 +133,8 @@ export function pack(parts: Omit<PackedParts, 'version'> & { version?: string })
 }
 
 export function unpack(packed: string): PackedParts {
-  const fields = packed.trim().split('.');
+  // Do not trim: whitespace is not part of a valid packed value.
+  const fields = packed.split('.');
   if (fields.length !== 5) {
     throw new PackedValueError('This is not a valid packed value.');
   }
@@ -105,13 +148,10 @@ export function unpack(packed: string): PackedParts {
   if (version !== VERSION) {
     throw new PackedValueError('This packed value uses an unknown version.');
   }
-  const iterations = Number(iterationField);
-  if (!Number.isInteger(iterations) || iterations <= 0) {
-    throw new PackedValueError('This is not a valid packed value.');
-  }
-  const salt = b64ToBytes(saltField);
-  const iv = b64ToBytes(ivField);
-  const ciphertext = b64ToBytes(cipherField);
+  const iterations = parseIterationCount(iterationField);
+  const salt = b64ToBytesCanonical(saltField);
+  const iv = b64ToBytesCanonical(ivField);
+  const ciphertext = b64ToBytesCanonical(cipherField);
   if (salt.byteLength !== SALT_BYTES || iv.byteLength !== IV_BYTES || ciphertext.byteLength < 16) {
     throw new PackedValueError('This is not a valid packed value.');
   }
@@ -140,10 +180,6 @@ async function deriveKey(
 export interface EncryptOptions {
   /** Override the teaching default. The value is stored in the packed output. */
   readonly iterations?: number;
-  /** Test hook: supply a fixed salt. */
-  readonly salt?: Uint8Array;
-  /** Test hook: supply a fixed nonce. */
-  readonly iv?: Uint8Array;
 }
 
 export async function encryptWithPassword(
@@ -151,17 +187,15 @@ export async function encryptWithPassword(
   password: string,
   options: EncryptOptions = {},
 ): Promise<string> {
-  if (password.length === 0) {
+  const normalized = normalizePassword(password);
+  if (normalized.length === 0) {
     throw new PackedValueError('Enter a password.');
   }
   const subtle = getSubtle();
-  const iterations = options.iterations ?? DEMO_PBKDF2_ITERATIONS;
-  const salt = options.salt ?? globalThis.crypto.getRandomValues(new Uint8Array(SALT_BYTES));
-  const iv = options.iv ?? globalThis.crypto.getRandomValues(new Uint8Array(IV_BYTES));
-  if (salt.byteLength !== SALT_BYTES || iv.byteLength !== IV_BYTES) {
-    throw new PackedValueError('The salt or nonce has the wrong length.');
-  }
-  const key = await deriveKey(password, salt, iterations, 'encrypt');
+  const iterations = parseIterationCount(String(options.iterations ?? DEMO_PBKDF2_ITERATIONS));
+  const salt = globalThis.crypto.getRandomValues(new Uint8Array(SALT_BYTES));
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(IV_BYTES));
+  const key = await deriveKey(normalized, salt, iterations, 'encrypt');
   const ciphertext = new Uint8Array(
     await subtle.encrypt({ name: 'AES-GCM', iv: toCryptoBytes(iv) }, key, TEXT.encode(plaintext)),
   );
@@ -169,11 +203,12 @@ export async function encryptWithPassword(
 }
 
 export async function decryptWithPassword(packed: string, password: string): Promise<string> {
-  if (password.length === 0) {
+  const normalized = normalizePassword(password);
+  if (normalized.length === 0) {
     throw new PackedValueError('Enter a password.');
   }
   const parts = unpack(packed);
-  const key = await deriveKey(password, parts.salt, parts.iterations, 'decrypt');
+  const key = await deriveKey(normalized, parts.salt, parts.iterations, 'decrypt');
   try {
     const plaintext = await getSubtle().decrypt(
       { name: 'AES-GCM', iv: toCryptoBytes(parts.iv) },
@@ -181,7 +216,8 @@ export async function decryptWithPassword(packed: string, password: string): Pro
       toCryptoBytes(parts.ciphertext),
     );
     return TEXT_OUT.decode(plaintext);
-  } catch {
+  } catch (error) {
+    if (error instanceof PackedValueError || error instanceof DecryptFailedError) throw error;
     throw new DecryptFailedError();
   }
 }

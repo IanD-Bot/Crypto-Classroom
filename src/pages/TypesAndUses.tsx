@@ -23,7 +23,7 @@ export function TypesAndUses() {
       <ul>
         <li>
           <strong>Websites.</strong> When a site is served over HTTPS, the connection is protected
-          by TLS, currently TLS 1.3 in the IETF standard (RFC 8446). Encryption is what keeps the
+          by TLS, currently TLS 1.3 in the IETF standard (RFC 9846, which obsoletes RFC 8446). Encryption is what keeps the
           page and the data you send from being readable to someone who only sees the traffic on the
           path.
         </li>
@@ -164,7 +164,10 @@ export function TypesAndUses() {
           each guess. SP 800-132 says the count should be selected as large as possible, and in 2010
           it recommended a minimum of 1,000. That 2010 minimum is dated. NIST announced a revision
           of SP 800-132 in May 2023; as of December 2026 the 2010 publication is still the current
-          final, and this demo's count of {DEMO_PBKDF2_ITERATIONS.toLocaleString('en-US')} is only a
+          final. Current OWASP password-storage guidance, checked in December 2026, recommends
+          Argon2id, with a minimum of 19 MiB of memory, an iteration count of 2, and 1 degree of
+          parallelism. When PBKDF2 with HMAC-SHA-256 is used, that guidance recommends 600,000
+          iterations. This demo's count of {DEMO_PBKDF2_ITERATIONS.toLocaleString('en-US')} is only a
           teaching default, not a recommendation for real systems.
         </p>
         <p>
