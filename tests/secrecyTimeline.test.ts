@@ -18,7 +18,7 @@ describe('secrecyTimeline', () => {
     for (const period of SECRECY_PERIODS) {
       const text = harvestExplanation(period.years);
       expect(text).toContain(`must stay secret for ${period.label}`);
-      expect(text).toMatch(/record ciphertext today/i);
+      expect(text).toMatch(/records ciphertext today/i);
       expect(text).toMatch(/quantum-vulnerable key exchange/i);
       expect(text).not.toMatch(/Q-day is 20\d{2}/i);
       expect(text).not.toMatch(/will arrive in 20\d{2}/i);
