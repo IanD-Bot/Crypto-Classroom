@@ -390,7 +390,9 @@ describe('Certificate authorities', () => {
     expect(screen.getAllByText(/not a complete guarantee/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
-    expect(screen.getByText(/Firefox 142\.0, released 19 August 2025, disabled OCSP/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Firefox 142\.0, released 19 August 2025, disabled OCSP/),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/planned to disable OCSP/i)).not.toBeInTheDocument();
     expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 5280/).length).toBeGreaterThan(0);

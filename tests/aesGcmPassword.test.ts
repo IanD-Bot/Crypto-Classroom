@@ -182,7 +182,13 @@ describe('canonical packed-value encoding', () => {
 
   it('tolerates a trailing newline and leading or trailing whitespace on the packed value', () => {
     const expected = unpack(valid);
-    for (const padded of [` ${valid}`, `${valid} `, `\n${valid}`, `${valid}\n`, `\t ${valid}\r\n`]) {
+    for (const padded of [
+      ` ${valid}`,
+      `${valid} `,
+      `\n${valid}`,
+      `${valid}\n`,
+      `\t ${valid}\r\n`,
+    ]) {
       const parts = unpack(padded);
       expect(parts.version).toBe(expected.version);
       expect(parts.iterations).toBe(expected.iterations);
