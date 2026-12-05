@@ -271,7 +271,7 @@ describe('RSA key sizes', () => {
   it('says 1024-bit RSA must not be used and cites NIST deprecation status', () => {
     renderSizes();
     expect(screen.getByRole('heading', { level: 1, name: 'RSA key sizes' })).toBeInTheDocument();
-    expect(screen.getByText(/1024-bit RSA must not be used for new keys/)).toBeInTheDocument();
+    expect(screen.getAllByText(/1024-bit RSA must not be used for new keys/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/SP 800-131A Rev\. 2/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/disallowed/i).length).toBeGreaterThan(0);
   });
