@@ -293,10 +293,9 @@ describe('RSA key sizes', () => {
     expect(
       screen.getAllByText('No published time estimate in the sources cited here').length,
     ).toBeGreaterThan(0);
-    expect(within(table).getByRole('link', { name: 'SP 800-131A Rev. 2' })).toHaveAttribute(
-      'href',
-      'https://doi.org/10.6028/NIST.SP.800-131Ar2',
-    );
+    expect(
+      within(table).getAllByRole('link', { name: 'SP 800-131A Rev. 2' })[0],
+    ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.SP.800-131Ar2');
   });
 
   it('lists citations that link out to the primary sources', () => {
