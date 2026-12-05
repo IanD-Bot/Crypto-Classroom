@@ -79,7 +79,7 @@ export function harvestExplanation(years: number): string {
     `If this information must stay secret for ${period.label}, an attacker who records ` +
     `ciphertext today — for example traffic protected by a quantum-vulnerable key exchange — ` +
     `can keep that copy and try to decrypt it later, whenever a suitable quantum computer ` +
-    `exists. That machine might be built before, during, or after the next ${period.label}. ` +
+    `exists. That machine might be built before, during, or after this ${period.label} secrecy period. ` +
     `${period.example}`
   );
 }
