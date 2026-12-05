@@ -105,9 +105,9 @@ test.describe('Task 6: Certificate authorities, roots, and intermediates', () =>
       hasText: /A chain of trust from a root already in the device's root store/,
     });
     await expect(diagram).toBeVisible();
-    await expect(diagram.getByText('Root certificate')).toBeVisible();
-    await expect(diagram.getByText('Intermediate certificate')).toBeVisible();
-    await expect(diagram.getByText('Site certificate')).toBeVisible();
+    await expect(diagram.getByText('Root certificate', { exact: true })).toBeVisible();
+    await expect(diagram.getByText('Intermediate certificate', { exact: true })).toBeVisible();
+    await expect(diagram.getByText('Site certificate', { exact: true })).toBeVisible();
     await expect(page.getByText(/shop\.example\.test/).first()).toBeVisible();
   });
 
