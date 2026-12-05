@@ -27,7 +27,9 @@ export function MlDsa() {
         with a large-scale quantum computer. The standard is derived from the CRYSTALS-Dilithium
         submission to NIST’s Post-Quantum Cryptography Standardization project. It includes three
         approved parameter sets, named ML-DSA-44, ML-DSA-65, and ML-DSA-87, which offer different
-        trade-offs between security strength and size or speed.
+        trade-offs between security strength and size or speed. FIPS 204 says the security of ML-DSA
+        is based on the Module Learning with Errors (MLWE) problem together with a nonstandard
+        variant of the Module Short Integer Solution problem that it calls SelfTargetMSIS.
       </p>
       <p>
         As of 5 December 2026, the 13 August 2024 finals of FIPS 203, 204, and 205 remain the
@@ -47,8 +49,11 @@ export function MlDsa() {
       </p>
       <p>
         Harvest now, decrypt later is mainly a confidentiality problem, as the previous page
-        explained. NIST IR 8547 notes that signatures are not vulnerable to that attack in the same
-        way, because a later break of an old signature scheme does not go back and rewrite what was
+        explained. NIST IR 8547 describes that threat in terms of encrypted data and key
+        establishment, and says the algorithm used for authentication may be transitioned at a
+        different time. The next sentence is this page’s own explanation, not NIST’s wording: a
+        signature protects authenticity rather than secrecy, so an attacker has nothing to decrypt
+        later, and a later break of an old signature scheme does not go back and rewrite what was
         already verified. The transition is still urgent. When a suitable quantum computer exists,
         new forgeries become possible, and replacing certificates, signing keys, and verification
         software across a large system takes years, not days.
@@ -57,11 +62,12 @@ export function MlDsa() {
       <h2>Why this process is designed to be trustworthy</h2>
       <p>
         NIST chose these algorithms through a public, multi-year, competition-like process. The
-        first round of candidates was accepted in December 2017. Teams around the world submitted
-        complete, public designs. Researchers analyzed them in the open, and NIST published status
-        reports of the later rounds. In July 2022, NIST announced the selections from the third
-        round, including CRYSTALS-Dilithium as the primary signature algorithm to implement, along
-        with CRYSTALS-KYBER for key establishment and SPHINCS+ as a hash-based signature.
+        first-round candidates were announced in December 2017, after the November 2017 submission
+        deadline. Teams around the world submitted complete, public designs. Researchers analyzed
+        them in the open, and NIST published status reports of the later rounds. In July 2022, NIST
+        announced the selections from the third round, including CRYSTALS-Dilithium as the primary
+        signature algorithm to implement, along with CRYSTALS-KYBER for key establishment and
+        SPHINCS+ as a hash-based signature.
       </p>
       <p>
         The resulting standards publish their algorithms and parameter sets in full. Anyone can read
@@ -72,23 +78,28 @@ export function MlDsa() {
 
       <h2>A contrast: Dual_EC_DRBG</h2>
       <p>
-        Dual_EC_DRBG was a deterministic random bit generator that NIST once recommended. In 2013,
-        public reports led to concern that it might contain a weakness an attacker could use to
-        predict its output and recover keys that depended on it. The structural issue is easy to
-        state without a courtroom finding: the generator used two elliptic-curve constants. If
-        someone knew a secret relationship between those constants, they could predict future
-        output. The public was not given a way to verify that no such relationship existed. Hidden
-        or unexplained constants are a problem because testers cannot rule that kind of weakness
-        out.
+        Dual_EC_DRBG was a deterministic random bit generator that NIST once recommended. It was
+        specified in NIST SP 800-90, published in June 2006 and replaced by a revised edition in
+        March 2007. The structural issue is easy to state without a courtroom finding: the generator
+        used two elliptic-curve points, P and Q, and the standard did not say how Q was derived. If
+        someone knew a secret relationship between those two points, they could predict future
+        output. At the Crypto conference in August 2007, Dan Shumow and Niels Ferguson of Microsoft
+        presented this possibility in a short talk, and their last slide said they were not claiming
+        that NIST intentionally put a back door in the generator. Hidden or unexplained constants
+        are a problem because testers cannot rule that kind of weakness out.
       </p>
       <p>
-        In April 2014, NIST recommended against using Dual_EC_DRBG and removed it from a draft
-        revision of its random-bit-generator recommendation, citing both its own evaluation and a
-        lack of public confidence. In June 2015, NIST published SP 800-90A Revision 1, which removes
-        Dual_EC_DRBG entirely and keeps the other approved generators. This page does not claim a
-        legal finding about who designed that weakness, or whether it was inserted on purpose. The
-        lesson for later standards is the one above: published, inspectable parameters and no
-        unexplained constants.
+        In September 2013, news reports prompted public concern about the generator. NIST
+        immediately recommended against using it and reissued SP 800-90A for public comment. In
+        April 2014, after the comment period, NIST removed Dual_EC_DRBG from the draft revision of
+        its random-bit-generator recommendation, citing its own evaluation and a lack of public
+        confidence, and recommended that current users move to one of the three remaining approved
+        generators. In June 2015, NIST published SP 800-90A Revision 1, which omits Dual_EC_DRBG and
+        keeps the other approved generators. Dual_EC_DRBG had also reached real products:
+        researchers who studied RSA’s BSAFE library at USENIX Security 2014 reported that the
+        library used it by default. This page does not claim a legal finding about who designed that
+        weakness, or whether it was inserted on purpose. The lesson for later standards is the one
+        above: published, inspectable parameters and no unexplained constants.
       </p>
 
       <h2>ML-KEM, the key-encapsulation companion</h2>
@@ -129,9 +140,10 @@ export function MlDsa() {
           secret from those noisy equations is believed to be hard, including for a quantum
           computer, at the sizes used in these standards. Module Learning with Errors, or
           module-LWE, is a structured variant of that problem. FIPS 203 relates the security of
-          ML-KEM to module-LWE. FIPS 204 bases ML-DSA on module-LWE together with a module form of
-          the short integer solution problem, often called module-SIS, which asks for a short
-          non-zero solution to a system of linear equations.
+          ML-KEM to module-LWE. FIPS 204 bases ML-DSA on module-LWE together with SelfTargetMSIS, a
+          nonstandard variant of the module form of the short integer solution problem (module-SIS,
+          or MSIS). The plain MSIS problem asks for a short non-zero solution to a system of linear
+          equations.
         </p>
         <p>
           Hash-based signatures work differently. SLH-DSA builds a signature out of ordinary hash

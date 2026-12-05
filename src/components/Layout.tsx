@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { SITE_ROUTES } from '../routes';
-
-const REPO_URL = 'https://github.com/IanD-Bot/Crypto-Classroom';
+import { REPO_URL } from '../site';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // The phone menu is open only for the page it was opened on, so navigating
   // anywhere (links, back button) closes it without an effect.
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
@@ -25,6 +24,22 @@ export function Layout() {
     window.scrollTo(0, 0);
     main.current?.focus();
   }, [pathname]);
+
+  // A link such as /tls#demo-6-heading lands on that element. Runs after the effect above, so
+  // the target, not <main>, ends up with focus. The hash of the skip link is left to the browser.
+  useEffect(() => {
+    if (!hash || hash === '#main') return;
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Keep the raw fragment if it is not valid percent-encoding.
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus();
+  }, [pathname, hash]);
 
   return (
     <>

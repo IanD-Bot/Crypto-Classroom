@@ -6,7 +6,7 @@ The planned public URL is [https://iand-bot.github.io/Crypto-Classroom/](https:/
 
 ## Status
 
-The site scaffold is in place: the layout, light and dark themes, the shared components (Go deeper, Citation, and Demo disclaimer), and a placeholder page for every path in the site map. The content and demos are added one task at a time, as listed in [`docs/PLAN.md`](docs/PLAN.md).
+The site scaffold is in place: the layout, light and dark themes, the shared components (Go deeper, Citation, and Demo disclaimer), and every page in the site map: the topic pages, good practices with a glossary, the demo index, and the about page with a combined source list. The site is still under review for accuracy before it is published; the build plan is in [`docs/PLAN.md`](docs/PLAN.md). To report a mistake, [open an issue](https://github.com/IanD-Bot/Crypto-Classroom/issues).
 
 ## Quick start
 

@@ -1,5 +1,5 @@
-// One entry per path in the site map (docs/PLAN.md). Pages whose task has not
-// landed yet render a short stub. Order here is the order of the topic nav.
+// One entry per path in the site map (docs/PLAN.md). Order here is the order
+// of the topic nav.
 export interface SiteRoute {
   /** URL path below the app base, for example "/tls". */
   readonly path: string;

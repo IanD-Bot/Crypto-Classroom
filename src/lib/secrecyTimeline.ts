@@ -61,6 +61,9 @@ export const SECRECY_PERIODS: readonly SecrecyPeriod[] = [
 
 export const DEFAULT_SECRECY_YEARS = 25;
 
+/** The timeline bar is drawn on a scale from today to this many years from now. */
+export const MAX_SECRECY_YEARS = Math.max(...SECRECY_PERIODS.map((period) => period.years));
+
 /** Always shown in the demo. Sourced from NIST’s public PQC explainer. */
 export const TIMELINE_UNCERTAINTY =
   'This timeline does not pick a year when a cryptanalytically relevant quantum computer will exist. No one knows that year. Experts’ published estimates range from a few years to a few decades.';
@@ -82,4 +85,12 @@ export function harvestExplanation(years: number): string {
     `exists. That machine might be built before, during, or after this ${period.label} secrecy period. ` +
     `${period.example}`
   );
+}
+
+/**
+ * How much of the timeline bar the chosen period fills, as a percentage of the
+ * full scale (today to MAX_SECRECY_YEARS from now). The bar is drawn to scale.
+ */
+export function periodSharePercent(years: number): number {
+  return (secrecyPeriodByYears(years).years / MAX_SECRECY_YEARS) * 100;
 }

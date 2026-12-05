@@ -88,6 +88,8 @@ Task 8 adds `e2e/task-8.spec.ts`, which smokes `/post-quantum` in all four proje
 
 Task 9 adds `e2e/task-9.spec.ts`, which smokes `/ml-dsa` in all four projects and checks that FIPS 203, 204, and 205 are covered and cited to the current documents, that the trustworthiness argument and a carefully worded Dual_EC_DRBG contrast are present, and that theme, contrast, and mobile checks pass. There is no demo on this page.
 
+Task 10 adds `e2e/task-10.spec.ts`, which smokes `/practices`, `/demos`, and `/about` in all four projects. It checks that the practices and the glossary are present, that every one of the six demos is reachable from `/demos` and lands on its own heading, that `/about` states how to report a mistake and lists the combined sources, and that theme, contrast, and mobile checks pass. Unit tests check that the glossary covers the terms used on the earlier pages, that every glossary link points to a real page, and that the combined source list contains every source the site exports. Task 10 also folds in follow-up fixes to the TLS demo (focus is kept on the stepper buttons), the tiny-RSA factorizer, the secrecy timeline (a live region and a bar drawn to scale), and several citations.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration
