@@ -131,7 +131,8 @@ export const HANDSHAKE_STEPS: readonly HandshakeStep[] = [
           name: 'CertificateVerify',
           sender: 'server',
           protection: 'handshake',
-          detail: 'A signature over the handshake, proving the server holds the certificate’s private key.',
+          detail:
+            'A signature over the handshake, proving the server holds the certificate’s private key.',
         },
         {
           id: '13-sf',
@@ -183,7 +184,8 @@ export const HANDSHAKE_STEPS: readonly HandshakeStep[] = [
           name: 'Finished',
           sender: 'client',
           protection: 'handshake',
-          detail: 'Confirms the handshake under encryption. No premaster secret is encrypted to a long-term RSA key.',
+          detail:
+            'Confirms the handshake under encryption. No premaster secret is encrypted to a long-term RSA key.',
         },
         {
           id: '13-app-early',
@@ -270,7 +272,9 @@ export function messagesThroughStep(
 
 export function isNewAtStep(messageId: string, version: 'tls12' | 'tls13', step: number): boolean {
   const index = clampHandshakeStep(step);
-  return (HANDSHAKE_STEPS[index]?.[version].messages ?? []).some((message) => message.id === messageId);
+  return (HANDSHAKE_STEPS[index]?.[version].messages ?? []).some(
+    (message) => message.id === messageId,
+  );
 }
 
 /** Integrity checks used by unit tests and as a guard against a drift in the teaching table. */

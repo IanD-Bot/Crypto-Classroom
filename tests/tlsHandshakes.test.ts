@@ -44,16 +44,16 @@ describe('tlsHandshakes teaching table', () => {
     );
     const tls13ServerHello = tls13.find((message) => message.name === 'ServerHello');
     expect(tls13ServerHello?.protection).toBe('clear');
-    const afterServerHello = tls13.slice(tls13.findIndex((message) => message.name === 'ServerHello') + 1);
+    const afterServerHello = tls13.slice(
+      tls13.findIndex((message) => message.name === 'ServerHello') + 1,
+    );
     expect(afterServerHello.length).toBeGreaterThan(0);
     expect(afterServerHello.every((message) => message.protection !== 'clear')).toBe(true);
   });
 
   it('reaches application data in one TLS 1.3 round trip and two TLS 1.2 round trips', () => {
     const tls13AtClientFinished = messagesThroughStep('tls13', 2);
-    expect(tls13AtClientFinished.some((message) => message.name === 'Application data')).toBe(
-      true,
-    );
+    expect(tls13AtClientFinished.some((message) => message.name === 'Application data')).toBe(true);
     const tls12AtClientFinished = messagesThroughStep('tls12', 2);
     expect(tls12AtClientFinished.some((message) => message.name === 'Application data')).toBe(
       false,
