@@ -86,6 +86,8 @@ Task 7 adds `e2e/task-7.spec.ts`, which smokes `/tls` in all four projects, step
 
 Task 8 adds `e2e/task-8.spec.ts`, which smokes `/post-quantum` in all four projects, uses the secrecy-period controls on the harvest-now timeline, and checks that uncertainty is visible, citations are present, and the page does not present a single year for a cryptanalytically relevant quantum computer as fact.
 
+Task 9 adds `e2e/task-9.spec.ts`, which smokes `/ml-dsa` in all four projects and checks that FIPS 203, 204, and 205 are covered and cited to the current documents, that the trustworthiness argument and a carefully worded Dual_EC_DRBG contrast are present, and that theme, contrast, and mobile checks pass. There is no demo on this page.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration

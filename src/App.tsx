@@ -9,6 +9,7 @@ import { RsaKeySizes } from './pages/RsaKeySizes';
 import { Certificates } from './pages/Certificates';
 import { TlsHistory } from './pages/TlsHistory';
 import { PostQuantum } from './pages/PostQuantum';
+import { MlDsa } from './pages/MlDsa';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -32,6 +33,7 @@ export function App() {
         <Route path="/certificates" element={<Certificates />} />
         <Route path="/tls" element={<TlsHistory />} />
         <Route path="/post-quantum" element={<PostQuantum />} />
+        <Route path="/ml-dsa" element={<MlDsa />} />
         {SITE_ROUTES.filter(
           (route) =>
             route.path !== '/' &&
@@ -41,7 +43,8 @@ export function App() {
             route.path !== '/rsa-key-sizes' &&
             route.path !== '/certificates' &&
             route.path !== '/tls' &&
-            route.path !== '/post-quantum',
+            route.path !== '/post-quantum' &&
+            route.path !== '/ml-dsa',
         ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}
