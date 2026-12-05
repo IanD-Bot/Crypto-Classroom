@@ -196,15 +196,11 @@ describe('Public and private keys', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('To hide a message')).toBeInTheDocument();
     expect(screen.getByText('To sign a message')).toBeInTheDocument();
-    expect(
-      screen.getByText('Only the matching private key can open it'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Only the matching private key can open it')).toBeInTheDocument();
     expect(
       screen.getByText('Passes, or fails if even one character was changed'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'What a key pair is' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What a key pair is' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         name: 'Encrypt with the public key, decrypt with the private key',
@@ -233,7 +229,9 @@ describe('Public and private keys', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Generate key pair' })).toHaveLength(2);
     expect(screen.getByRole('button', { name: 'Encrypt with the public key' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Decrypt with the private key' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Decrypt with the private key' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Try decrypting with the public key' }),
     ).toBeInTheDocument();

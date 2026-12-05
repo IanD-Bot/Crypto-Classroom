@@ -186,9 +186,9 @@ test.describe('Task 4: Public and private keys', () => {
     await page.goto(PATH);
     const demo = rsaDemo(page);
     await demo.getByRole('button', { name: 'Generate key pair' }).click();
-    await expect(
-      demo.getByText(/A 2048-bit RSA-OAEP key pair is ready/),
-    ).toBeVisible({ timeout: KEY_TIMEOUT });
+    await expect(demo.getByText(/A 2048-bit RSA-OAEP key pair is ready/)).toBeVisible({
+      timeout: KEY_TIMEOUT,
+    });
 
     await demo.getByLabel('Short message').fill('Meet me at noon');
     await demo.getByRole('button', { name: 'Encrypt with the public key' }).click();

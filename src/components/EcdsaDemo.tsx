@@ -65,8 +65,7 @@ export function EcdsaDemo() {
   }
 
   function tamperMessage() {
-    const next =
-      signedMessage === 'Meet me at noon' ? 'Meet me at nooo' : `${signedMessage}x`;
+    const next = signedMessage === 'Meet me at noon' ? 'Meet me at nooo' : `${signedMessage}x`;
     setSignedMessage(next);
     setResult(null);
   }
@@ -77,9 +76,9 @@ export function EcdsaDemo() {
       <DemoDisclaimer />
       <p>
         This demo generates an ECDSA key pair on the P-256 curve in your browser, using the Web
-        Crypto API, and signs with SHA-256. Sign a message with the private key, then verify it
-        with the public key. Change one character of the message and verification should fail. The
-        keys stay in this page and are not saved.
+        Crypto API, and signs with SHA-256. Sign a message with the private key, then verify it with
+        the public key. Change one character of the message and verification should fail. The keys
+        stay in this page and are not saved.
       </p>
 
       <div className="demo-panel">
@@ -142,7 +141,11 @@ export function EcdsaDemo() {
           />
         </div>
         <p>
-          <button type="button" onClick={onVerify} disabled={busy || !keys || signature.trim() === ''}>
+          <button
+            type="button"
+            onClick={onVerify}
+            disabled={busy || !keys || signature.trim() === ''}
+          >
             Verify with the public key
           </button>{' '}
           <button type="button" onClick={tamperMessage} disabled={signature.trim() === ''}>

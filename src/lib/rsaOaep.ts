@@ -27,7 +27,9 @@ export class PublicKeyCannotDecryptError extends Error {
 
 export class RsaDecryptFailedError extends Error {
   constructor() {
-    super('Decryption failed. This is not the matching private key, or the ciphertext was changed.');
+    super(
+      'Decryption failed. This is not the matching private key, or the ciphertext was changed.',
+    );
     this.name = 'RsaDecryptFailedError';
   }
 }
@@ -51,7 +53,10 @@ export async function generateRsaOaepKeyPair(): Promise<RsaOaepKeyPair> {
   return { publicKey: pair.publicKey, privateKey: pair.privateKey };
 }
 
-export async function encryptWithPublicKey(publicKey: CryptoKey, plaintext: string): Promise<string> {
+export async function encryptWithPublicKey(
+  publicKey: CryptoKey,
+  plaintext: string,
+): Promise<string> {
   if (publicKey.type !== 'public') {
     throw new RsaOaepError('Encryption needs the public key.');
   }
@@ -67,7 +72,10 @@ export async function encryptWithPublicKey(publicKey: CryptoKey, plaintext: stri
   return bytesToB64(ciphertext);
 }
 
-export async function decryptWithPrivateKey(privateKey: CryptoKey, packedCiphertext: string): Promise<string> {
+export async function decryptWithPrivateKey(
+  privateKey: CryptoKey,
+  packedCiphertext: string,
+): Promise<string> {
   if (privateKey.type !== 'private') {
     throw new PublicKeyCannotDecryptError();
   }

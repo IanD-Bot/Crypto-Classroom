@@ -1,10 +1,6 @@
 import { webcrypto } from 'node:crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
-import {
-  generateEcdsaP256KeyPair,
-  signMessage,
-  verifySignature,
-} from '../src/lib/ecdsaP256';
+import { generateEcdsaP256KeyPair, signMessage, verifySignature } from '../src/lib/ecdsaP256';
 
 beforeAll(() => {
   if (!globalThis.crypto?.subtle) {
@@ -35,9 +31,7 @@ describe('ECDSA P-256 sign and verify', () => {
     const keys = await generateEcdsaP256KeyPair();
     const signature = await signMessage(keys.privateKey, MESSAGE);
     const bytes = atob(signature);
-    const tweaked = btoa(
-      String.fromCharCode(bytes.charCodeAt(0) ^ 0xff) + bytes.slice(1),
-    );
+    const tweaked = btoa(String.fromCharCode(bytes.charCodeAt(0) ^ 0xff) + bytes.slice(1));
     expect(await verifySignature(keys.publicKey, MESSAGE, tweaked)).toBe(false);
   });
 

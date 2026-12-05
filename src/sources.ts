@@ -184,8 +184,7 @@ export const SOURCE_RFC_8017 = {
  * current final.
  */
 export const SOURCE_SP_800_56B_R2 = {
-  title:
-    'Recommendation for Pair-Wise Key-Establishment Using Integer Factorization Cryptography',
+  title: 'Recommendation for Pair-Wise Key-Establishment Using Integer Factorization Cryptography',
   body: 'NIST',
   docNumber: 'SP 800-56B Rev. 2',
   year: 2019,
@@ -198,7 +197,8 @@ export const SOURCE_SP_800_56B_R2 = {
  * as of December 2026 the February 2023 publication is still the current final.
  */
 export const SOURCE_SP_800_186 = {
-  title: 'Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters',
+  title:
+    'Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters',
   body: 'NIST',
   docNumber: 'SP 800-186',
   year: 2023,

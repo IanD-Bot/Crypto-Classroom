@@ -77,9 +77,7 @@ export function RsaOaepDemo() {
       setPublicTry('Unexpectedly succeeded. That should not happen.');
     } catch (err) {
       const text =
-        err instanceof PublicKeyCannotDecryptError
-          ? err.message
-          : 'The public key cannot decrypt.';
+        err instanceof PublicKeyCannotDecryptError ? err.message : 'The public key cannot decrypt.';
       setPublicTry(text);
     } finally {
       setBusy(false);
@@ -105,8 +103,8 @@ export function RsaOaepDemo() {
         </p>
         {keys ? (
           <p className="demo-success" role="status">
-            A {RSA_MODULUS_BITS}-bit RSA-OAEP key pair is ready in this browser. The public key
-            can encrypt. The private key can decrypt.
+            A {RSA_MODULUS_BITS}-bit RSA-OAEP key pair is ready in this browser. The public key can
+            encrypt. The private key can decrypt.
           </p>
         ) : (
           <p>Generate a key pair to start.</p>
@@ -148,7 +146,11 @@ export function RsaOaepDemo() {
           />
         </div>
         <p>
-          <button type="button" onClick={onDecrypt} disabled={busy || !keys || ciphertext.trim() === ''}>
+          <button
+            type="button"
+            onClick={onDecrypt}
+            disabled={busy || !keys || ciphertext.trim() === ''}
+          >
             Decrypt with the private key
           </button>{' '}
           <button
