@@ -2,9 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { HOW_ENCRYPTION_WORKS_SOURCES } from '../sources';
+import { HOW_ENCRYPTION_WORKS_SOURCES, TYPES_AND_USES_SOURCES } from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
+import { TypesAndUses } from './TypesAndUses';
 
 function renderHome() {
   return render(
@@ -115,6 +116,58 @@ describe('How encryption works', () => {
       const link = within(sources).getByRole('link', { name: source.title });
       expect(link).toHaveAttribute('href', source.url);
       expect(source.url.startsWith('https://')).toBe(true);
+    }
+  });
+});
+
+function renderTypes() {
+  return render(
+    <MemoryRouter initialEntries={['/types-and-uses']}>
+      <TypesAndUses />
+    </MemoryRouter>,
+  );
+}
+
+describe('Where it is used, and the types', () => {
+  it('covers everyday uses, the three types, and says hashing is not encryption', () => {
+    renderTypes();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Where it is used, and the types' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Where you already meet it' })).toBeInTheDocument();
+    expect(screen.getByText(/HTTPS/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The main types' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Symmetric encryption' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Asymmetric, or public-key, encryption' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hashing is not encryption' })).toBeInTheDocument();
+    expect(screen.getByText(/A hash is not designed to be reversed/i)).toBeInTheDocument();
+    expect(screen.getByText(/They are not a substitute for encryption/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Authenticated encryption' })).toBeInTheDocument();
+  });
+
+  it('shows the demo disclaimer and the encrypt and decrypt controls', () => {
+    renderTypes();
+    expect(screen.getByLabelText('Demo disclaimer')).toHaveTextContent(/for learning only/i);
+    expect(
+      screen.getByRole('heading', { name: 'Demo: encrypt and decrypt with a password' }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Message')).toBeInTheDocument();
+    expect(screen.getByLabelText('Password')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Encrypt' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Decrypt' })).toBeInTheDocument();
+  });
+
+  it('lists citations that link out to the primary sources', () => {
+    renderTypes();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(TYPES_AND_USES_SOURCES.length);
+    for (const source of TYPES_AND_USES_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
     }
   });
 });

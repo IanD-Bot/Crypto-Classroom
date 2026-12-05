@@ -55,7 +55,7 @@ Vitest runs the tests in `src/**/*.test.{ts,tsx}` (components and routes) and `t
 - a theme test that reads `src/styles/theme.css` and checks every color pair against WCAG AA (4.5:1 for text, 3:1 for borders, focus rings, and scrollbars) in light and dark mode;
 - a privacy test that fails on analytics, cookie, storage, or third-party script code.
 
-Later tasks add the demo logic tests here (encrypt and decrypt round trips, signature verify and tamper, tiny-RSA factoring, and estimate tables). Unit tests must not call the network.
+Task 3 adds unit tests for the AES-GCM password demo (round trip, wrong password, and packing of the salt, iteration count, nonce, and ciphertext). Later tasks add the remaining demo logic tests (signature verify and tamper, tiny-RSA factoring, and estimate tables). Unit tests must not call the network.
 
 ## End-to-end tests
 
@@ -73,6 +73,8 @@ Playwright builds the site in `e2e` mode into `dist-e2e/`, serves it on `http://
 The `e2e` build also contains a `/_gallery` page that shows every shared component and form control so tests can check them. It is included only in development and in the `e2e` build. The production build (`npm run build`) does not contain it, and `scripts/check-dist.mjs` enforces that.
 
 Task 2 adds `e2e/task-2.spec.ts`, which smokes the home page and `/how-encryption-works` in all four projects: it checks the illustrations, keyboard use of "Go deeper," citation links, axe, and that body text, the illustration, and the open disclosure meet WCAG AA contrast.
+
+Task 3 adds `e2e/task-3.spec.ts`, which smokes `/types-and-uses` in all four projects and completes an AES-GCM password encrypt and decrypt round trip plus a wrong-password failure.
 
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
