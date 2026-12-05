@@ -118,7 +118,8 @@ export const RSA_SIZE_ROWS: readonly RsaSizeRow[] = [
 ];
 
 export function assertEstimateTableIntegrity(rows: readonly RsaSizeRow[] = RSA_SIZE_ROWS): void {
-  if (rows.length !== 4) throw new Error('The estimate table must cover 1024, 2048, 3072, and 4096.');
+  if (rows.length !== 4)
+    throw new Error('The estimate table must cover 1024, 2048, 3072, and 4096.');
   const bits = rows.map((row) => row.bits);
   if (bits.join(',') !== '1024,2048,3072,4096') {
     throw new Error('The estimate table must list 1024, 2048, 3072, and 4096 in that order.');
