@@ -288,7 +288,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'DSA',
     aka: ['EdDSA'],
     definition:
-      'Digital signature algorithms: DSA is an older one, and EdDSA is a newer family that uses a different kind of elliptic curve. FIPS 186-5 covers both, alongside ECDSA and RSA signatures.',
+      'Digital signature algorithms: EdDSA is a newer elliptic-curve family that FIPS 186-5 approves alongside ECDSA and RSA. DSA is older, no longer approved for new signatures, and only used to verify old ones; it is specified in FIPS 186-4.',
     see: ['/public-and-private-keys'],
   },
   {
