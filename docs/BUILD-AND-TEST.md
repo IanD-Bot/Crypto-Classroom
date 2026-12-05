@@ -80,6 +80,8 @@ Task 4 adds `e2e/task-4.spec.ts`, which smokes `/public-and-private-keys` in all
 
 Task 5 adds `e2e/task-5.spec.ts`, which smokes `/rsa-key-sizes` in all four projects, factors the known teaching modulus, and checks that the estimate table shows visible “estimate” labels and citations and that NIST’s disallowance of 1024-bit RSA is stated.
 
+Task 6 adds `e2e/task-6.spec.ts`, which smokes `/certificates` in all four projects, checks that the chain-of-trust diagram is visible, and checks citations for roots, revocation, and Certificate Transparency. There is no demo on this page.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration

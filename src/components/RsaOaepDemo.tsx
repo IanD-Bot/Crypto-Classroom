@@ -71,6 +71,7 @@ export function RsaOaepDemo() {
   async function onTryPublic() {
     if (!keys) return;
     setError(null);
+    setPlaintext(null);
     setBusy(true);
     try {
       await tryDecryptWithPublicKey(keys.publicKey, ciphertext);
@@ -119,6 +120,7 @@ export function RsaOaepDemo() {
             rows={3}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
+            spellCheck={false}
             autoComplete="off"
           />
         </div>

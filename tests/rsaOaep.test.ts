@@ -10,6 +10,7 @@ import {
   generateRsaOaepKeyPair,
   tryDecryptWithPublicKey,
 } from '../src/lib/rsaOaep';
+import { Base64Error } from '../src/lib/cryptoBytes';
 
 beforeAll(() => {
   if (!globalThis.crypto?.subtle) {
@@ -24,6 +25,8 @@ describe('RSA-OAEP encrypt and decrypt', () => {
     const keys = await generateRsaOaepKeyPair();
     expect(keys.publicKey.type).toBe('public');
     expect(keys.privateKey.type).toBe('private');
+    expect(keys.publicKey.extractable).toBe(true);
+    expect(keys.privateKey.extractable).toBe(false);
     const ciphertext = await encryptWithPublicKey(keys.publicKey, MESSAGE);
     expect(ciphertext.length).toBeGreaterThan(0);
     expect(await decryptWithPrivateKey(keys.privateKey, ciphertext)).toBe(MESSAGE);
@@ -57,6 +60,27 @@ describe('RSA-OAEP encrypt and decrypt', () => {
     const tooLong = 'a'.repeat(RSA_OAEP_MAX_MESSAGE_BYTES + 1);
     await expect(encryptWithPublicKey(keys.publicKey, tooLong)).rejects.toBeInstanceOf(
       RsaOaepError,
+    );
+  });
+
+  it('rejects whitespace, unpadded, and non-canonical Base64 ciphertext', async () => {
+    const keys = await generateRsaOaepKeyPair();
+    const ciphertext = await encryptWithPublicKey(keys.publicKey, MESSAGE);
+    await expect(decryptWithPrivateKey(keys.privateKey, ` ${ciphertext}`)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    await expect(decryptWithPrivateKey(keys.privateKey, `${ciphertext}\n`)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    const unpadded = ciphertext.replace(/=+$/, '');
+    expect(unpadded).not.toBe(ciphertext);
+    await expect(decryptWithPrivateKey(keys.privateKey, unpadded)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    const urlSafe = ciphertext.replace(/\+/g, '-').replace(/\//g, '_');
+    expect(urlSafe).not.toBe(ciphertext);
+    await expect(decryptWithPrivateKey(keys.privateKey, urlSafe)).rejects.toBeInstanceOf(
+      Base64Error,
     );
   });
 });

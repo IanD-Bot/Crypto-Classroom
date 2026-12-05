@@ -1,6 +1,14 @@
 // RSA-OAEP teaching demo only. Not a recommendation for protecting real secrets.
 
-import { bytesToB64, b64ToBytes, getSubtle, TEXT, TEXT_OUT, toCryptoBytes } from './cryptoBytes';
+import {
+  Base64Error,
+  bytesToB64,
+  b64ToBytes,
+  getSubtle,
+  TEXT,
+  TEXT_OUT,
+  toCryptoBytes,
+} from './cryptoBytes';
 
 export const RSA_MODULUS_BITS = 2048;
 export const RSA_HASH = 'SHA-256';
@@ -47,7 +55,7 @@ export async function generateRsaOaepKeyPair(): Promise<RsaOaepKeyPair> {
       publicExponent: new Uint8Array([1, 0, 1]),
       hash: RSA_HASH,
     },
-    true,
+    false,
     ['encrypt', 'decrypt'],
   )) as CryptoKeyPair;
   return { publicKey: pair.publicKey, privateKey: pair.privateKey };
@@ -87,7 +95,13 @@ export async function decryptWithPrivateKey(
     );
     return TEXT_OUT.decode(plaintext);
   } catch (error) {
-    if (error instanceof PublicKeyCannotDecryptError || error instanceof RsaOaepError) throw error;
+    if (
+      error instanceof PublicKeyCannotDecryptError ||
+      error instanceof RsaOaepError ||
+      error instanceof Base64Error
+    ) {
+      throw error;
+    }
     throw new RsaDecryptFailedError();
   }
 }
@@ -103,11 +117,18 @@ export async function tryDecryptWithPublicKey(
 ): Promise<string> {
   if (publicKey.type === 'public') {
     // Attempt the operation so the failure is visible in the demo, then throw a clear error.
+    let ciphertextBytes: Uint8Array;
+    try {
+      ciphertextBytes = b64ToBytes(packedCiphertext);
+    } catch (error) {
+      if (error instanceof Base64Error) throw error;
+      throw new PublicKeyCannotDecryptError();
+    }
     try {
       await getSubtle().decrypt(
         { name: 'RSA-OAEP' },
         publicKey,
-        toCryptoBytes(b64ToBytes(packedCiphertext)),
+        toCryptoBytes(ciphertextBytes),
       );
     } catch {
       throw new PublicKeyCannotDecryptError();
@@ -117,7 +138,3 @@ export async function tryDecryptWithPublicKey(
   return decryptWithPrivateKey(publicKey, packedCiphertext);
 }
 
-export async function exportPublicKeySpki(publicKey: CryptoKey): Promise<string> {
-  const spki = new Uint8Array(await getSubtle().exportKey('spki', publicKey));
-  return bytesToB64(spki);
-}
