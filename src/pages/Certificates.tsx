@@ -93,14 +93,14 @@ export function Certificates() {
         withdrawn. That is not every revoked leaf certificate. Firefox, starting with desktop
         Firefox 137, uses CRLite: a compact, regularly updated encoding of revoked certificates that
         appear in Certificate Transparency logs, queried locally so the visit is not revealed to an
-        OCSP server. Firefox 142.0, released 19 August 2025, disabled OCSP for domain-validated
-        certificates, according to Mozilla’s announcement published that same day. Apple devices are
-        periodically updated with an aggregated list of revoked and constrained certificates drawn
-        from CRLs; if a CA has too many revocations to list individually, a trust evaluation may
-        require a live OCSP response and fail if that response is not available. Those designs
-        improve on a blind soft-fail, but they still differ in coverage, freshness, and failure
-        behavior. This page does not claim that revocation always works, or that every revoked
-        certificate is caught in every browser.
+        OCSP server. Firefox 142 also disabled the OCSP fallback for domain-validated certificates
+        that the user’s CRLite data does not cover, according to a comment on Mozilla’s CRLite issue
+        tracker. Apple devices are periodically updated with an aggregated list of revoked and
+        constrained certificates drawn from CRLs; if a CA has too many revocations to list
+        individually, a trust evaluation may require a live OCSP response and fail if that response
+        is not available. Those designs improve on a blind soft-fail, but they still differ in
+        coverage, freshness, and failure behavior. This page does not claim that revocation always
+        works, or that every revoked certificate is caught in every browser.
       </p>
 
       <h2>Certificate Transparency</h2>

@@ -128,6 +128,32 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
       'href',
       'https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography',
     );
+    await expect(
+      sources.getByRole('link', {
+        name: 'Cybersecurity in an Era with Quantum Computers: Will We Be Ready?',
+        exact: true,
+      }),
+    ).toHaveAttribute('href', 'https://doi.org/10.1109/MSP.2018.3761723');
+    await expect(
+      sources.getByRole('link', {
+        name: 'Cybersecurity in an era with quantum computers: will we be ready?',
+        exact: true,
+      }),
+    ).toHaveAttribute('href', 'https://eprint.iacr.org/2015/1075');
+    await expect(
+      sources.getByRole('link', {
+        name: 'Securing the Nation Against Advanced Cryptographic Attacks',
+      }),
+    ).toHaveAttribute('href', /federalregister\.gov\/documents\/2026\/06\/25\/2026-12909/);
+    await expect(
+      sources.getByRole('link', {
+        name: 'Execution of the Migration to Post-Quantum Cryptography',
+      }),
+    ).toHaveAttribute(
+      'href',
+      /M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography\.pdf$/,
+    );
+    await expect(page.getByText(/federal policy, not NIST’s/)).toContainText('31 December 2031');
   });
 
   test('uses the timeline controls and keeps uncertainty visible', async ({ page }) => {
@@ -155,6 +181,41 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
         /does not pick a year when a cryptanalytically relevant quantum computer will exist/i,
       ),
     ).toBeVisible();
+  });
+
+  test('announces the chosen period in one polite live region, with a bar drawn to scale', async ({
+    page,
+  }) => {
+    await page.goto(PATH);
+    const demo = page.getByRole('region', { name: 'Demo 5: How long must this stay secret?' });
+    const live = demo.locator('[aria-live]');
+    await expect(live).toHaveCount(1);
+    await expect(live).toHaveAttribute('aria-live', 'polite');
+    await expect(live).toHaveAttribute('aria-atomic', 'true');
+    await expect(live).toContainText('A 25 years secrecy period starting today');
+    await expect(live).toContainText('must stay secret for 25 years');
+    await expect(demo.getByRole('status')).toHaveCount(0);
+    await expect(demo.getByText(/drawn to scale/i)).toBeVisible();
+
+    const bar = demo.getByTestId('secrecy-bar');
+    const fill = demo.getByTestId('secrecy-fill');
+    for (const [label, years] of [
+      ['1 year', 1],
+      ['10 years', 10],
+      ['50 years', 50],
+      ['100 years', 100],
+    ] as const) {
+      await demo.getByRole('radio', { name: label }).check();
+      await expect(live).toContainText(`must stay secret for ${label}`);
+      const barBox = await bar.boundingBox();
+      const fillBox = await fill.boundingBox();
+      expect(barBox).not.toBeNull();
+      expect(fillBox).not.toBeNull();
+      // The bar has a 2px border on each side, so compare against its inner width.
+      const innerWidth = (barBox?.width ?? 0) - 4;
+      expect(fillBox?.width ?? 0).toBeGreaterThan(0);
+      expect(Math.abs((fillBox?.width ?? 0) / innerWidth - years / 100)).toBeLessThan(0.02);
+    }
   });
 
   test('Go deeper opens from the keyboard and explains Mosca’s theorem without inventing dates', async ({

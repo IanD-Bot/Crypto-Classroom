@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SECRECY_YEARS,
+  MAX_SECRECY_YEARS,
   SECRECY_PERIODS,
   TIMELINE_UNCERTAINTY,
   harvestExplanation,
+  periodSharePercent,
   secrecyPeriodByYears,
 } from '../src/lib/secrecyTimeline';
 
@@ -35,5 +37,15 @@ describe('secrecyTimeline', () => {
 
   it('rejects a period that is not one of the teaching choices', () => {
     expect(() => secrecyPeriodByYears(7)).toThrow(/not one of the teaching choices/i);
+  });
+
+  it('draws the bar to scale: each period fills its share of the longest period', () => {
+    expect(MAX_SECRECY_YEARS).toBe(100);
+    expect(periodSharePercent(1)).toBe(1);
+    expect(periodSharePercent(25)).toBe(25);
+    expect(periodSharePercent(100)).toBe(100);
+    const shares = SECRECY_PERIODS.map((period) => periodSharePercent(period.years));
+    expect([...shares].sort((a, b) => a - b)).toEqual(shares);
+    expect(() => periodSharePercent(7)).toThrow(/not one of the teaching choices/i);
   });
 });

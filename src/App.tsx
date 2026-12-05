@@ -11,8 +11,9 @@ import { TlsHistory } from './pages/TlsHistory';
 import { PostQuantum } from './pages/PostQuantum';
 import { MlDsa } from './pages/MlDsa';
 import { NotFound } from './pages/NotFound';
-import { StubPage } from './pages/StubPage';
-import { SITE_ROUTES } from './routes';
+import { Practices } from './pages/Practices';
+import { Demos } from './pages/Demos';
+import { About } from './pages/About';
 
 // The style gallery is for tests and development only. `import.meta.env.MODE`
 // is replaced at build time, so the production bundle does not contain it.
@@ -34,20 +35,9 @@ export function App() {
         <Route path="/tls" element={<TlsHistory />} />
         <Route path="/post-quantum" element={<PostQuantum />} />
         <Route path="/ml-dsa" element={<MlDsa />} />
-        {SITE_ROUTES.filter(
-          (route) =>
-            route.path !== '/' &&
-            route.path !== '/how-encryption-works' &&
-            route.path !== '/types-and-uses' &&
-            route.path !== '/public-and-private-keys' &&
-            route.path !== '/rsa-key-sizes' &&
-            route.path !== '/certificates' &&
-            route.path !== '/tls' &&
-            route.path !== '/post-quantum' &&
-            route.path !== '/ml-dsa',
-        ).map((route) => (
-          <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
-        ))}
+        <Route path="/practices" element={<Practices />} />
+        <Route path="/demos" element={<Demos />} />
+        <Route path="/about" element={<About />} />
         {StyleGallery ? (
           <Route
             path="/_gallery"

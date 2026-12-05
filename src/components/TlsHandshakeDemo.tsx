@@ -19,13 +19,32 @@ function senderLabel(sender: HandshakeSender): string {
   return 'Both directions';
 }
 
-function protectionLabel(protection: HandshakeProtection): string {
+type TlsVersion = 'tls12' | 'tls13';
+
+/**
+ * TLS 1.3 protects its later handshake messages with dedicated handshake keys. TLS 1.2 has no such
+ * thing: its Finished message is simply the first one protected with the newly negotiated keys
+ * (RFC 5246, Section 7.4.9).
+ */
+function protectionLabel(protection: HandshakeProtection, version: TlsVersion): string {
   if (protection === 'clear') return 'Sent in the clear';
-  if (protection === 'handshake') return 'Encrypted with handshake keys';
+  if (protection === 'handshake') {
+    return version === 'tls13'
+      ? 'Encrypted with handshake keys'
+      : 'Encrypted with the newly negotiated keys';
+  }
   return 'Encrypted application data';
 }
 
-function MessageCard({ message, current }: { message: HandshakeMessage; current: boolean }) {
+function MessageCard({
+  message,
+  version,
+  current,
+}: {
+  message: HandshakeMessage;
+  version: TlsVersion;
+  current: boolean;
+}) {
   const badgeClass =
     message.protection === 'clear'
       ? 'handshake-badge handshake-badge-clear'
@@ -34,7 +53,7 @@ function MessageCard({ message, current }: { message: HandshakeMessage; current:
     <li className={current ? 'handshake-message handshake-message-current' : 'handshake-message'}>
       <p className="handshake-message-meta">
         <span className="handshake-sender">{senderLabel(message.sender)}</span>
-        <span className={badgeClass}>{protectionLabel(message.protection)}</span>
+        <span className={badgeClass}>{protectionLabel(message.protection, version)}</span>
       </p>
       <p className="handshake-message-name">{message.name}</p>
       <p className="handshake-message-detail">{message.detail}</p>
@@ -50,7 +69,7 @@ function Column({
 }: {
   label: string;
   headingId: string;
-  version: 'tls12' | 'tls13';
+  version: TlsVersion;
   step: number;
 }) {
   const flight = handshakeStepAt(step)[version];
@@ -64,6 +83,7 @@ function Column({
           <MessageCard
             key={message.id}
             message={message}
+            version={version}
             current={isNewAtStep(message.id, version, step)}
           />
         ))}
@@ -73,7 +93,8 @@ function Column({
 }
 
 export function TlsHandshakeDemo() {
-  const headingId = useId();
+  // Stable id so the demo index can link straight to this demo.
+  const headingId = 'demo-6-heading';
   const statusId = useId();
   const tls12HeadingId = useId();
   const tls13HeadingId = useId();
@@ -101,17 +122,29 @@ export function TlsHandshakeDemo() {
           {stepLabel}
         </p>
         <div className="handshake-controls">
-          <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0}>
+          {/*
+            aria-disabled, not disabled: a disabled button that has focus drops focus to <body>.
+            goTo() clamps the step, so a click on a dimmed button changes nothing.
+          */}
+          <button
+            type="button"
+            onClick={() => goTo(step - 1)}
+            aria-disabled={step === 0 ? 'true' : undefined}
+          >
             Previous
           </button>
           <button
             type="button"
             onClick={() => goTo(step + 1)}
-            disabled={step === LAST_HANDSHAKE_STEP}
+            aria-disabled={step === LAST_HANDSHAKE_STEP ? 'true' : undefined}
           >
             Next
           </button>
-          <button type="button" onClick={() => goTo(0)} disabled={step === 0}>
+          <button
+            type="button"
+            onClick={() => goTo(0)}
+            aria-disabled={step === 0 ? 'true' : undefined}
+          >
             Start over
           </button>
         </div>

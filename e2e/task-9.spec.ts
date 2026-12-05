@@ -147,8 +147,44 @@ test.describe('Task 9: ML-DSA, ML-KEM, and SLH-DSA', () => {
     await expect(
       sources.getByRole('link', {
         name: 'Recommendation for Random Number Generation Using Deterministic Random Bit Generators',
+        exact: true,
       }),
     ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.SP.800-90Ar1');
+    await expect(
+      sources.getByRole('link', { name: /June 2006 edition, withdrawn/ }),
+    ).toHaveAttribute(
+      'href',
+      'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-90.pdf',
+    );
+    await expect(
+      sources.getByRole('link', {
+        name: 'On the Possibility of a Back Door in the NIST SP800-90 Dual Ec Prng',
+      }),
+    ).toHaveAttribute('href', 'https://rump2007.cr.yp.to/15-shumow.pdf');
+    await expect(
+      sources.getByRole('link', {
+        name: 'On the Practical Exploitability of Dual EC in TLS Implementations',
+      }),
+    ).toHaveAttribute('href', /usenixsecurity14.*checkoway/);
+    await expect(
+      sources.getByRole('link', { name: 'Digital Signature Standard (DSS)' }),
+    ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.FIPS.186-5');
+    await expect(
+      sources.getByRole('link', {
+        name: 'Recommendation for Stateful Hash-Based Signature Schemes',
+      }),
+    ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.SP.800-208');
+    await expect(
+      page.getByText(/In September 2013, news reports prompted public concern/),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/In April 2014, after the comment period, NIST removed/),
+    ).toBeVisible();
+    await expect(page.getByText(/SelfTargetMSIS/).first()).toBeVisible();
+    await expect(page.getByText(/this page’s own explanation, not NIST’s wording/)).toBeVisible();
+    await expect(
+      page.getByText(/first-round candidates were announced in December 2017/),
+    ).toBeVisible();
     await expect(
       sources.getByRole('link', {
         name: 'NIST Removes Cryptography Algorithm from Random Number Generator Recommendations',

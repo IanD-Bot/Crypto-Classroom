@@ -64,13 +64,15 @@ export function PostQuantum() {
       </p>
       <p>
         Official migration dates are not a forecast of that machine either. NIST IR 8547 describes
-        U.S. federal planning targets, including post-quantum key establishment on the government’s
-        most sensitive systems by 31 December 2030 and a broader plan to deprecate
-        quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards
-        after 2035. Those are transition deadlines, not a claim that a cryptanalytically relevant
-        quantum computer will arrive in one of those years. NIST also says no such computer
-        currently threatens today’s security levels, and that the transition is starting before one
-        has been built.
+        U.S. federal planning targets. It cites Executive Order 14412 and OMB Memorandum M-26-15,
+        which require federal high value assets and high impact systems (outside national security
+        systems) to adopt post-quantum key establishment by 31 December 2030 and post-quantum
+        digital signatures by 31 December 2031. Those two dates are federal policy, not NIST’s.
+        NIST’s own plan is to deprecate quantum-vulnerable public-key cryptography after 2030 and
+        disallow it under NIST standards after 2035. All of these are transition deadlines, not a
+        claim that a cryptanalytically relevant quantum computer will arrive in one of those years.
+        NIST also says no such computer currently threatens today’s security levels, and that the
+        transition is starting before one has been built.
       </p>
 
       <h2>What this means for people, and for the world</h2>
@@ -89,19 +91,23 @@ export function PostQuantum() {
       <GoDeeper>
         <h2>Mosca’s theorem, without invented numbers</h2>
         <p>
-          NIST IR 8547 presents Mosca’s theorem as a planning comparison: if X is how many years the
-          data must stay secure, and Y is how long the transition will take, organizations need to
-          start moving before X + Y exceeds Z, the expected time until a cryptanalytically relevant
-          quantum computer is built. This page does not invent a value for Y or for Z. The demo lets
-          you choose only X, the secrecy period, and it leaves Z unmarked because no one knows that
-          year.
+          Michele Mosca laid out this comparison in “Cybersecurity in an era with quantum computers:
+          will we be ready?”, which appeared as an IACR ePrint preprint in 2015 and in IEEE Security
+          &amp; Privacy in 2018. NIST IR 8547 presents it as a planning comparison: if X is how many
+          years the data must stay secure, and Y is how long the transition will take, organizations
+          need to start moving before X + Y exceeds Z, the expected time until a cryptanalytically
+          relevant quantum computer is built. This page does not invent a value for Y or for Z. The
+          demo lets you choose only X, the secrecy period, and it leaves Z unmarked because no one
+          knows that year.
         </p>
         <p>
-          IR 8547 also notes that digital signatures are not vulnerable to harvest-now,
-          decrypt-later attacks in the same way, though migrating signatures is still urgent for
-          other reasons. The harvest-now risk that the demo illustrates is about confidentiality,
-          especially key exchange. The next page covers the standardized replacements: ML-KEM,
-          ML-DSA, and SLH-DSA.
+          IR 8547 describes the harvest-now threat in terms of encrypted data and key establishment,
+          and says the algorithm used for authentication may be transitioned at a different time.
+          This page’s own explanation, not NIST’s wording: a signature protects authenticity rather
+          than secrecy, so there is nothing for an attacker to decrypt later, though migrating
+          signatures is still urgent for other reasons. The harvest-now risk that the demo
+          illustrates is about confidentiality, especially key exchange. The next page covers the
+          standardized replacements: ML-KEM, ML-DSA, and SLH-DSA.
         </p>
       </GoDeeper>
 
