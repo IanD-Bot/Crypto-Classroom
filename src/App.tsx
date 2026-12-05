@@ -7,6 +7,7 @@ import { TypesAndUses } from './pages/TypesAndUses';
 import { PublicAndPrivateKeys } from './pages/PublicAndPrivateKeys';
 import { RsaKeySizes } from './pages/RsaKeySizes';
 import { Certificates } from './pages/Certificates';
+import { TlsHistory } from './pages/TlsHistory';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -28,6 +29,7 @@ export function App() {
         <Route path="/public-and-private-keys" element={<PublicAndPrivateKeys />} />
         <Route path="/rsa-key-sizes" element={<RsaKeySizes />} />
         <Route path="/certificates" element={<Certificates />} />
+        <Route path="/tls" element={<TlsHistory />} />
         {SITE_ROUTES.filter(
           (route) =>
             route.path !== '/' &&
@@ -35,7 +37,8 @@ export function App() {
             route.path !== '/types-and-uses' &&
             route.path !== '/public-and-private-keys' &&
             route.path !== '/rsa-key-sizes' &&
-            route.path !== '/certificates',
+            route.path !== '/certificates' &&
+            route.path !== '/tls',
         ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}

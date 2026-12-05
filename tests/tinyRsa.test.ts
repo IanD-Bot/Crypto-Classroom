@@ -5,6 +5,8 @@ import {
   KNOWN_TEACHING_P,
   KNOWN_TEACHING_Q,
   bitLength,
+  MAX_MODULUS_BITS,
+  TinyRsaError,
   factorTinyModulus,
   generateTinyModulus,
 } from '../src/lib/tinyRsa';
@@ -33,6 +35,14 @@ describe('tiny RSA teaching factorizer', () => {
     const factors = factorTinyModulus(generated.n);
     expect(factors.p).toBe(generated.p);
     expect(factors.q).toBe(generated.q);
+  });
+
+  it('refuses a modulus larger than the teaching bit cap', () => {
+    const tooLarge = 2n ** BigInt(MAX_MODULUS_BITS);
+    expect(bitLength(tooLarge)).toBeGreaterThan(MAX_MODULUS_BITS);
+    expect(() => factorTinyModulus(tooLarge)).toThrow(TinyRsaError);
+    expect(() => factorTinyModulus(tooLarge)).toThrow(/at most 42 bits/i);
+    expect(() => factorTinyModulus(KNOWN_TEACHING_MODULUS)).not.toThrow();
   });
 });
 
