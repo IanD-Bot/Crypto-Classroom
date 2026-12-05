@@ -41,8 +41,10 @@ export const SOURCE_RFC_4648 = {
 
 /**
  * NIST SP 800-38D, final 28 November 2007. NIST announced a revision in March
- * 2024 and issued a Rev. 1 pre-draft call in June 2026; the 2007 publication
- * is still the current final.
+ * 2024. An initial preliminary draft of Rev. 1 was published on 6 January 2025
+ * (comments closed 14 March 2025), and a second preliminary draft replaced it
+ * on 1 June 2026; see https://csrc.nist.gov/pubs/sp/800/38/d/r1/iprd. The 2007
+ * publication is still the current final.
  */
 export const SOURCE_SP_800_38D = {
   title: 'Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC',
@@ -58,4 +60,98 @@ export const HOW_ENCRYPTION_WORKS_SOURCES = [
   SOURCE_FIPS_197,
   SOURCE_RFC_4648,
   SOURCE_SP_800_38D,
+] as const satisfies readonly CitationInput[];
+
+/**
+ * IETF RFC 8446, August 2018. Obsoleted by RFC 9846 (July 2026), which is the
+ * current TLS 1.3 standard. Kept only as a historical pointer.
+ */
+export const SOURCE_RFC_8446 = {
+  title: 'The Transport Layer Security (TLS) Protocol Version 1.3',
+  body: 'IETF',
+  docNumber: 'RFC 8446',
+  year: 2018,
+  url: 'https://www.rfc-editor.org/rfc/rfc8446',
+} as const satisfies CitationInput;
+
+/** IETF RFC 9846, July 2026. Standards Track. Obsoletes RFC 8446. */
+export const SOURCE_RFC_9846 = {
+  title: 'The Transport Layer Security (TLS) Protocol Version 1.3',
+  body: 'IETF',
+  docNumber: 'RFC 9846',
+  year: 2026,
+  url: 'https://www.rfc-editor.org/rfc/rfc9846',
+} as const satisfies CitationInput;
+
+/** IETF RFC 8551, April 2019. */
+export const SOURCE_RFC_8551 = {
+  title: 'Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Message Specification',
+  body: 'IETF',
+  docNumber: 'RFC 8551',
+  year: 2019,
+  url: 'https://www.rfc-editor.org/rfc/rfc8551',
+} as const satisfies CitationInput;
+
+/** NIST FIPS 180-4, final 4 August 2015. NIST decided in March 2023 to revise it; no revised final has been issued. */
+export const SOURCE_FIPS_180_4 = {
+  title: 'Secure Hash Standard (SHS)',
+  body: 'NIST',
+  docNumber: 'FIPS 180-4',
+  year: 2015,
+  url: 'https://doi.org/10.6028/NIST.FIPS.180-4',
+} as const satisfies CitationInput;
+
+/** IETF RFC 5116, January 2008. */
+export const SOURCE_RFC_5116 = {
+  title: 'An Interface and Algorithms for Authenticated Encryption',
+  body: 'IETF',
+  docNumber: 'RFC 5116',
+  year: 2008,
+  url: 'https://www.rfc-editor.org/rfc/rfc5116',
+} as const satisfies CitationInput;
+
+/** IETF RFC 8018, January 2017. Informational; obsoletes RFC 2898. */
+export const SOURCE_RFC_8018 = {
+  title: 'PKCS #5: Password-Based Cryptography Specification Version 2.1',
+  body: 'IETF',
+  docNumber: 'RFC 8018',
+  year: 2017,
+  url: 'https://www.rfc-editor.org/rfc/rfc8018',
+} as const satisfies CitationInput;
+
+/**
+ * NIST SP 800-132, final 22 December 2010. NIST announced a revision in May
+ * 2023; as of December 2026 the 2010 publication is still the current final.
+ */
+export const SOURCE_SP_800_132 = {
+  title: 'Recommendation for Password-Based Key Derivation: Part 1: Storage Applications',
+  body: 'NIST',
+  docNumber: 'SP 800-132',
+  year: 2010,
+  url: 'https://doi.org/10.6028/NIST.SP.800-132',
+} as const satisfies CitationInput;
+
+/**
+ * OWASP Password Storage Cheat Sheet. Living document; wording and figures
+ * were checked against the live page on 5 December 2026.
+ */
+export const SOURCE_OWASP_PASSWORD_STORAGE = {
+  title: 'Password Storage Cheat Sheet',
+  body: 'OWASP',
+  docNumber: 'Password Storage Cheat Sheet',
+  url: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
+} as const satisfies CitationInput;
+
+export const TYPES_AND_USES_SOURCES = [
+  SOURCE_SP_800_57_PT1_R5,
+  SOURCE_FIPS_197,
+  SOURCE_FIPS_180_4,
+  SOURCE_SP_800_38D,
+  SOURCE_RFC_5116,
+  SOURCE_RFC_8018,
+  SOURCE_SP_800_132,
+  SOURCE_OWASP_PASSWORD_STORAGE,
+  SOURCE_RFC_4648,
+  SOURCE_RFC_9846,
+  SOURCE_RFC_8551,
 ] as const satisfies readonly CitationInput[];

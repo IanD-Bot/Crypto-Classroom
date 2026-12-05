@@ -42,6 +42,14 @@
 
   --color-selection-bg: #b8d1fa;
   --color-selection-text: #0b1a33;
+
+  --color-error-bg: #fdecea;
+  --color-error-border: #b42318;
+  --color-error-text: #7a1810;
+
+  --color-ok-bg: #e6f4ea;
+  --color-ok-border: #0d6b3a;
+  --color-ok-text: #0b4a2a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -79,5 +87,13 @@
 
     --color-selection-bg: #3a5a99;
     --color-selection-text: #ffffff;
+
+    --color-error-bg: #3a1612;
+    --color-error-border: #f0a8a0;
+    --color-error-text: #f8c9c3;
+
+    --color-ok-bg: #143326;
+    --color-ok-border: #7dcea0;
+    --color-ok-text: #c8f0d8;
   }
 }
