@@ -91,7 +91,6 @@ async function axeCheck(page: Page) {
   expect(results.violations).toEqual([]);
 }
 
-
 const PATH = 'rsa-key-sizes';
 
 test.describe('Task 5: RSA key sizes and the factoring demo', () => {
@@ -127,10 +126,9 @@ test.describe('Task 5: RSA key sizes and the factoring demo', () => {
       'href',
       'https://doi.org/10.6028/NIST.SP.800-131Ar2',
     );
-    await expect(table.getByRole('link', { name: 'SP 800-57 Part 1 Rev. 5' }).first()).toHaveAttribute(
-      'href',
-      'https://doi.org/10.6028/NIST.SP.800-57pt1r5',
-    );
+    await expect(
+      table.getByRole('link', { name: 'SP 800-57 Part 1 Rev. 5' }).first(),
+    ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.SP.800-57pt1r5');
     await expect(table.getByRole('link', { name: '2009/389' }).first()).toHaveAttribute(
       'href',
       'https://eprint.iacr.org/2009/389',
@@ -152,7 +150,9 @@ test.describe('Task 5: RSA key sizes and the factoring demo', () => {
 
     const sources = page.getByRole('region', { name: 'Sources' });
     await expect(
-      sources.getByRole('link', { name: 'Transitioning the Use of Cryptographic Algorithms and Key Lengths' }),
+      sources.getByRole('link', {
+        name: 'Transitioning the Use of Cryptographic Algorithms and Key Lengths',
+      }),
     ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.SP.800-131Ar2');
     await expect(
       sources.getByRole('link', { name: 'Transition to Post-Quantum Cryptography Standards' }),

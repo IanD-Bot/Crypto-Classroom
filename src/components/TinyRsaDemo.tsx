@@ -62,11 +62,11 @@ export function TinyRsaDemo() {
       <h2 id="demo-4-heading">Demo: factor a tiny teaching modulus</h2>
       <DemoDisclaimer />
       <p>
-        Real RSA keys are hundreds or thousands of bits long. This demo uses teaching sizes
-        only: a few tens of bits, small enough to factor in about a second in this browser. The
-        code is a simple teaching aid, not the Web Crypto API, and it must not be reused for real
-        secrets. A longer key is not just a little harder to factor; the work grows very quickly,
-        which is why the estimate table below does not treat 2048 bits as &quot;twice&quot; 1024.
+        Real RSA keys are hundreds or thousands of bits long. This demo uses teaching sizes only: a
+        few tens of bits, small enough to factor in about a second in this browser. The code is a
+        simple teaching aid, not the Web Crypto API, and it must not be reused for real secrets. A
+        longer key is not just a little harder to factor; the work grows very quickly, which is why
+        the estimate table below does not treat 2048 bits as &quot;twice&quot; 1024.
       </p>
       <div className="demo-panel">
         <p>
@@ -98,7 +98,10 @@ export function TinyRsaDemo() {
                 <code>{formatDecimal(result.q)}</code>
               </dd>
               <dt>Check</dt>
-              <dd>p × q equals n. This took {result.elapsedMs.toFixed(1)} milliseconds in this browser.</dd>
+              <dd>
+                p × q equals n. This took {result.elapsedMs.toFixed(1)} milliseconds in this
+                browser.
+              </dd>
             </dl>
           </div>
         ) : (

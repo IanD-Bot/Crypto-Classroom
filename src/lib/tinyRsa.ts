@@ -89,7 +89,8 @@ export function generateTinyModulus(): TinyModulus & TinyFactors {
  */
 export function factorTinyModulus(n: bigint): TinyFactors {
   if (n < 2n) throw new TinyRsaError('The value is too small to be an RSA modulus.');
-  if (isPrime(n)) throw new TinyRsaError('This value is prime, so it has no two-prime factorization.');
+  if (isPrime(n))
+    throw new TinyRsaError('This value is prime, so it has no two-prime factorization.');
 
   let p: bigint | null = null;
   if (n % 2n === 0n) {
