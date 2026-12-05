@@ -84,6 +84,8 @@ Task 6 adds `e2e/task-6.spec.ts`, which smokes `/certificates` in all four proje
 
 Task 7 adds `e2e/task-7.spec.ts`, which smokes `/tls` in all four projects, steps through the TLS 1.2 and TLS 1.3 handshake walk-through, and checks that RSA key exchange removal, forward secrecy, and citations for RFC 9846 and current hybrid post-quantum references are visible.
 
+Task 8 adds `e2e/task-8.spec.ts`, which smokes `/post-quantum` in all four projects, uses the secrecy-period controls on the harvest-now timeline, and checks that uncertainty is visible, citations are present, and the page does not present a single year for a cryptanalytically relevant quantum computer as fact.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration
