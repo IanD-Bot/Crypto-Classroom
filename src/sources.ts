@@ -625,3 +625,102 @@ export const POST_QUANTUM_SOURCES = [
   SOURCE_CISA_QUANTUM_READINESS_2023,
   SOURCE_NSA_PQC_ARMOR_2026,
 ] as const satisfies readonly CitationInput[];
+
+/** NIST FIPS 203, final 13 August 2024. Checked on 5 December 2026; still the current final. */
+export const SOURCE_FIPS_203 = {
+  title: 'Module-Lattice-Based Key-Encapsulation Mechanism Standard',
+  body: 'NIST',
+  docNumber: 'FIPS 203',
+  year: 2024,
+  url: 'https://doi.org/10.6028/NIST.FIPS.203',
+} as const satisfies CitationInput;
+
+/** NIST FIPS 204, final 13 August 2024. Checked on 5 December 2026; still the current final. */
+export const SOURCE_FIPS_204 = {
+  title: 'Module-Lattice-Based Digital Signature Standard',
+  body: 'NIST',
+  docNumber: 'FIPS 204',
+  year: 2024,
+  url: 'https://doi.org/10.6028/NIST.FIPS.204',
+} as const satisfies CitationInput;
+
+/** NIST FIPS 205, final 13 August 2024. Checked on 5 December 2026; still the current final. */
+export const SOURCE_FIPS_205 = {
+  title: 'Stateless Hash-Based Digital Signature Standard',
+  body: 'NIST',
+  docNumber: 'FIPS 205',
+  year: 2024,
+  url: 'https://doi.org/10.6028/NIST.FIPS.205',
+} as const satisfies CitationInput;
+
+/**
+ * NIST news announcement that the Secretary of Commerce approved FIPS 203, 204,
+ * and 205, 13 August 2024. Checked on 5 December 2026.
+ */
+export const SOURCE_NIST_PQC_FIPS_ANNOUNCEMENT_2024 = {
+  title:
+    'Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography',
+  body: 'NIST',
+  year: 2024,
+  url: 'https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips',
+} as const satisfies CitationInput;
+
+/**
+ * NIST IR 8413-upd1, July 2022, including updates as of 26 September 2022.
+ * This errata update supersedes the original IR 8413 of 5 July 2022. Checked
+ * on 5 December 2026.
+ */
+export const SOURCE_IR_8413_UPD1 = {
+  title:
+    'Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process',
+  body: 'NIST',
+  docNumber: 'IR 8413-upd1',
+  year: 2022,
+  url: 'https://doi.org/10.6028/NIST.IR.8413-upd1',
+} as const satisfies CitationInput;
+
+/**
+ * NIST IR 8545, final 11 March 2025. Records the selection of HQC for a future
+ * key-establishment standard. Checked on 5 December 2026.
+ */
+export const SOURCE_IR_8545 = {
+  title:
+    'Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process',
+  body: 'NIST',
+  docNumber: 'IR 8545',
+  year: 2025,
+  url: 'https://doi.org/10.6028/NIST.IR.8545',
+} as const satisfies CitationInput;
+
+/** NIST SP 800-90A Rev. 1, June 2015. Removes Dual_EC_DRBG. Checked on 5 December 2026. */
+export const SOURCE_SP_800_90A_R1 = {
+  title: 'Recommendation for Random Number Generation Using Deterministic Random Bit Generators',
+  body: 'NIST',
+  docNumber: 'SP 800-90A Rev. 1',
+  year: 2015,
+  url: 'https://doi.org/10.6028/NIST.SP.800-90Ar1',
+} as const satisfies CitationInput;
+
+/**
+ * NIST news announcement, 21 April 2014, that Dual_EC_DRBG was removed from the
+ * draft revision of SP 800-90A and that current users should transition. Checked
+ * on 5 December 2026.
+ */
+export const SOURCE_NIST_DUAL_EC_REMOVAL_2014 = {
+  title: 'NIST Removes Cryptography Algorithm from Random Number Generator Recommendations',
+  body: 'NIST',
+  year: 2014,
+  url: 'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations',
+} as const satisfies CitationInput;
+
+export const ML_DSA_SOURCES = [
+  SOURCE_FIPS_204,
+  SOURCE_FIPS_203,
+  SOURCE_FIPS_205,
+  SOURCE_NIST_PQC_FIPS_ANNOUNCEMENT_2024,
+  SOURCE_IR_8413_UPD1,
+  SOURCE_IR_8545,
+  SOURCE_IR_8547,
+  SOURCE_SP_800_90A_R1,
+  SOURCE_NIST_DUAL_EC_REMOVAL_2014,
+] as const satisfies readonly CitationInput[];
