@@ -66,8 +66,8 @@ export function RsaKeySizes() {
         hardware, and they do not always use the same wording; the table says that too.
       </p>
       <p>
-        Later measured factoring records are still far smaller than the sizes NIST allows today.
-        The RSA-240 challenge, a 795-bit modulus, was factored in December 2019, and RSA-250, a
+        Later measured factoring records are still far smaller than the sizes NIST allows today. The
+        RSA-240 challenge, a 795-bit modulus, was factored in December 2019, and RSA-250, a
         250-decimal-digit challenge modulus, was factored on 28 February 2020, both with the number
         field sieve, as announced by Boudot, Gaudry, Guillevic, Heninger, Thomé, and Zimmermann.
         Those are measurements of specific challenge numbers, not estimates for 2048-bit keys.
