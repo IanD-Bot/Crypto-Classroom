@@ -78,9 +78,9 @@ export function EcdsaDemo() {
         This demo generates an ECDSA key pair on the P-256 curve in your browser, using the Web
         Crypto API, and signs with SHA-256. Sign a message with the private key, then verify it with
         the public key. Change one character of the message and verification should fail. The
-        signature is the raw 64-byte concatenation of r and s (r||s), which is the IEEE P1363
-        format Web Crypto uses for ECDSA. It is not a DER-encoded signature, which is the default
-        encoding in many OpenSSL and Python tools. The keys stay in this page and are not saved.
+        signature is the raw 64-byte concatenation of r and s (r||s), which is the IEEE P1363 format
+        Web Crypto uses for ECDSA. It is not a DER-encoded signature, which is the default encoding
+        in many OpenSSL and Python tools. The keys stay in this page and are not saved.
       </p>
 
       <div className="demo-panel">

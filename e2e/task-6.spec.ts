@@ -96,7 +96,9 @@ const PATH = 'certificates';
 test.describe('Task 6: Certificate authorities, roots, and intermediates', () => {
   test('explains the chain of trust and shows the diagram', async ({ page }) => {
     await page.goto(PATH);
-    await expect(page.getByRole('heading', { level: 1, name: 'Certificate authorities' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Certificate authorities' }),
+    ).toBeVisible();
     await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
     const diagram = page.getByRole('figure').filter({

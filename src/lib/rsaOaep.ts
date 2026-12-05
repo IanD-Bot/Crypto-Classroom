@@ -125,11 +125,7 @@ export async function tryDecryptWithPublicKey(
       throw new PublicKeyCannotDecryptError();
     }
     try {
-      await getSubtle().decrypt(
-        { name: 'RSA-OAEP' },
-        publicKey,
-        toCryptoBytes(ciphertextBytes),
-      );
+      await getSubtle().decrypt({ name: 'RSA-OAEP' }, publicKey, toCryptoBytes(ciphertextBytes));
     } catch {
       throw new PublicKeyCannotDecryptError();
     }
@@ -137,4 +133,3 @@ export async function tryDecryptWithPublicKey(
   }
   return decryptWithPrivateKey(publicKey, packedCiphertext);
 }
-
