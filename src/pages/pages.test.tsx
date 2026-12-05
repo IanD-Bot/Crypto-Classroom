@@ -10,6 +10,7 @@ import {
   TYPES_AND_USES_SOURCES,
   TLS_HISTORY_SOURCES,
   POST_QUANTUM_SOURCES,
+  ML_DSA_SOURCES,
 } from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
@@ -19,6 +20,7 @@ import { RsaKeySizes } from './RsaKeySizes';
 import { Certificates } from './Certificates';
 import { TlsHistory } from './TlsHistory';
 import { PostQuantum } from './PostQuantum';
+import { MlDsa } from './MlDsa';
 import { TIMELINE_UNCERTAINTY } from '../lib/secrecyTimeline';
 
 function renderHome() {
@@ -431,6 +433,14 @@ function renderPostQuantum() {
   );
 }
 
+function renderMlDsa() {
+  return render(
+    <MemoryRouter initialEntries={['/ml-dsa']}>
+      <MlDsa />
+    </MemoryRouter>,
+  );
+}
+
 describe('TlsHistory', () => {
   it('tells the TLS story, including RSA key-exchange removal and forward secrecy', () => {
     renderTls();
@@ -558,6 +568,55 @@ describe('PostQuantum', () => {
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(POST_QUANTUM_SOURCES.length);
     for (const source of POST_QUANTUM_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
+  });
+});
+
+describe('MlDsa', () => {
+  it('covers ML-DSA, ML-KEM, and SLH-DSA and cites the current FIPS documents', () => {
+    renderMlDsa();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'ML-DSA, ML-KEM, and SLH-DSA' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What ML-DSA is' })).toBeInTheDocument();
+    expect(screen.getByText(/derived from CRYSTALS-Dilithium/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/FIPS 204/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ML-DSA-44/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('heading', { name: 'ML-KEM, the key-encapsulation companion' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/derived from CRYSTALS-KYBER/i)).toBeInTheDocument();
+    expect(screen.getByText(/ML-KEM-512/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'SLH-DSA, a hash-based alternative' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/based on SPHINCS\+/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/FIPS 203/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/FIPS 205/).length).toBeGreaterThan(0);
+  });
+
+  it('explains trustworthiness and contrasts Dual_EC_DRBG without a legal finding', () => {
+    renderMlDsa();
+    expect(
+      screen.getByRole('heading', { name: 'Why this process is designed to be trustworthy' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/public, multi-year, competition-like process/i)).toBeInTheDocument();
+    expect(screen.getByText(/no hidden parameters/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'A contrast: Dual_EC_DRBG' })).toBeInTheDocument();
+    expect(screen.getByText(/does not claim a legal finding/i)).toBeInTheDocument();
+    expect(screen.getByText(/SP 800-90A Revision 1/i)).toBeInTheDocument();
+    expect(screen.queryByText(/NSA backdoor/i)).not.toBeInTheDocument();
+  });
+
+  it('cites FIPS 203, 204, and 205 and the Dual_EC_DRBG materials', () => {
+    renderMlDsa();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(ML_DSA_SOURCES.length);
+    for (const source of ML_DSA_SOURCES) {
       expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
         'href',
         source.url,
