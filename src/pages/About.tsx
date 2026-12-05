@@ -32,8 +32,13 @@ export function About() {
       <p>
         Where a page makes a technical claim, it cites a primary source: the standard, the
         publisher’s announcement, or the original paper. The sources were checked against the live
-        documents while the pages were written. Standards and living documents change, so if a
-        decision depends on a detail, check the source itself.
+        documents while the pages were written, and a full review of every cited fact and link was
+        done on 5 December 2026. Its{' '}
+        <a href={`${REPO_URL}/blob/main/docs/ACCURACY-REVIEW.md`} rel="noopener noreferrer">
+          findings are published in the repository
+        </a>
+        . Standards and living documents change, so if a decision depends on a detail, check the
+        source itself.
       </p>
 
       <h2>Report a mistake</h2>

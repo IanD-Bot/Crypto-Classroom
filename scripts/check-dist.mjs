@@ -1,6 +1,16 @@
 // Sanity checks on the production build, run at the end of `npm run build`.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  NOT_FOUND_TITLE,
+  describeRoute,
+  escapeAttribute,
+  readRoutes,
+  readSiteDescription,
+  titleForRoute,
+  urlForRoute,
+} from './pages.mjs';
 
 const outDir = process.argv[2] ?? 'dist';
 const problems = [];
@@ -12,7 +22,7 @@ function files(dir) {
   });
 }
 
-for (const name of ['index.html', '404.html', 'favicon.svg']) {
+for (const name of ['index.html', '404.html', 'favicon.svg', 'social-preview.png']) {
   if (!existsSync(join(outDir, name))) problems.push(`missing ${name}`);
 }
 
@@ -24,6 +34,38 @@ if (existsSync(join(outDir, 'index.html'))) {
   if (/<(script|link)[^>]+(src|href)=["']https?:\/\//i.test(html)) {
     problems.push('index.html loads a third-party script or stylesheet');
   }
+}
+
+// One static page per route, each with its own title, description, and address.
+const routesFile = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'routes.ts');
+const routes = readRoutes(readFileSync(routesFile, 'utf8'));
+if (routes.length === 0) problems.push('found no routes in src/routes.ts');
+if (existsSync(join(outDir, 'index.html'))) {
+  const siteDescription = readSiteDescription(readFileSync(join(outDir, 'index.html'), 'utf8'));
+  for (const route of routes) {
+    const page = route.path === '/' ? 'index.html' : join(route.path.slice(1), 'index.html');
+    const file = join(outDir, page);
+    if (!existsSync(file)) {
+      problems.push(`missing ${page}`);
+      continue;
+    }
+    const html = readFileSync(file, 'utf8');
+    const title = escapeAttribute(titleForRoute(route));
+    if (!html.includes(`<title>${title}</title>`)) problems.push(`${page} has the wrong <title>`);
+    if (!html.includes(escapeAttribute(describeRoute(route, siteDescription)))) {
+      problems.push(`${page} has the wrong meta description`);
+    }
+    if (!html.includes(`content="${urlForRoute(route)}"`))
+      problems.push(`${page} has the wrong og:url`);
+  }
+}
+if (existsSync(join(outDir, '404.html'))) {
+  const html = readFileSync(join(outDir, '404.html'), 'utf8');
+  if (!html.includes('<meta name="robots" content="noindex" />')) {
+    problems.push('404.html does not ask search engines not to index it');
+  }
+  if (!html.includes(`<title>${NOT_FOUND_TITLE}</title>`))
+    problems.push('404.html has the wrong <title>');
 }
 
 for (const path of files(outDir).filter((p) => /\.(js|css|html)$/.test(p))) {

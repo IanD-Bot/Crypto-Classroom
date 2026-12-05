@@ -115,12 +115,14 @@ export function PublicAndPrivateKeys() {
           Signature Algorithm (DSA) from earlier editions may be used only to verify old signatures.
           ECDSA on P-256 is widely available in browsers through the Web Crypto API, and P-256 is
           one of the curves recommended in SP 800-186. The keys are much smaller than a 2048-bit RSA
-          key. The Web Crypto API returns an ECDSA signature in the IEEE P1363 format: the r value
-          followed by the s value, each 32 bytes for P-256, for a 64-byte signature (r||s). That is
-          not the ASN.1 DER encoding many OpenSSL and Python tools use by default, so a signature
-          copied from this demo will not verify in those tools unless it is converted. RSA-PSS,
-          specified in RFC 8017 and approved in FIPS 186-5, is the usual RSA alternative if you want
-          an RSA signature instead of an elliptic-curve one.
+          key. The Web Crypto specification defines an ECDSA signature as the r value followed by
+          the s value, each written as a fixed-length byte string: 32 bytes each for P-256, for a
+          64-byte signature (r||s). That layout is commonly called the IEEE P1363 format. It is not
+          the ASN.1 DER encoding, a sequence of two integers, that RFC 3279 defines for ECDSA
+          signatures in certificates and that many tools, such as OpenSSL, commonly use, so a
+          signature copied from this demo will not verify in those tools unless it is converted.
+          RSA-PSS, specified in RFC 8017 and approved in FIPS 186-5, is the usual RSA alternative if
+          you want an RSA signature instead of an elliptic-curve one.
         </p>
         <p>
           NIST also recommends that a key pair be used for one purpose: a pair used to decrypt

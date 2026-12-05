@@ -17,7 +17,10 @@ export function EcdsaDemo() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // aria-disabled, not disabled: a disabled button that has focus drops focus to <body>,
+  // so the handlers below ignore activation while busy or not ready.
   async function onGenerate() {
+    if (busy) return;
     setError(null);
     setResult(null);
     setSignature('');
@@ -33,7 +36,7 @@ export function EcdsaDemo() {
   }
 
   async function onSign() {
-    if (!keys) return;
+    if (busy || !keys) return;
     setError(null);
     setResult(null);
     setBusy(true);
@@ -50,7 +53,7 @@ export function EcdsaDemo() {
   }
 
   async function onVerify() {
-    if (!keys) return;
+    if (busy || !keys || signature.trim() === '') return;
     setError(null);
     setBusy(true);
     try {
@@ -65,6 +68,7 @@ export function EcdsaDemo() {
   }
 
   function tamperMessage() {
+    if (signature.trim() === '') return;
     const next = signedMessage === 'Meet me at noon' ? 'Meet me at nooo' : `${signedMessage}x`;
     setSignedMessage(next);
     setResult(null);
@@ -78,14 +82,15 @@ export function EcdsaDemo() {
         This demo generates an ECDSA key pair on the P-256 curve in your browser, using the Web
         Crypto API, and signs with SHA-256. Sign a message with the private key, then verify it with
         the public key. Change one character of the message and verification should fail. The
-        signature is the raw 64-byte concatenation of r and s (r||s), which is the IEEE P1363 format
-        Web Crypto uses for ECDSA. It is not a DER-encoded signature, which is the default encoding
-        in many OpenSSL and Python tools. The keys stay in this page and are not saved.
+        signature is the raw 64-byte concatenation of r and s (r||s), which the Web Crypto API uses
+        for ECDSA and which is commonly called the IEEE P1363 format. It is not a DER-encoded
+        signature, which is the encoding many OpenSSL and Python tools commonly use. The keys stay
+        in this page and are not saved.
       </p>
 
       <div className="demo-panel">
         <p>
-          <button type="button" onClick={onGenerate} disabled={busy}>
+          <button type="button" onClick={onGenerate} aria-disabled={busy || undefined}>
             Generate key pair
           </button>
         </p>
@@ -112,7 +117,7 @@ export function EcdsaDemo() {
           />
         </div>
         <p>
-          <button type="button" onClick={onSign} disabled={busy || !keys}>
+          <button type="button" onClick={onSign} aria-disabled={busy || !keys || undefined}>
             Sign with the private key
           </button>
         </p>
@@ -148,11 +153,15 @@ export function EcdsaDemo() {
           <button
             type="button"
             onClick={onVerify}
-            disabled={busy || !keys || signature.trim() === ''}
+            aria-disabled={busy || !keys || signature.trim() === '' || undefined}
           >
             Verify with the public key
           </button>{' '}
-          <button type="button" onClick={tamperMessage} disabled={signature.trim() === ''}>
+          <button
+            type="button"
+            onClick={tamperMessage}
+            aria-disabled={signature.trim() === '' || undefined}
+          >
             Change one character of the message
           </button>
         </p>

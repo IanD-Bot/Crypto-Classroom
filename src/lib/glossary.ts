@@ -64,6 +64,12 @@ const ENTRIES: readonly GlossaryEntry[] = [
     see: ['/post-quantum'],
   },
   {
+    term: 'ICAO',
+    definition:
+      'The International Civil Aviation Organization. It publishes Doc 9303, the specification for machine readable travel documents such as chip passports.',
+    see: ['/types-and-uses'],
+  },
+  {
     term: 'IEEE',
     definition:
       'The Institute of Electrical and Electronics Engineers, a professional organization that publishes technical standards and journals.',
@@ -634,7 +640,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'VPN',
     aka: ['VPNs', 'virtual private network'],
     definition:
-      'A virtual private network encrypts traffic between your device and a VPN server. It does not by itself encrypt a message all the way to its final recipient.',
+      'A restricted-use network built over a public one such as the internet, often by using encryption at hosts or gateways (RFC 4949). It protects the legs it covers, but by itself it is not end-to-end encryption to the final recipient.',
     see: ['/types-and-uses'],
   },
   {

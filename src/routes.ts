@@ -86,6 +86,26 @@ export const SITE_ROUTES = [
   },
 ] as const satisfies readonly SiteRoute[];
 
+/** The site-wide meta description. index.html carries the same text for readers without scripts. */
+export const SITE_DESCRIPTION =
+  'A free, plain-language guide to encryption, certificates, TLS, and post-quantum cryptography, with in-browser demos.';
+
+/**
+ * The meta description for a route. Keep in step with describeRoute() in
+ * scripts/pages.mjs, which writes the same text into each page's static HTML.
+ */
+export function routeDescription(route: SiteRoute): string {
+  return route.path === '/'
+    ? SITE_DESCRIPTION
+    : `${route.summary} Part of Crypto Classroom, a free plain-language guide to encryption.`;
+}
+
+/** The route for a pathname below the app base. A trailing slash is ignored. */
+export function findRoute(pathname: string): SiteRoute | undefined {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return SITE_ROUTES.find((route) => route.path === path);
+}
+
 export const HOME_ROUTE = SITE_ROUTES[0];
 
 /** Every route except Home, in nav order. */
