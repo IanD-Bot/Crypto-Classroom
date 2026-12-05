@@ -399,3 +399,140 @@ export const CERTIFICATES_SOURCES = [
   SOURCE_APPLE_TLS_SECURITY,
   SOURCE_MOZILLA_CRLITE_2025,
 ] as const satisfies readonly CitationInput[];
+
+/** IETF RFC 2246, January 1999. Historic. */
+export const SOURCE_RFC_2246 = {
+  title: 'The TLS Protocol Version 1.0',
+  body: 'IETF',
+  docNumber: 'RFC 2246',
+  year: 1999,
+  url: 'https://www.rfc-editor.org/rfc/rfc2246',
+} as const satisfies CitationInput;
+
+/** IETF RFC 4346, April 2006. Historic. */
+export const SOURCE_RFC_4346 = {
+  title: 'The Transport Layer Security (TLS) Protocol Version 1.1',
+  body: 'IETF',
+  docNumber: 'RFC 4346',
+  year: 2006,
+  url: 'https://www.rfc-editor.org/rfc/rfc4346',
+} as const satisfies CitationInput;
+
+/** IETF RFC 5246, August 2008. Obsoleted by RFC 8446 and RFC 9846. */
+export const SOURCE_RFC_5246 = {
+  title: 'The Transport Layer Security (TLS) Protocol Version 1.2',
+  body: 'IETF',
+  docNumber: 'RFC 5246',
+  year: 2008,
+  url: 'https://www.rfc-editor.org/rfc/rfc5246',
+} as const satisfies CitationInput;
+
+/** IETF RFC 6176, March 2011. */
+export const SOURCE_RFC_6176 = {
+  title: 'Prohibiting Secure Sockets Layer (SSL) Version 2.0',
+  body: 'IETF',
+  docNumber: 'RFC 6176',
+  year: 2011,
+  url: 'https://www.rfc-editor.org/rfc/rfc6176',
+} as const satisfies CitationInput;
+
+/** IETF RFC 7568, June 2015. */
+export const SOURCE_RFC_7568 = {
+  title: 'Deprecating Secure Sockets Layer Version 3.0',
+  body: 'IETF',
+  docNumber: 'RFC 7568',
+  year: 2015,
+  url: 'https://www.rfc-editor.org/rfc/rfc7568',
+} as const satisfies CitationInput;
+
+/** IETF RFC 8996, March 2021. Best Current Practice. */
+export const SOURCE_RFC_8996 = {
+  title: 'Deprecating TLS 1.0 and TLS 1.1',
+  body: 'IETF',
+  docNumber: 'RFC 8996',
+  year: 2021,
+  url: 'https://www.rfc-editor.org/rfc/rfc8996',
+} as const satisfies CitationInput;
+
+/**
+ * IETF RFC 9954, July 2026. Informational. Design discussion for hybrid
+ * key exchange in TLS 1.3. The standardized hybrid groups are in RFC 10024.
+ */
+export const SOURCE_RFC_9954 = {
+  title: 'Hybrid Key Exchange in TLS 1.3',
+  body: 'IETF',
+  docNumber: 'RFC 9954',
+  year: 2026,
+  url: 'https://www.rfc-editor.org/rfc/rfc9954',
+} as const satisfies CitationInput;
+
+/**
+ * IETF RFC 10024, August 2026. Proposed Standard. Defines X25519MLKEM768,
+ * SecP256r1MLKEM768, and SecP384r1MLKEM1024. Checked on 5 December 2026.
+ */
+export const SOURCE_RFC_10024 = {
+  title: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
+  body: 'IETF',
+  docNumber: 'RFC 10024',
+  year: 2026,
+  url: 'https://www.rfc-editor.org/rfc/rfc10024',
+} as const satisfies CitationInput;
+
+/**
+ * Google Online Security Blog, 13 September 2024. Announces Chrome 131
+ * switching the TLS 1.3 hybrid from the experimental X25519Kyber768
+ * code point to the ML-KEM hybrid at 0x11EC. Checked on 5 December 2026.
+ */
+export const SOURCE_CHROME_MLKEM_2024 = {
+  title: 'A new path for Kyber on the web',
+  body: 'Google Online Security Blog',
+  year: 2024,
+  url: 'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html',
+} as const satisfies CitationInput;
+
+/**
+ * Firefox 132.0 release notes, 29 October 2024. Added support for the
+ * TLS 1.3 post-quantum key exchange named mlkem768x25519, which is the
+ * X25519MLKEM768 group later standardized in RFC 10024. Checked on
+ * 5 December 2026.
+ */
+export const SOURCE_FIREFOX_132_NOTES = {
+  title: 'Firefox 132.0 Release Notes',
+  body: 'Mozilla',
+  year: 2024,
+  url: 'https://www.firefox.com/en-US/firefox/132.0/releasenotes/',
+} as const satisfies CitationInput;
+
+/**
+ * Mozilla Firefox administrator reference for the
+ * PostQuantumKeyAgreementEnabled policy. The live page, last updated
+ * 4 December 2026 and checked on 5 December 2026, says Firefox offers
+ * hybrid X25519 + ML-KEM-768 key agreement by default.
+ */
+export const SOURCE_FIREFOX_PQ_POLICY = {
+  title: 'PostQuantumKeyAgreementEnabled',
+  body: 'Firefox administrator reference',
+  year: 2026,
+  url: 'https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/',
+} as const satisfies CitationInput;
+
+/**
+ * RFC 8446 is the original TLS 1.3 publication, now obsoleted. It is linked
+ * from the TLS history page prose rather than this list, because it shares
+ * its official title with RFC 9846, the current standard.
+ */
+export const TLS_HISTORY_SOURCES = [
+  SOURCE_RFC_6176,
+  SOURCE_RFC_7568,
+  SOURCE_RFC_2246,
+  SOURCE_RFC_4346,
+  SOURCE_RFC_5246,
+  SOURCE_RFC_8996,
+  SOURCE_RFC_9846,
+  SOURCE_RFC_9954,
+  SOURCE_RFC_10024,
+  SOURCE_CHROME_MLKEM_2024,
+  SOURCE_FIREFOX_132_NOTES,
+  SOURCE_FIREFOX_PQ_POLICY,
+  SOURCE_APPLE_TLS_SECURITY,
+] as const satisfies readonly CitationInput[];
