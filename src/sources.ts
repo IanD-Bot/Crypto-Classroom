@@ -658,7 +658,8 @@ export const SOURCE_FIPS_205 = {
  * and 205, 13 August 2024. Checked on 5 December 2026.
  */
 export const SOURCE_NIST_PQC_FIPS_ANNOUNCEMENT_2024 = {
-  title: 'Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography',
+  title:
+    'Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography',
   body: 'NIST',
   year: 2024,
   url: 'https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips',
@@ -670,7 +671,8 @@ export const SOURCE_NIST_PQC_FIPS_ANNOUNCEMENT_2024 = {
  * on 5 December 2026.
  */
 export const SOURCE_IR_8413_UPD1 = {
-  title: 'Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process',
+  title:
+    'Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process',
   body: 'NIST',
   docNumber: 'IR 8413-upd1',
   year: 2022,
@@ -682,7 +684,8 @@ export const SOURCE_IR_8413_UPD1 = {
  * key-establishment standard. Checked on 5 December 2026.
  */
 export const SOURCE_IR_8545 = {
-  title: 'Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process',
+  title:
+    'Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process',
   body: 'NIST',
   docNumber: 'IR 8545',
   year: 2025,

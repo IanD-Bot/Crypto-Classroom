@@ -32,8 +32,8 @@ export function MlDsa() {
       <p>
         As of 5 December 2026, the 13 August 2024 finals of FIPS 203, 204, and 205 remain the
         current standards. NIST’s publication pages for FIPS 203 and FIPS 204 also list errata —
-        minor issues that NIST says will be corrected in a future update or revision. Those lists
-        do not withdraw the 2024 standards, and this page cites the current finals.
+        minor issues that NIST says will be corrected in a future update or revision. Those lists do
+        not withdraw the 2024 standards, and this page cites the current finals.
       </p>
 
       <h2>Why new signatures matter</h2>
@@ -64,10 +64,10 @@ export function MlDsa() {
         with CRYSTALS-KYBER for key establishment and SPHINCS+ as a hash-based signature.
       </p>
       <p>
-        The resulting standards publish their algorithms and parameter sets in full. Anyone can
-        read the constants and the steps. There are no hidden parameters that only the designers
-        can check. That openness is part of how the process is meant to earn trust: the claims can
-        be inspected, criticized, and, if needed, corrected in public.
+        The resulting standards publish their algorithms and parameter sets in full. Anyone can read
+        the constants and the steps. There are no hidden parameters that only the designers can
+        check. That openness is part of how the process is meant to earn trust: the claims can be
+        inspected, criticized, and, if needed, corrected in public.
       </p>
 
       <h2>A contrast: Dual_EC_DRBG</h2>
@@ -84,23 +84,23 @@ export function MlDsa() {
       <p>
         In April 2014, NIST recommended against using Dual_EC_DRBG and removed it from a draft
         revision of its random-bit-generator recommendation, citing both its own evaluation and a
-        lack of public confidence. In June 2015, NIST published SP 800-90A Revision 1, which
-        removes Dual_EC_DRBG entirely and keeps the other approved generators. This page does not
-        claim a legal finding about who designed that weakness, or whether it was inserted on
-        purpose. The lesson for later standards is the one above: published, inspectable parameters
-        and no unexplained constants.
+        lack of public confidence. In June 2015, NIST published SP 800-90A Revision 1, which removes
+        Dual_EC_DRBG entirely and keeps the other approved generators. This page does not claim a
+        legal finding about who designed that weakness, or whether it was inserted on purpose. The
+        lesson for later standards is the one above: published, inspectable parameters and no
+        unexplained constants.
       </p>
 
       <h2>ML-KEM, the key-encapsulation companion</h2>
       <p>
-        FIPS 203 specifies ML-KEM, a key-encapsulation mechanism derived from CRYSTALS-KYBER. A
-        KEM lets two parties establish a shared secret key over a public channel. That secret can
-        then be used with symmetric algorithms such as AES. This is the post-quantum companion to
-        the key-establishment role that RSA and Diffie–Hellman have played. FIPS 203 approves three
+        FIPS 203 specifies ML-KEM, a key-encapsulation mechanism derived from CRYSTALS-KYBER. A KEM
+        lets two parties establish a shared secret key over a public channel. That secret can then
+        be used with symmetric algorithms such as AES. This is the post-quantum companion to the
+        key-establishment role that RSA and Diffie–Hellman have played. FIPS 203 approves three
         parameter sets, in order of increasing security strength and decreasing performance:
-        ML-KEM-512, ML-KEM-768, and ML-KEM-1024. NIST describes the security of ML-KEM as related
-        to the difficulty of the Module Learning with Errors problem, and says that at present
-        ML-KEM is believed to be secure even against an adversary who has a quantum computer.
+        ML-KEM-512, ML-KEM-768, and ML-KEM-1024. NIST describes the security of ML-KEM as related to
+        the difficulty of the Module Learning with Errors problem, and says that at present ML-KEM
+        is believed to be secure even against an adversary who has a quantum computer.
       </p>
 
       <h2>SLH-DSA, a hash-based alternative</h2>
@@ -110,10 +110,10 @@ export function MlDsa() {
         signature so that the signature portfolio would not rest only on lattices. SLH-DSA uses
         approved hash functions, and its security is meant to follow from those hashes rather than
         from module-lattice problems. “Stateless” means the signer does not have to remember how
-        many signatures it has already created, unlike the earlier stateful hash-based schemes in
-        SP 800-208. In the third-round report, NIST recommended Dilithium as the primary signature
-        to implement and included SPHINCS+ so the signature portfolio would not rest only on
-        lattices. SLH-DSA is that conservative, hash-based alternative.
+        many signatures it has already created, unlike the earlier stateful hash-based schemes in SP
+        800-208. In the third-round report, NIST recommended Dilithium as the primary signature to
+        implement and included SPHINCS+ so the signature portfolio would not rest only on lattices.
+        SLH-DSA is that conservative, hash-based alternative.
       </p>
 
       <GoDeeper>
@@ -147,9 +147,9 @@ export function MlDsa() {
           later identified on the project page as FIPS 206, for a signature derived from FALCON.
           That standard is still in development and is not cited here as a finished FIPS. In March
           2025, NIST IR 8545 reported that HQC was selected as the only fourth-round
-          key-establishment algorithm to standardize, to add a non-lattice option alongside
-          ML-KEM. A FIPS for HQC has not been published as of 5 December 2026. This page covers
-          the three current finals: FIPS 203, 204, and 205.
+          key-establishment algorithm to standardize, to add a non-lattice option alongside ML-KEM.
+          A FIPS for HQC has not been published as of 5 December 2026. This page covers the three
+          current finals: FIPS 203, 204, and 205.
         </p>
       </GoDeeper>
 
