@@ -157,11 +157,21 @@ test.describe('navigation', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   });
 
-  test('404.html is a copy of the app shell, for GitHub Pages deep links', async ({ request }) => {
-    const index = await request.get('index.html');
-    const notFound = await request.get('404.html');
-    expect(notFound.ok()).toBe(true);
-    expect(await notFound.text()).toBe(await index.text());
+  test('404.html is the app shell with a not-found title, for GitHub Pages', async ({
+    request,
+  }) => {
+    const index = await (await request.get('index.html')).text();
+    const notFoundResponse = await request.get('404.html');
+    expect(notFoundResponse.ok()).toBe(true);
+    const notFound = await notFoundResponse.text();
+    // Same app: the same root element and the same scripts and styles.
+    const assets = (html: string) => html.match(/\/Crypto-Classroom\/assets\/[^"]+/g);
+    expect(assets(notFound)).toEqual(assets(index));
+    expect(notFound).toContain('<div id="root"></div>');
+    // Different head: its own title, and a request not to be indexed.
+    expect(notFound).toContain('<title>Page not found | Crypto Classroom</title>');
+    expect(notFound).toContain('<meta name="robots" content="noindex" />');
+    expect(index).not.toContain('noindex');
   });
 });
 

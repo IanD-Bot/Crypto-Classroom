@@ -37,8 +37,11 @@ export function AesGcmPasswordDemo() {
     }
   })();
 
+  // aria-disabled, not disabled: a disabled button that has focus drops focus to <body>,
+  // so the handlers below ignore activation while busy or not ready.
   async function onEncrypt(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setEncryptError(null);
     setDecryptError(null);
     setPlaintext(null);
@@ -57,6 +60,7 @@ export function AesGcmPasswordDemo() {
 
   async function onDecrypt(event: FormEvent) {
     event.preventDefault();
+    if (busy || packed.trim() === '') return;
     setDecryptError(null);
     setPlaintext(null);
     setBusy(true);
@@ -108,7 +112,7 @@ export function AesGcmPasswordDemo() {
           />
         </div>
         <p>
-          <button type="submit" disabled={busy}>
+          <button type="submit" aria-disabled={busy || undefined}>
             Encrypt
           </button>
         </p>
@@ -186,7 +190,7 @@ export function AesGcmPasswordDemo() {
           />
         </div>
         <p>
-          <button type="submit" disabled={busy || packed.trim() === ''}>
+          <button type="submit" aria-disabled={busy || packed.trim() === '' || undefined}>
             Decrypt
           </button>
         </p>

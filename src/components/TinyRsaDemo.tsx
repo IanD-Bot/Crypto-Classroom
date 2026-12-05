@@ -29,7 +29,10 @@ export function TinyRsaDemo() {
     };
   }, []);
 
+  // aria-disabled, not disabled: a disabled button that has focus drops focus to <body>,
+  // so the handlers below ignore activation while busy or not ready.
   function run(source: 'known' | 'random') {
+    if (busy) return;
     setError(null);
     setBusy(true);
     if (workTimer.current !== undefined) window.clearTimeout(workTimer.current);
@@ -83,10 +86,10 @@ export function TinyRsaDemo() {
       </p>
       <div className="demo-panel">
         <p>
-          <button type="button" onClick={() => run('known')} disabled={busy}>
+          <button type="button" onClick={() => run('known')} aria-disabled={busy || undefined}>
             Factor the known teaching modulus
           </button>{' '}
-          <button type="button" onClick={() => run('random')} disabled={busy}>
+          <button type="button" onClick={() => run('random')} aria-disabled={busy || undefined}>
             Generate and factor a random tiny modulus
           </button>
         </p>

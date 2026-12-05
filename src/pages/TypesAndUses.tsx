@@ -30,12 +30,15 @@ export function TypesAndUses() {
         <li>
           <strong>Phones and disks.</strong> Many phones and computers can encrypt stored files or
           the whole disk. The data at rest is unreadable without the key, which is often unlocked
-          when you sign in.
+          when you sign in. NIST describes full disk, volume, and file or folder encryption for end
+          user devices in SP 800-111.
         </li>
         <li>
           <strong>Messaging.</strong> Many messaging apps encrypt data as it travels. Some also
-          encrypt end to end, so the service that carries the message cannot read it. The next pages
-          explain the public and private keys that those designs often use.
+          encrypt end to end, so the service that carries the message cannot read it. RFC 4949
+          defines end-to-end encryption as keeping data encrypted from its source until it reaches
+          its intended final destination. The next pages explain the public and private keys that
+          those designs often use.
         </li>
         <li>
           <strong>Email.</strong> Ordinary email is often not encrypted end to end. There is a
@@ -43,14 +46,16 @@ export function TypesAndUses() {
           they are optional and not used for every message.
         </li>
         <li>
-          <strong>Virtual private networks (VPNs).</strong> A VPN encrypts traffic between your
-          device and a VPN endpoint, so that path is not readable as cleartext. It does not, by
-          itself, encrypt a message all the way to its final recipient.
+          <strong>Virtual private networks (VPNs).</strong> RFC 4949 describes a VPN as a
+          restricted-use network built over a public one, often by using encryption at hosts or
+          gateways. Where it does, traffic between those two points is not readable as cleartext. It
+          does not, by itself, encrypt a message all the way to its final recipient.
         </li>
         <li>
           <strong>Identity documents.</strong> Some electronic identity documents, including many
-          passports with a chip, use cryptography to protect data stored on the document and to help
-          a reader check that the data has not been altered.
+          passports with a chip, use cryptography. ICAO Doc 9303 Part 11 specifies protocols that
+          prevent skimming of the chip, prevent eavesdropping between the chip and a reader, and let
+          a reader check that the stored data is authentic.
         </li>
       </ul>
 
