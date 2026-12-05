@@ -381,8 +381,7 @@ export const SOURCE_APPLE_TLS_SECURITY = {
  * checked on 5 December 2026.
  */
 export const SOURCE_MOZILLA_CRLITE_2025 = {
-  title:
-    'CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox',
+  title: 'CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox',
   body: 'Mozilla Hacks',
   year: 2025,
   url: 'https://hacks.mozilla.org/2025/08/crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox/',

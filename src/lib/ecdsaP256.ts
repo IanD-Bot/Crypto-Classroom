@@ -1,13 +1,6 @@
 // ECDSA P-256 teaching demo only. Not a recommendation for protecting real secrets.
 
-import {
-  Base64Error,
-  bytesToB64,
-  b64ToBytes,
-  getSubtle,
-  TEXT,
-  toCryptoBytes,
-} from './cryptoBytes';
+import { Base64Error, bytesToB64, b64ToBytes, getSubtle, TEXT, toCryptoBytes } from './cryptoBytes';
 
 export const ECDSA_CURVE = 'P-256';
 export const ECDSA_HASH = 'SHA-256';
@@ -68,4 +61,3 @@ export async function verifySignature(
     return false;
   }
 }
-

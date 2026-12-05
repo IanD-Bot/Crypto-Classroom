@@ -340,7 +340,9 @@ describe('Certificate authorities', () => {
 
   it('covers roots, revocation limits, and Certificate Transparency, with citations', () => {
     renderCertificates();
-    expect(screen.getByRole('heading', { name: 'Why roots are kept isolated' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Why roots are kept isolated' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'What a root store is' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Revocation, and why it is not perfect' }),
@@ -348,9 +350,7 @@ describe('Certificate authorities', () => {
     expect(screen.getAllByText(/revocation is not a complete guarantee/i).length).toBeGreaterThan(
       0,
     );
-    expect(
-      screen.getByText(/does not claim that revocation always works/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
     expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 5280/).length).toBeGreaterThan(0);
