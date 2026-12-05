@@ -94,6 +94,7 @@ export function AesGcmPasswordDemo() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             autoComplete="off"
+            spellCheck={false}
           />
         </div>
         <div className="demo-field">
