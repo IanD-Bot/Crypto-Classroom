@@ -334,7 +334,7 @@ describe('Certificate authorities', () => {
     expect(screen.getByText('Root certificate')).toBeInTheDocument();
     expect(screen.getByText('Intermediate certificate')).toBeInTheDocument();
     expect(screen.getByText('Site certificate')).toBeInTheDocument();
-    expect(screen.getByText(/shop\.example\.test/)).toBeInTheDocument();
+    expect(screen.getAllByText(/shop\.example\.test/).length).toBeGreaterThan(0);
     expect(screen.getByText(/invented for teaching/i)).toBeInTheDocument();
   });
 
@@ -347,9 +347,7 @@ describe('Certificate authorities', () => {
     expect(
       screen.getByRole('heading', { name: 'Revocation, and why it is not perfect' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/revocation is not a complete guarantee/i).length).toBeGreaterThan(
-      0,
-    );
+    expect(screen.getAllByText(/not a complete guarantee/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
     expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);

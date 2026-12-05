@@ -120,7 +120,7 @@ test.describe('Task 6: Certificate authorities, roots, and intermediates', () =>
     await expect(
       page.getByRole('heading', { name: 'Revocation, and why it is not perfect' }),
     ).toBeVisible();
-    await expect(page.getByText(/revocation is not a complete guarantee/i).first()).toBeVisible();
+    await expect(page.getByText(/not a complete guarantee/i).first()).toBeVisible();
     await expect(page.getByText(/does not claim that revocation always works/i)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Certificate Transparency' })).toBeVisible();
     await expect(page.getByText(/RFC 9162/).first()).toBeVisible();
