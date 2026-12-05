@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { HowEncryptionWorks } from './pages/HowEncryptionWorks';
 import { TypesAndUses } from './pages/TypesAndUses';
+import { PublicAndPrivateKeys } from './pages/PublicAndPrivateKeys';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -22,11 +23,13 @@ export function App() {
         <Route index element={<Home />} />
         <Route path="/how-encryption-works" element={<HowEncryptionWorks />} />
         <Route path="/types-and-uses" element={<TypesAndUses />} />
+        <Route path="/public-and-private-keys" element={<PublicAndPrivateKeys />} />
         {SITE_ROUTES.filter(
           (route) =>
             route.path !== '/' &&
             route.path !== '/how-encryption-works' &&
-            route.path !== '/types-and-uses',
+            route.path !== '/types-and-uses' &&
+            route.path !== '/public-and-private-keys',
         ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}

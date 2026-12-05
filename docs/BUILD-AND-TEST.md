@@ -55,7 +55,7 @@ Vitest runs the tests in `src/**/*.test.{ts,tsx}` (components and routes) and `t
 - a theme test that reads `src/styles/theme.css` and checks every color pair against WCAG AA (4.5:1 for text, 3:1 for borders, focus rings, and scrollbars) in light and dark mode;
 - a privacy test that fails on analytics, cookie, storage, or third-party script code.
 
-Task 3 adds unit tests for the AES-GCM password demo (round trip, wrong password, and packing of the salt, iteration count, nonce, and ciphertext). Later tasks add the remaining demo logic tests (signature verify and tamper, tiny-RSA factoring, and estimate tables). Unit tests must not call the network.
+Task 3 adds unit tests for the AES-GCM password demo (round trip, wrong password, and packing of the salt, iteration count, nonce, and ciphertext). Task 4 adds unit tests for the RSA-OAEP demo (round trip, a wrong private key, and an attempt to decrypt with the public key) and the ECDSA P-256 demo (sign and verify, a tampered message or signature, and a wrong public key). Later tasks add the remaining demo logic tests (tiny-RSA factoring and estimate tables). Unit tests must not call the network.
 
 ## End-to-end tests
 
@@ -75,6 +75,8 @@ The `e2e` build also contains a `/_gallery` page that shows every shared compone
 Task 2 adds `e2e/task-2.spec.ts`, which smokes the home page and `/how-encryption-works` in all four projects: it checks the illustrations, keyboard use of "Go deeper," citation links, axe, and that body text, the illustration, and the open disclosure meet WCAG AA contrast.
 
 Task 3 adds `e2e/task-3.spec.ts`, which smokes `/types-and-uses` in all four projects and completes an AES-GCM password encrypt and decrypt round trip plus a wrong-password failure.
+
+Task 4 adds `e2e/task-4.spec.ts`, which smokes `/public-and-private-keys` in all four projects, completes an RSA-OAEP generate-encrypt-decrypt path (including a failed decrypt with the public key), and completes an ECDSA sign-verify path plus a failed check after one character of the message is changed.
 
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
