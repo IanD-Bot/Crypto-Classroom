@@ -398,7 +398,9 @@ describe('TlsHistory', () => {
         name: 'Demo 6: Compare a TLS 1.2 handshake with a TLS 1.3 handshake',
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'TLS 1.2, with RSA key exchange' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'TLS 1.2, with RSA key exchange' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'TLS 1.3' })).toBeInTheDocument();
     expect(screen.getByText('Step 1 of 5: The client hello')).toBeInTheDocument();
     expect(screen.getAllByText('ClientHello').length).toBe(2);
@@ -406,11 +408,15 @@ describe('TlsHistory', () => {
     const next = screen.getByRole('button', { name: 'Next' });
     await user.click(next);
     expect(screen.getByText(/no ServerKeyExchange here/i)).toBeInTheDocument();
-    expect(screen.getByText(/Everything after it in this flight is encrypted/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Everything after it in this flight is encrypted/i),
+    ).toBeInTheDocument();
 
     await user.click(next);
     expect(screen.getByText('ClientKeyExchange')).toBeInTheDocument();
-    expect(screen.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/The 1-RTT handshake is complete/i)).toBeInTheDocument();
 
     await user.click(next);
@@ -436,10 +442,11 @@ describe('TlsHistory', () => {
         source.url,
       );
     }
-    expect(within(sources).getByRole('link', { name: 'The Transport Layer Security (TLS) Protocol Version 1.3' })).toHaveAttribute(
-      'href',
-      'https://www.rfc-editor.org/rfc/rfc9846',
-    );
+    expect(
+      within(sources).getByRole('link', {
+        name: 'The Transport Layer Security (TLS) Protocol Version 1.3',
+      }),
+    ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9846');
     expect(
       within(sources).getByRole('link', {
         name: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',

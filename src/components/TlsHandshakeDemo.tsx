@@ -25,13 +25,7 @@ function protectionLabel(protection: HandshakeProtection): string {
   return 'Encrypted application data';
 }
 
-function MessageCard({
-  message,
-  current,
-}: {
-  message: HandshakeMessage;
-  current: boolean;
-}) {
+function MessageCard({ message, current }: { message: HandshakeMessage; current: boolean }) {
   const badgeClass =
     message.protection === 'clear'
       ? 'handshake-badge handshake-badge-clear'
@@ -123,18 +117,8 @@ export function TlsHandshakeDemo() {
         </div>
       </div>
       <div className="handshake-columns">
-        <Column
-          label={TLS12_COLUMN_LABEL}
-          headingId={tls12HeadingId}
-          version="tls12"
-          step={step}
-        />
-        <Column
-          label={TLS13_COLUMN_LABEL}
-          headingId={tls13HeadingId}
-          version="tls13"
-          step={step}
-        />
+        <Column label={TLS12_COLUMN_LABEL} headingId={tls12HeadingId} version="tls12" step={step} />
+        <Column label={TLS13_COLUMN_LABEL} headingId={tls13HeadingId} version="tls13" step={step} />
       </div>
     </section>
   );

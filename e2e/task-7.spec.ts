@@ -127,7 +127,10 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9954');
     await expect(
       sources.getByRole('link', { name: 'A new path for Kyber on the web' }),
-    ).toHaveAttribute('href', 'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html');
+    ).toHaveAttribute(
+      'href',
+      'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html',
+    );
     await expect(sources.getByRole('link', { name: 'TLS security' })).toHaveAttribute(
       'href',
       'https://support.apple.com/guide/security/tls-security-sec100a75d12/web',
@@ -186,7 +189,9 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     await summary.focus();
     await page.keyboard.press('Enter');
     await expect(heading).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Hybrid post-quantum key exchange' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Hybrid post-quantum key exchange' }),
+    ).toBeVisible();
     await expect(page.getByText(/RFC 9846, Figure 1/i)).toBeVisible();
   });
 

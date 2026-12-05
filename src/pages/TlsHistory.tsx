@@ -28,12 +28,11 @@ export function TlsHistory() {
         2008, is still widely used, but it is no longer the current version of the protocol.
       </p>
       <p>
-        TLS 1.3 was first published as{' '}
-        <a href={SOURCE_RFC_8446.url}>RFC 8446</a> in August 2018. The current TLS 1.3 standard is
-        RFC 9846, published in July 2026. RFC 9846 is a backward-compatible maintenance revision: it
-        keeps the same TLS version number as RFC 8446 and obsoletes that document. The major design
-        differences from TLS 1.2 that this page describes were already in RFC 8446 and are restated
-        in RFC 9846.
+        TLS 1.3 was first published as <a href={SOURCE_RFC_8446.url}>RFC 8446</a> in August 2018.
+        The current TLS 1.3 standard is RFC 9846, published in July 2026. RFC 9846 is a
+        backward-compatible maintenance revision: it keeps the same TLS version number as RFC 8446
+        and obsoletes that document. The major design differences from TLS 1.2 that this page
+        describes were already in RFC 8446 and are restated in RFC 9846.
       </p>
 
       <h2>What changed in TLS 1.3, and why it matters</h2>
@@ -79,13 +78,13 @@ export function TlsHistory() {
         <h2>How this maps to the RFCs</h2>
         <p>
           The TLS 1.2 column follows the classic full handshake in RFC 5246, without a client
-          certificate: ClientHello; ServerHello, Certificate, and ServerHelloDone; ClientKeyExchange,
-          ChangeCipherSpec, and Finished; then the server ChangeCipherSpec and Finished. In static
-          RSA key exchange, ServerKeyExchange is omitted because the client encrypts the premaster
-          secret to the server’s RSA certificate key. If the same TLS 1.2 connection had used
-          ephemeral (EC)DHE, a ServerKeyExchange message would have carried the server’s ephemeral
-          share, and that path would provide forward secrecy. The demo uses the RSA path so the
-          removal in TLS 1.3 is visible.
+          certificate: ClientHello; ServerHello, Certificate, and ServerHelloDone;
+          ClientKeyExchange, ChangeCipherSpec, and Finished; then the server ChangeCipherSpec and
+          Finished. In static RSA key exchange, ServerKeyExchange is omitted because the client
+          encrypts the premaster secret to the server’s RSA certificate key. If the same TLS 1.2
+          connection had used ephemeral (EC)DHE, a ServerKeyExchange message would have carried the
+          server’s ephemeral share, and that path would provide forward secrecy. The demo uses the
+          RSA path so the removal in TLS 1.3 is visible.
         </p>
         <p>
           The TLS 1.3 column follows RFC 9846, Figure 1: ClientHello with a key_share; ServerHello
@@ -93,11 +92,11 @@ export function TlsHistory() {
           CertificateVerify, and Finished under handshake encryption; then the client Finished, also
           encrypted. RFC 9846, section 1.3, is the source for the claims that static RSA and
           Diffie–Hellman cipher suites were removed, that public-key key exchange now provides
-          forward secrecy, that a 0-RTT mode was added, and that handshake messages after ServerHello
-          are encrypted. RFC 8446 first published those TLS 1.3 design changes in 2018. RFC 9846
-          section 1.2 lists the modest technical changes in the 2026 revision, such as forbidding
-          KeyShare reuse, forbidding negotiation of TLS 1.0 and 1.1 to match RFC 8996, and adopting
-          “main secret” terminology.
+          forward secrecy, that a 0-RTT mode was added, and that handshake messages after
+          ServerHello are encrypted. RFC 8446 first published those TLS 1.3 design changes in 2018.
+          RFC 9846 section 1.2 lists the modest technical changes in the 2026 revision, such as
+          forbidding KeyShare reuse, forbidding negotiation of TLS 1.0 and 1.1 to match RFC 8996,
+          and adopting “main secret” terminology.
         </p>
         <p>
           Two simplifications in the walk-through are worth stating. First, some TLS 1.3
@@ -110,12 +109,12 @@ export function TlsHistory() {
         <h2>Hybrid post-quantum key exchange</h2>
         <p>
           RFC 9954 describes the idea of a post-quantum / traditional hybrid key exchange in TLS
-          1.3. RFC 10024 is the Proposed Standard that defines the groups, including
-          X25519MLKEM768, SecP256r1MLKEM768, and SecP384r1MLKEM1024. RFC 10024 notes that the name
-          X25519MLKEM768 does not follow the usual naming order in RFC 9954, for historical reasons:
-          the client share is the ML-KEM-768 encapsulation key followed by the X25519 share. A
-          client offering the group, even by default, does not mean every connection uses it; the
-          server has to select it.
+          1.3. RFC 10024 is the Proposed Standard that defines the groups, including X25519MLKEM768,
+          SecP256r1MLKEM768, and SecP384r1MLKEM1024. RFC 10024 notes that the name X25519MLKEM768
+          does not follow the usual naming order in RFC 9954, for historical reasons: the client
+          share is the ML-KEM-768 encapsulation key followed by the X25519 share. A client offering
+          the group, even by default, does not mean every connection uses it; the server has to
+          select it.
         </p>
       </GoDeeper>
 
