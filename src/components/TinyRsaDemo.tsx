@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DemoDisclaimer } from './DemoDisclaimer';
 import {
   KNOWN_TEACHING_MODULUS,
@@ -21,40 +21,53 @@ export function TinyRsaDemo() {
   const [result, setResult] = useState<DemoResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const workTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (workTimer.current !== undefined) window.clearTimeout(workTimer.current);
+    };
+  }, []);
 
   function run(source: 'known' | 'random') {
     setError(null);
     setBusy(true);
-    try {
-      const started = performance.now();
-      if (source === 'known') {
-        const factors = factorTinyModulus(KNOWN_TEACHING_MODULUS);
-        setResult({
-          source,
-          n: KNOWN_TEACHING_MODULUS,
-          bitLength: bitLength(KNOWN_TEACHING_MODULUS),
-          p: factors.p,
-          q: factors.q,
-          elapsedMs: performance.now() - started,
-        });
-      } else {
-        const generated = generateTinyModulus();
-        const factors = factorTinyModulus(generated.n);
-        setResult({
-          source,
-          n: generated.n,
-          bitLength: generated.bitLength,
-          p: factors.p,
-          q: factors.q,
-          elapsedMs: performance.now() - started,
-        });
+    if (workTimer.current !== undefined) window.clearTimeout(workTimer.current);
+    // Defer the work so React can paint the busy status. The previous version
+    // set busy and cleared it in the same turn, so the status never appeared.
+    workTimer.current = window.setTimeout(() => {
+      try {
+        const started = performance.now();
+        if (source === 'known') {
+          const factors = factorTinyModulus(KNOWN_TEACHING_MODULUS);
+          setResult({
+            source,
+            n: KNOWN_TEACHING_MODULUS,
+            bitLength: bitLength(KNOWN_TEACHING_MODULUS),
+            p: factors.p,
+            q: factors.q,
+            elapsedMs: performance.now() - started,
+          });
+        } else {
+          const generated = generateTinyModulus();
+          const factors = factorTinyModulus(generated.n);
+          setResult({
+            source,
+            n: generated.n,
+            bitLength: generated.bitLength,
+            p: factors.p,
+            q: factors.q,
+            elapsedMs: performance.now() - started,
+          });
+        }
+      } catch (err) {
+        setResult(null);
+        setError(err instanceof Error ? err.message : 'The teaching demo could not finish.');
+      } finally {
+        setBusy(false);
+        workTimer.current = undefined;
       }
-    } catch (err) {
-      setResult(null);
-      setError(err instanceof Error ? err.message : 'The teaching demo could not finish.');
-    } finally {
-      setBusy(false);
-    }
+    }, 0);
   }
 
   return (
@@ -77,7 +90,9 @@ export function TinyRsaDemo() {
             Generate and factor a random tiny modulus
           </button>
         </p>
-        {result ? (
+        {busy ? (
+          <p role="status">Factoring the teaching modulus…</p>
+        ) : result ? (
           <div className="demo-success" role="status">
             <h3>
               {result.source === 'known'

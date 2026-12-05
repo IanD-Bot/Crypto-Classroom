@@ -251,6 +251,14 @@ export const HANDSHAKE_STEPS: readonly HandshakeStep[] = [
 
 export const LAST_HANDSHAKE_STEP = HANDSHAKE_STEPS.length - 1;
 
+export function handshakeStepAt(step: number): HandshakeStep {
+  const current = HANDSHAKE_STEPS[clampHandshakeStep(step)];
+  if (!current) {
+    throw new Error('The handshake walk-through is missing a step.');
+  }
+  return current;
+}
+
 export function clampHandshakeStep(step: number): number {
   if (step < 0) return 0;
   if (step > LAST_HANDSHAKE_STEP) return LAST_HANDSHAKE_STEP;

@@ -93,8 +93,9 @@ export function Certificates() {
         withdrawn. That is not every revoked leaf certificate. Firefox, starting with desktop
         Firefox 137, uses CRLite: a compact, regularly updated encoding of revoked certificates that
         appear in Certificate Transparency logs, queried locally so the visit is not revealed to an
-        OCSP server. In August 2025 Mozilla said it planned to disable OCSP for domain-validated
-        certificates in Firefox 142. Apple devices are periodically updated with an aggregated list
+        OCSP server. Firefox 142.0, released 19 August 2025, disabled OCSP for domain-validated
+        certificates, according to Mozilla’s announcement published that same day. Apple devices are
+        periodically updated with an aggregated list
         of revoked and constrained certificates drawn from CRLs; if a CA has too many revocations to
         list individually, a trust evaluation may require a live OCSP response and fail if that
         response is not available. Those designs improve on a blind soft-fail, but they still differ
@@ -156,7 +157,8 @@ export function Certificates() {
           X.509 version 3 certificates, version 2 CRLs, and certification path validation. It has
           been updated by later RFCs, including RFC 10007 in June 2026, but it has not been
           replaced. RFC 6960 (June 2013) is the current Proposed Standard for OCSP; it obsoletes RFC
-          2560 and has itself been updated, including by RFC 8954 and RFC 9654.
+          2560 and RFC 6277. The OCSP nonce extension is specified in RFC 9654 (August 2024),
+          which updates RFC 6960 and obsoletes RFC 8954.
         </p>
         <p>
           The CA/Browser Forum Baseline Requirements, Version 2.3.2, are the current TLS server

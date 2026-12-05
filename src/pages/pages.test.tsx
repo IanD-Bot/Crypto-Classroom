@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   HOW_ENCRYPTION_WORKS_SOURCES,
   PUBLIC_AND_PRIVATE_KEYS_SOURCES,
@@ -303,6 +303,44 @@ describe('RSA key sizes', () => {
     );
   });
 
+  it('cites the RSA-240 and RSA-250 records and both 2048-bit security estimates', () => {
+    renderSizes();
+    expect(screen.getAllByText(/RSA-240/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RSA-250/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/approximate security level of 106 bits/)).toBeInTheDocument();
+    expect(screen.getByText(/2048-bit RSA with 112 bits of security/)).toBeInTheDocument();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(
+      within(sources).getByRole('link', { name: '795-bit factoring and discrete logarithms' }),
+    ).toHaveAttribute('href', 'https://caramba.loria.fr/dlp240-rsa240.txt');
+    expect(within(sources).getByRole('link', { name: 'Factorization of RSA-250' })).toHaveAttribute(
+      'href',
+      'https://caramba.inria.fr/rsa250.txt',
+    );
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Universal security; from bits and mips to pools, lakes -- and beyond',
+      }),
+    ).toHaveAttribute('href', 'https://eprint.iacr.org/2013/635');
+  });
+
+  it('shows a busy status while the teaching modulus is being factored', async () => {
+    vi.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    try {
+      renderSizes();
+      await user.click(screen.getByRole('button', { name: 'Factor the known teaching modulus' }));
+      expect(screen.getByRole('status')).toHaveTextContent(/Factoring the teaching modulus/i);
+      await vi.runAllTimersAsync();
+      expect(screen.queryByText(/Factoring the teaching modulus/i)).not.toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: 'The known teaching modulus factored' }),
+      ).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('lists citations that link out to the primary sources', () => {
     renderSizes();
     const sources = screen.getByRole('region', { name: 'Sources' });
@@ -352,9 +390,14 @@ describe('Certificate authorities', () => {
     expect(screen.getAllByText(/not a complete guarantee/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
+    expect(screen.getByText(/Firefox 142\.0, released 19 August 2025, disabled OCSP/)).toBeInTheDocument();
+    expect(screen.queryByText(/planned to disable OCSP/i)).not.toBeInTheDocument();
     expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 5280/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 6960/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RFC 6277/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RFC 9654/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/obsoletes RFC 8954/)).toBeInTheDocument();
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(CERTIFICATES_SOURCES.length);
     for (const source of CERTIFICATES_SOURCES) {

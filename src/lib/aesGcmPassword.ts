@@ -136,8 +136,9 @@ export function pack(parts: Omit<PackedParts, 'version'> & { version?: string })
 }
 
 export function unpack(packed: string): PackedParts {
-  // Do not trim: whitespace is not part of a valid packed value.
-  const fields = packed.split('.');
+  // Allow a trailing newline or leading or trailing whitespace so a pasted
+  // value is not misread as an unknown version. Do not trim inside fields.
+  const fields = packed.trim().split('.');
   if (fields.length !== 5) {
     throw new PackedValueError('This is not a valid packed value.');
   }

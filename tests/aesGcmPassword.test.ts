@@ -180,10 +180,16 @@ describe('canonical packed-value encoding', () => {
   const ciphertext = new Uint8Array(32).map((_, i) => i + 40);
   const valid = pack({ iterations: MIN_PBKDF2_ITERATIONS, salt, iv, ciphertext });
 
-  it('rejects leading or trailing whitespace on the packed value', () => {
-    expect(() => unpack(` ${valid}`)).toThrow(PackedValueError);
-    expect(() => unpack(`${valid} `)).toThrow(PackedValueError);
-    expect(() => unpack(`\n${valid}`)).toThrow(PackedValueError);
+  it('tolerates a trailing newline and leading or trailing whitespace on the packed value', () => {
+    const expected = unpack(valid);
+    for (const padded of [` ${valid}`, `${valid} `, `\n${valid}`, `${valid}\n`, `\t ${valid}\r\n`]) {
+      const parts = unpack(padded);
+      expect(parts.version).toBe(expected.version);
+      expect(parts.iterations).toBe(expected.iterations);
+      expect(parts.salt).toEqual(expected.salt);
+      expect(parts.iv).toEqual(expected.iv);
+      expect(parts.ciphertext).toEqual(expected.ciphertext);
+    }
   });
 
   it('rejects whitespace inside a Base64 field', () => {
