@@ -153,12 +153,12 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     const next = demo.getByRole('button', { name: 'Next' });
     await next.click();
     await expect(demo.getByText('Certificate', { exact: true }).first()).toBeVisible();
-    await expect(demo.getByText('EncryptedExtensions')).toBeVisible();
+    await expect(demo.getByText('EncryptedExtensions', { exact: true })).toBeVisible();
     await expect(demo.getByText('Encrypted with handshake keys').first()).toBeVisible();
     await expect(demo.getByText(/The server certificate is encrypted/i)).toBeVisible();
 
     await next.click();
-    await expect(demo.getByText('ClientKeyExchange')).toBeVisible();
+    await expect(demo.getByText('ClientKeyExchange', { exact: true })).toBeVisible();
     await expect(
       demo.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i),
     ).toBeVisible();
@@ -175,7 +175,7 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     await expect(demo.getByText('Step 4 of 5: The last TLS 1.2 flight')).toBeVisible();
     await demo.getByRole('button', { name: 'Start over' }).click();
     await expect(demo.getByText('Step 1 of 5: The client hello')).toBeVisible();
-    await expect(demo.getByText('ClientKeyExchange')).toHaveCount(0);
+    await expect(demo.getByText('ClientKeyExchange', { exact: true })).toHaveCount(0);
   });
 
   test('Go deeper opens from the keyboard and maps the walk-through to the RFCs', async ({
