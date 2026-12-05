@@ -280,3 +280,123 @@ export const RSA_KEY_SIZES_SOURCES = [
   SOURCE_BOS_2009,
   SOURCE_LENSTRA_2013,
 ] as const satisfies readonly CitationInput[];
+
+/** RFC 5280, May 2008, still the current Proposed Standard (updated, not replaced). */
+export const SOURCE_RFC_5280 = {
+  title:
+    'Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile',
+  body: 'IETF',
+  docNumber: 'RFC 5280',
+  year: 2008,
+  url: 'https://www.rfc-editor.org/rfc/rfc5280',
+} as const satisfies CitationInput;
+
+/** RFC 6960, June 2013, current Proposed Standard for OCSP; obsoletes RFC 2560. */
+export const SOURCE_RFC_6960 = {
+  title: 'X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP',
+  body: 'IETF',
+  docNumber: 'RFC 6960',
+  year: 2013,
+  url: 'https://www.rfc-editor.org/rfc/rfc6960',
+} as const satisfies CitationInput;
+
+/**
+ * RFC 9162, December 2021, Experimental. Obsoletes RFC 6962. Checked live on
+ * 5 December 2026; it had not itself been obsoleted.
+ */
+export const SOURCE_RFC_9162 = {
+  title: 'Certificate Transparency Version 2.0',
+  body: 'IETF',
+  docNumber: 'RFC 9162',
+  year: 2021,
+  url: 'https://www.rfc-editor.org/rfc/rfc9162',
+} as const satisfies CitationInput;
+
+/**
+ * CA/Browser Forum Baseline Requirements Version 2.3.2, dated 3 December 2026,
+ * confirmed as the latest text on the Forum's requirements page on 5 December 2026.
+ */
+export const SOURCE_CABF_TLS_BR_2_3_2 = {
+  title:
+    'Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates',
+  body: 'CA/Browser Forum',
+  docNumber: 'Version 2.3.2',
+  year: 2026,
+  url: 'https://cabforum.org/working-groups/server/baseline-requirements/requirements/',
+} as const satisfies CitationInput;
+
+/**
+ * CA/Browser Forum Network and Certificate System Security Requirements
+ * Version 2.0.6, dated 13 November 2026, confirmed on the Forum's page on
+ * 5 December 2026.
+ */
+export const SOURCE_CABF_NSR_2_0_6 = {
+  title: 'Network and Certificate System Security Requirements',
+  body: 'CA/Browser Forum',
+  docNumber: 'Version 2.0.6',
+  year: 2026,
+  url: 'https://cabforum.org/working-groups/netsec/requirements/',
+} as const satisfies CitationInput;
+
+/**
+ * Chrome Root Store FAQ, page heading "Frequently Asked Questions", last
+ * updated 14 November 2025, checked on 5 December 2026.
+ */
+export const SOURCE_CHROME_ROOT_STORE_FAQ = {
+  title: 'Chrome Root Store Frequently Asked Questions',
+  body: 'Chromium',
+  year: 2025,
+  url: 'https://chromium.googlesource.com/chromium/src/net/+/HEAD/data/ssl/chrome_root_store/faq.md',
+} as const satisfies CitationInput;
+
+/** Chromium documentation of CRLSets, checked on 5 December 2026. */
+export const SOURCE_CHROME_CRLSETS = {
+  title: 'CRLSets',
+  body: 'Chromium',
+  docNumber: 'CRLSets',
+  url: 'https://www.chromium.org/Home/chromium-security/crlsets/',
+} as const satisfies CitationInput;
+
+/** Chrome Certificate Transparency Policy, checked on 5 December 2026. */
+export const SOURCE_CHROME_CT_POLICY = {
+  title: 'Chrome Certificate Transparency Policy',
+  body: 'Chrome',
+  docNumber: 'Chrome CT Policy',
+  url: 'https://googlechrome.github.io/CertificateTransparency/ct_policy.html',
+} as const satisfies CitationInput;
+
+/**
+ * Apple Platform Security guide, "TLS security", published 28 January 2026,
+ * checked on 5 December 2026.
+ */
+export const SOURCE_APPLE_TLS_SECURITY = {
+  title: 'TLS security',
+  body: 'Apple Platform Security',
+  year: 2026,
+  url: 'https://support.apple.com/guide/security/tls-security-sec100a75d12/web',
+} as const satisfies CitationInput;
+
+/**
+ * Mozilla Hacks announcement of CRLite in Firefox desktop, 19 August 2025,
+ * checked on 5 December 2026.
+ */
+export const SOURCE_MOZILLA_CRLITE_2025 = {
+  title:
+    'CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox',
+  body: 'Mozilla Hacks',
+  year: 2025,
+  url: 'https://hacks.mozilla.org/2025/08/crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox/',
+} as const satisfies CitationInput;
+
+export const CERTIFICATES_SOURCES = [
+  SOURCE_RFC_5280,
+  SOURCE_RFC_6960,
+  SOURCE_RFC_9162,
+  SOURCE_CABF_TLS_BR_2_3_2,
+  SOURCE_CABF_NSR_2_0_6,
+  SOURCE_CHROME_ROOT_STORE_FAQ,
+  SOURCE_CHROME_CRLSETS,
+  SOURCE_CHROME_CT_POLICY,
+  SOURCE_APPLE_TLS_SECURITY,
+  SOURCE_MOZILLA_CRLITE_2025,
+] as const satisfies readonly CitationInput[];

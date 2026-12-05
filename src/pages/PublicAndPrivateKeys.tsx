@@ -72,8 +72,9 @@ export function PublicAndPrivateKeys() {
         The second demo uses ECDSA with the P-256 curve, as specified in the Digital Signature
         Standard (FIPS 186-5). Recommended elliptic curves for that algorithm, including P-256, are
         in NIST SP 800-186. The demo signs and verifies in your browser, then lets you change one
-        character of the message to see the check fail. RSA-PSS, the usual RSA signature scheme, is
-        described in &quot;Go deeper.&quot;
+        character of the message to see the check fail. The signature the demo shows is the raw
+        concatenation of the r and s values (r||s), not a DER-encoded signature. RSA-PSS, the usual
+        RSA signature scheme, is described in &quot;Go deeper.&quot;
       </p>
 
       <EcdsaDemo />
@@ -114,8 +115,12 @@ export function PublicAndPrivateKeys() {
           Signature Algorithm (DSA) from earlier editions may be used only to verify old signatures.
           ECDSA on P-256 is widely available in browsers through the Web Crypto API, and P-256 is
           one of the curves recommended in SP 800-186. The keys are much smaller than a 2048-bit RSA
-          key. RSA-PSS, specified in RFC 8017 and approved in FIPS 186-5, is the usual RSA
-          alternative if you want an RSA signature instead of an elliptic-curve one.
+          key. The Web Crypto API returns an ECDSA signature in the IEEE P1363 format: the r value
+          followed by the s value, each 32 bytes for P-256, for a 64-byte signature (r||s). That is
+          not the ASN.1 DER encoding many OpenSSL and Python tools use by default, so a signature
+          copied from this demo will not verify in those tools unless it is converted. RSA-PSS,
+          specified in RFC 8017 and approved in FIPS 186-5, is the usual RSA alternative if you want
+          an RSA signature instead of an elliptic-curve one.
         </p>
         <p>
           NIST also recommends that a key pair be used for one purpose: a pair used to decrypt

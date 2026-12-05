@@ -204,11 +204,13 @@ test.describe('Task 4: Public and private keys', () => {
     await expect(demo.getByText('The public key cannot decrypt', { exact: false })).toBeVisible({
       timeout: KEY_TIMEOUT,
     });
-    await expect(demo.locator('.demo-output')).toHaveText('Meet me at noon');
+    await expect(demo.locator('.demo-output')).toHaveCount(0);
   });
 
   test('ECDSA sign, verify, and a changed message fails verification', async ({ page }) => {
     await page.goto(PATH);
+    await expect(page.getByText(/r\|\|s/).first()).toBeVisible();
+    await expect(page.getByText(/not a DER-encoded signature/i).first()).toBeVisible();
     const demo = ecdsaDemo(page);
     await demo.getByRole('button', { name: 'Generate key pair' }).click();
     await expect(demo.getByText(/An ECDSA P-256 key pair is ready/)).toBeVisible({

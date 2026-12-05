@@ -1,6 +1,7 @@
 import { webcrypto } from 'node:crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateEcdsaP256KeyPair, signMessage, verifySignature } from '../src/lib/ecdsaP256';
+import { Base64Error } from '../src/lib/cryptoBytes';
 
 beforeAll(() => {
   if (!globalThis.crypto?.subtle) {
@@ -15,6 +16,8 @@ describe('ECDSA P-256 sign and verify', () => {
     const keys = await generateEcdsaP256KeyPair();
     expect(keys.publicKey.type).toBe('public');
     expect(keys.privateKey.type).toBe('private');
+    expect(keys.publicKey.extractable).toBe(true);
+    expect(keys.privateKey.extractable).toBe(false);
     const signature = await signMessage(keys.privateKey, MESSAGE);
     expect(signature.length).toBeGreaterThan(0);
     expect(await verifySignature(keys.publicKey, MESSAGE, signature)).toBe(true);
@@ -40,5 +43,26 @@ describe('ECDSA P-256 sign and verify', () => {
     const other = await generateEcdsaP256KeyPair();
     const signature = await signMessage(signer.privateKey, MESSAGE);
     expect(await verifySignature(other.publicKey, MESSAGE, signature)).toBe(false);
+  });
+
+  it('rejects whitespace, unpadded, and non-canonical Base64 signatures', async () => {
+    const keys = await generateEcdsaP256KeyPair();
+    const signature = await signMessage(keys.privateKey, MESSAGE);
+    await expect(verifySignature(keys.publicKey, MESSAGE, ` ${signature}`)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    await expect(verifySignature(keys.publicKey, MESSAGE, `${signature}\n`)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    const unpadded = signature.replace(/=+$/, '');
+    expect(unpadded).not.toBe(signature);
+    await expect(verifySignature(keys.publicKey, MESSAGE, unpadded)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
+    const urlSafe = signature.replace(/[A-Za-z]/, '-');
+    expect(urlSafe).not.toBe(signature);
+    await expect(verifySignature(keys.publicKey, MESSAGE, urlSafe)).rejects.toBeInstanceOf(
+      Base64Error,
+    );
   });
 });
