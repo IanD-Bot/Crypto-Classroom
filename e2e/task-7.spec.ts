@@ -103,7 +103,7 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     ).toBeVisible();
     await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
-    await expect(page.getByText(/static RSA and Diffie/i)).toBeVisible();
+    await expect(page.getByText(/static RSA and Diffie/i).first()).toBeVisible();
     await expect(page.getByText(/forward secrecy/i).first()).toBeVisible();
     await expect(page.getByText(/X25519MLKEM768/).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'RFC 8446' })).toHaveAttribute(
@@ -146,7 +146,7 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     await expect(
       demo.getByRole('heading', { name: 'TLS 1.2, with RSA key exchange' }),
     ).toBeVisible();
-    await expect(demo.getByRole('heading', { name: 'TLS 1.3' })).toBeVisible();
+    await expect(demo.getByRole('heading', { name: 'TLS 1.3', exact: true })).toBeVisible();
     await expect(demo.getByText('Step 1 of 5: The client hello')).toBeVisible();
     await expect(demo.getByText('Sent in the clear').first()).toBeVisible();
 
