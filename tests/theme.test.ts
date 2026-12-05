@@ -38,6 +38,8 @@ const TEXT_PAIRS: ReadonlyArray<readonly [string, string, string]> = [
   ['--color-note-text', '--color-note-bg', 'demo disclaimer text'],
   ['--color-nav-active-text', '--color-nav-active-bg', 'current nav item'],
   ['--color-selection-text', '--color-selection-bg', 'selected text'],
+  ['--color-error-text', '--color-error-bg', 'demo error text'],
+  ['--color-ok-text', '--color-ok-bg', 'demo success text'],
 ];
 
 /** WCAG AA 1.4.11: 3:1 for UI component boundaries, focus rings, and scrollbars. */
@@ -51,6 +53,10 @@ const UI_PAIRS: ReadonlyArray<readonly [string, string, string]> = [
   ['--color-focus', '--color-bg', 'focus ring on page'],
   ['--color-focus', '--color-surface', 'focus ring on surfaces'],
   ['--color-note-border', '--color-bg', 'demo disclaimer border'],
+  ['--color-error-border', '--color-bg', 'demo error border'],
+  ['--color-error-border', '--color-error-bg', 'demo error border on its fill'],
+  ['--color-ok-border', '--color-bg', 'demo success border'],
+  ['--color-ok-border', '--color-ok-bg', 'demo success border on its fill'],
   ['--color-scrollbar-thumb', '--color-scrollbar-track', 'scrollbar thumb on track'],
   ['--color-nav-active-bg', '--color-surface', 'current nav item shape (informational)'],
 ];

@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { HowEncryptionWorks } from './pages/HowEncryptionWorks';
+import { TypesAndUses } from './pages/TypesAndUses';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -20,8 +21,12 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="/how-encryption-works" element={<HowEncryptionWorks />} />
+        <Route path="/types-and-uses" element={<TypesAndUses />} />
         {SITE_ROUTES.filter(
-          (route) => route.path !== '/' && route.path !== '/how-encryption-works',
+          (route) =>
+            route.path !== '/' &&
+            route.path !== '/how-encryption-works' &&
+            route.path !== '/types-and-uses',
         ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}

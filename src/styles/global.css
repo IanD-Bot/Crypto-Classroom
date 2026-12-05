@@ -515,3 +515,93 @@ meter {
     stroke-dashoffset: -24;
   }
 }
+
+.hash-example {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.type-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+.type-grid .diagram-card {
+  max-width: none;
+  flex: none;
+}
+@media (min-width: 40rem) {
+  .type-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.demo {
+  margin: 2rem 0;
+}
+.demo-panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.demo-field {
+  margin: 0 0 1rem;
+}
+.demo-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+.demo-field textarea,
+.demo-field input {
+  width: 100%;
+  max-width: 100%;
+}
+.demo-error,
+.demo-success {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+.demo-error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 2px solid var(--color-error-border);
+}
+.demo-success {
+  background: var(--color-ok-bg);
+  color: var(--color-ok-text);
+  border: 2px solid var(--color-ok-border);
+}
+.demo-success h3 {
+  margin: 0 0 0.35rem;
+}
+.demo-output {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.packed-breakdown {
+  margin-top: 1rem;
+}
+.packed-breakdown h3 {
+  margin: 0 0 0.5rem;
+}
+.packed-breakdown dl {
+  margin: 0;
+}
+.packed-breakdown dt {
+  font-weight: 700;
+  margin: 0.75rem 0 0.2rem;
+}
+.packed-breakdown dd {
+  margin: 0;
+}
+.packed-breakdown code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
