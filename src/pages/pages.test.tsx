@@ -528,9 +528,7 @@ describe('PostQuantum', () => {
       screen.getByText(/transition deadlines, not a claim that a cryptanalytically relevant/i),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Q-day is 20\d{2}/i)).not.toBeInTheDocument();
-    expect(
-      screen.getByText(/significantly less vulnerable/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/significantly less vulnerable/i)).toBeInTheDocument();
     expect(
       screen.queryByText(/every AES-128 deployment must move to a longer key/i),
     ).toBeInTheDocument();
