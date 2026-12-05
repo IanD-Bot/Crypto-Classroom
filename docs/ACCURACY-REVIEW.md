@@ -15,14 +15,14 @@ This is the written record of the accuracy review that `docs/PLAN.md` requires b
 
 ## Result against the six plan items
 
-| #   | Item                                                                       | Result                                                                                                                |
-| --- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1   | Every technical claim has a citation that still matches the live source    | **Done.** 8 problems found and fixed (below). All 79 sources match the live documents.                                |
-| 2   | No estimate is presented as a measurement                                  | **Done.** No change needed (below).                                                                                   |
-| 3   | NIST and IETF names, numbers, and dates match the current documents        | **Done.** Matches, including the July 2026 RFC 9846 (obsoletes RFC 8446) and October 2026 NIST IR 8547.               |
-| 4   | Demos match their descriptions and still show the learning-only disclaimer | **Done.** All six demos render the disclaimer; the demo text was corrected in one place (F3).                         |
+| #   | Item                                                                       | Result                                                                                                               |
+| --- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1   | Every technical claim has a citation that still matches the live source    | **Done.** 8 problems found and fixed (below). All 79 sources match the live documents.                               |
+| 2   | No estimate is presented as a measurement                                  | **Done.** No change needed (below).                                                                                  |
+| 3   | NIST and IETF names, numbers, and dates match the current documents        | **Done.** Matches, including the July 2026 RFC 9846 (obsoletes RFC 8446) and October 2026 NIST IR 8547.              |
+| 4   | Demos match their descriptions and still show the learning-only disclaimer | **Done.** All six demos render the disclaimer; the demo text was corrected in one place (F3).                        |
 | 5   | No personal information, tracking, or secrets in the repo                  | **One item for the owner** (F9: an email address in the author field of ten merge commits). No secrets, no tracking. |
-| 6   | Code Tester reports no open high-severity factual or accessibility issues  | **Open.** Needs Code Tester's pass on the Task 11 pull request.                                                       |
+| 6   | Code Tester reports no open high-severity factual or accessibility issues  | **Open.** Needs Code Tester's pass on the Task 11 pull request.                                                      |
 
 ## Findings and how each was resolved
 
