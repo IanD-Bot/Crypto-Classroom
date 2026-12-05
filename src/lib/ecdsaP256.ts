@@ -1,6 +1,6 @@
 // ECDSA P-256 teaching demo only. Not a recommendation for protecting real secrets.
 
-import { bytesToB64, b64ToBytes, getSubtle, TEXT, toCryptoBytes } from './cryptoBytes';
+import { Base64Error, bytesToB64, b64ToBytes, getSubtle, TEXT, toCryptoBytes } from './cryptoBytes';
 
 export const ECDSA_CURVE = 'P-256';
 export const ECDSA_HASH = 'SHA-256';
@@ -18,7 +18,7 @@ export interface EcdsaKeyPair {
 }
 
 export async function generateEcdsaP256KeyPair(): Promise<EcdsaKeyPair> {
-  const pair = (await getSubtle().generateKey({ name: 'ECDSA', namedCurve: ECDSA_CURVE }, true, [
+  const pair = (await getSubtle().generateKey({ name: 'ECDSA', namedCurve: ECDSA_CURVE }, false, [
     'sign',
     'verify',
   ])) as CryptoKeyPair;
@@ -43,19 +43,21 @@ export async function verifySignature(
   if (publicKey.type !== 'public') {
     throw new EcdsaError('Verification needs the public key.');
   }
+  let signatureBytes: Uint8Array;
+  try {
+    signatureBytes = b64ToBytes(packedSignature);
+  } catch (error) {
+    if (error instanceof Base64Error) throw error;
+    return false;
+  }
   try {
     return await getSubtle().verify(
       { name: 'ECDSA', hash: ECDSA_HASH },
       publicKey,
-      toCryptoBytes(b64ToBytes(packedSignature)),
+      toCryptoBytes(signatureBytes),
       TEXT.encode(message),
     );
   } catch {
     return false;
   }
-}
-
-export async function exportPublicKeySpki(publicKey: CryptoKey): Promise<string> {
-  const spki = new Uint8Array(await getSubtle().exportKey('spki', publicKey));
-  return bytesToB64(spki);
 }

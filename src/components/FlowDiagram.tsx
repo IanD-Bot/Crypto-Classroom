@@ -94,3 +94,31 @@ export function PublicPrivateDirectionsIllustration() {
     </figure>
   );
 }
+
+export function ChainOfTrustIllustration() {
+  return (
+    <figure className="diagram" aria-labelledby="chain-of-trust-caption">
+      <figcaption id="chain-of-trust-caption">
+        A chain of trust from a root already in the device&apos;s root store
+      </figcaption>
+      <div className="diagram-flow">
+        <StepCard
+          title="Root certificate"
+          body="Teaching Root CA, already in the device root store. This example is invented for teaching."
+        />
+        <ArrowLabel label="Signs the intermediate" direction="right" />
+        <ArrowLabel label="Signs the intermediate" direction="down" />
+        <StepCard
+          title="Intermediate certificate"
+          body="Teaching Intermediate CA, signed by the root. The root key stays isolated."
+        />
+        <ArrowLabel label="Signs the site certificate" direction="right" />
+        <ArrowLabel label="Signs the site certificate" direction="down" />
+        <StepCard
+          title="Site certificate"
+          body="shop.example.test, signed by the intermediate, binds that name to a public key."
+        />
+      </div>
+    </figure>
+  );
+}
