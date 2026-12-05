@@ -9,6 +9,7 @@ import {
   CERTIFICATES_SOURCES,
   TYPES_AND_USES_SOURCES,
   TLS_HISTORY_SOURCES,
+  POST_QUANTUM_SOURCES,
 } from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
@@ -17,6 +18,8 @@ import { PublicAndPrivateKeys } from './PublicAndPrivateKeys';
 import { RsaKeySizes } from './RsaKeySizes';
 import { Certificates } from './Certificates';
 import { TlsHistory } from './TlsHistory';
+import { PostQuantum } from './PostQuantum';
+import { TIMELINE_UNCERTAINTY } from '../lib/secrecyTimeline';
 
 function renderHome() {
   return render(
@@ -420,6 +423,14 @@ function renderTls() {
   );
 }
 
+function renderPostQuantum() {
+  return render(
+    <MemoryRouter initialEntries={['/post-quantum']}>
+      <PostQuantum />
+    </MemoryRouter>,
+  );
+}
+
 describe('TlsHistory', () => {
   it('tells the TLS story, including RSA key-exchange removal and forward secrecy', () => {
     renderTls();
@@ -498,5 +509,61 @@ describe('TlsHistory', () => {
         name: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
       }),
     ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc10024');
+  });
+});
+
+describe('PostQuantum', () => {
+  it('explains Shor, harvest now, and uncertain timelines without over-claiming a year', () => {
+    renderPostQuantum();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Post-quantum cryptography' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Shor’s algorithm, in plain language' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/harvest now, decrypt later/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/no one knows/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/few years to a few decades/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/transition deadlines, not a claim that a cryptanalytically relevant/i),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Q-day is 20\d{2}/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/significantly less vulnerable/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/every AES-128 deployment must move to a longer key/i),
+    ).toBeInTheDocument();
+  });
+
+  it('lets a visitor change the secrecy period while uncertainty stays on screen', () => {
+    renderPostQuantum();
+    const demo = screen.getByRole('region', { name: 'Demo 5: How long must this stay secret?' });
+    expect(within(demo).getByLabelText('Demo disclaimer')).toBeInTheDocument();
+    expect(within(demo).getByRole('radio', { name: '25 years' })).toBeChecked();
+    expect(within(demo).getByText(/must stay secret for 25 years/i)).toBeInTheDocument();
+    expect(within(demo).getByText(TIMELINE_UNCERTAINTY)).toBeInTheDocument();
+
+    fireEvent.click(within(demo).getByRole('radio', { name: '1 year' }));
+    expect(within(demo).getByRole('radio', { name: '1 year' })).toBeChecked();
+    expect(within(demo).getByText(/must stay secret for 1 year/i)).toBeInTheDocument();
+    expect(within(demo).queryByText(/must stay secret for 25 years/i)).not.toBeInTheDocument();
+    expect(within(demo).getByText(TIMELINE_UNCERTAINTY)).toBeInTheDocument();
+
+    fireEvent.click(within(demo).getByRole('radio', { name: '100 years' }));
+    expect(within(demo).getByText(/must stay secret for 100 years/i)).toBeInTheDocument();
+    expect(within(demo).getByText(TIMELINE_UNCERTAINTY)).toBeInTheDocument();
+  });
+
+  it('cites Shor, NIST IR 8547, the NIST explainer, and the CISA and NSA materials', () => {
+    renderPostQuantum();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(POST_QUANTUM_SOURCES.length);
+    for (const source of POST_QUANTUM_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
   });
 });

@@ -789,3 +789,78 @@ meter {
   color: var(--color-ok-text);
   border-color: var(--color-ok-border);
 }
+
+.secrecy-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.secrecy-fieldset legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.secrecy-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.secrecy-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+  border: 1px solid var(--color-control-border);
+  border-radius: 8px;
+}
+.secrecy-choice:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.secrecy-choice:has(input:checked) {
+  background: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+  border-color: var(--color-accent);
+}
+.secrecy-timeline {
+  margin: 1rem 0 0;
+}
+.secrecy-timeline figcaption {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.secrecy-track {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.secrecy-span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--color-ok-bg);
+  color: var(--color-ok-text);
+  border: 2px solid var(--color-ok-border);
+  border-radius: 8px;
+}
+.secrecy-endpoint,
+.secrecy-mid {
+  font-weight: 700;
+}
+.secrecy-uncertain {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-note-bg);
+  color: var(--color-note-text);
+  border: 2px solid var(--color-note-border);
+  border-radius: 8px;
+}
+.secrecy-explanation {
+  margin: 0;
+}

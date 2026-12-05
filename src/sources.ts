@@ -573,3 +573,54 @@ export const TLS_HISTORY_SOURCES = [
   SOURCE_FIREFOX_PQ_POLICY,
   SOURCE_APPLE_TLS_SECURITY,
 ] as const satisfies readonly CitationInput[];
+
+/** Peter W. Shor, SIAM Journal on Computing 26(5), 1484–1509, October 1997. */
+export const SOURCE_SHOR_1997 = {
+  title: 'Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer',
+  body: 'SIAM Journal on Computing',
+  year: 1997,
+  url: 'https://doi.org/10.1137/S0097539795293172',
+} as const satisfies CitationInput;
+
+/**
+ * NIST public explainer “What Is Post-Quantum Cryptography?”, created 13 August
+ * 2024 and updated 27 February 2026. Checked on 5 December 2026. It states that
+ * no one knows when a cryptographically relevant quantum computer will appear,
+ * and that experts’ estimates range from a few years to a few decades.
+ */
+export const SOURCE_NIST_PQC_EXPLAINER = {
+  title: 'What Is Post-Quantum Cryptography?',
+  body: 'NIST',
+  year: 2026,
+  url: 'https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography',
+} as const satisfies CitationInput;
+
+/**
+ * Joint CISA, NSA, and NIST fact sheet, announced 21 August 2023. Checked on
+ * 5 December 2026.
+ */
+export const SOURCE_CISA_QUANTUM_READINESS_2023 = {
+  title: 'Quantum-Readiness: Migration to Post-Quantum Cryptography',
+  body: 'CISA, NSA, and NIST',
+  year: 2023,
+  url: 'https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf',
+} as const satisfies CitationInput;
+
+/**
+ * NSA public explainer “Post-Quantum Cryptography: A Digital Armor,”
+ * 1 October 2026. Checked on 5 December 2026.
+ */
+export const SOURCE_NSA_PQC_ARMOR_2026 = {
+  title: 'Post-Quantum Cryptography: A Digital Armor',
+  body: 'National Security Agency',
+  year: 2026,
+  url: 'https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4616296/post-quantum-cryptography-a-digital-armor/',
+} as const satisfies CitationInput;
+
+export const POST_QUANTUM_SOURCES = [
+  SOURCE_SHOR_1997,
+  SOURCE_IR_8547,
+  SOURCE_NIST_PQC_EXPLAINER,
+  SOURCE_CISA_QUANTUM_READINESS_2023,
+  SOURCE_NSA_PQC_ARMOR_2026,
+] as const satisfies readonly CitationInput[];
