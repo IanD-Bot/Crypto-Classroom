@@ -8,6 +8,7 @@ import {
   RSA_KEY_SIZES_SOURCES,
   CERTIFICATES_SOURCES,
   TYPES_AND_USES_SOURCES,
+  TLS_HISTORY_SOURCES,
 } from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
@@ -15,6 +16,7 @@ import { TypesAndUses } from './TypesAndUses';
 import { PublicAndPrivateKeys } from './PublicAndPrivateKeys';
 import { RsaKeySizes } from './RsaKeySizes';
 import { Certificates } from './Certificates';
+import { TlsHistory } from './TlsHistory';
 
 function renderHome() {
   return render(
@@ -361,5 +363,87 @@ describe('Certificate authorities', () => {
         source.url,
       );
     }
+  });
+});
+
+function renderTls() {
+  return render(
+    <MemoryRouter initialEntries={['/tls']}>
+      <TlsHistory />
+    </MemoryRouter>,
+  );
+}
+
+describe('TlsHistory', () => {
+  it('tells the TLS story, including RSA key-exchange removal and forward secrecy', () => {
+    renderTls();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'From SSL and TLS 1.0 to TLS 1.3' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/static RSA and Diffie/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/forward secrecy/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/X25519MLKEM768/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RFC 9846/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'RFC 8446' })).toHaveAttribute(
+      'href',
+      'https://www.rfc-editor.org/rfc/rfc8446',
+    );
+  });
+
+  it('lets a visitor step through both handshake columns', async () => {
+    const user = userEvent.setup();
+    renderTls();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Demo 6: Compare a TLS 1.2 handshake with a TLS 1.3 handshake',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'TLS 1.2, with RSA key exchange' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'TLS 1.3' })).toBeInTheDocument();
+    expect(screen.getByText('Step 1 of 5: The client hello')).toBeInTheDocument();
+    expect(screen.getAllByText('ClientHello').length).toBe(2);
+
+    const next = screen.getByRole('button', { name: 'Next' });
+    await user.click(next);
+    expect(screen.getByText(/no ServerKeyExchange here/i)).toBeInTheDocument();
+    expect(screen.getByText(/Everything after it in this flight is encrypted/i)).toBeInTheDocument();
+
+    await user.click(next);
+    expect(screen.getByText('ClientKeyExchange')).toBeInTheDocument();
+    expect(screen.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i)).toBeInTheDocument();
+    expect(screen.getByText(/The 1-RTT handshake is complete/i)).toBeInTheDocument();
+
+    await user.click(next);
+    expect(screen.getByText(/second round trip/i)).toBeInTheDocument();
+    await user.click(next);
+    expect(screen.getByText('Step 5 of 5: Application data')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Previous' }));
+    expect(screen.getByText('Step 4 of 5: The last TLS 1.2 flight')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Start over' }));
+    expect(screen.getByText('Step 1 of 5: The client hello')).toBeInTheDocument();
+    expect(screen.queryByText('ClientKeyExchange')).not.toBeInTheDocument();
+  });
+
+  it('cites RFC 9846 and current hybrid post-quantum references', () => {
+    renderTls();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(TLS_HISTORY_SOURCES.length);
+    for (const source of TLS_HISTORY_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
+    expect(within(sources).getByRole('link', { name: 'The Transport Layer Security (TLS) Protocol Version 1.3' })).toHaveAttribute(
+      'href',
+      'https://www.rfc-editor.org/rfc/rfc9846',
+    );
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
+      }),
+    ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc10024');
   });
 });

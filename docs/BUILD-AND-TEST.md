@@ -82,6 +82,8 @@ Task 5 adds `e2e/task-5.spec.ts`, which smokes `/rsa-key-sizes` in all four proj
 
 Task 6 adds `e2e/task-6.spec.ts`, which smokes `/certificates` in all four projects, checks that the chain-of-trust diagram is visible, and checks citations for roots, revocation, and Certificate Transparency. There is no demo on this page.
 
+Task 7 adds `e2e/task-7.spec.ts`, which smokes `/tls` in all four projects, steps through the TLS 1.2 and TLS 1.3 handshake walk-through, and checks that RSA key exchange removal, forward secrecy, and citations for RFC 9846 and current hybrid post-quantum references are visible.
+
 Each later task adds its page and demo smoke tests to the suite. Run them in light and dark mode and at a mobile viewport (the four projects already do this).
 
 ## Continuous integration
