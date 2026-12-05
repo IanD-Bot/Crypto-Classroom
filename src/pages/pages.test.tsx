@@ -1,7 +1,7 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   HOW_ENCRYPTION_WORKS_SOURCES,
   PUBLIC_AND_PRIVATE_KEYS_SOURCES,
@@ -33,6 +33,10 @@ function renderHow() {
     </MemoryRouter>,
   );
 }
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('Home', () => {
   it('opens with the site purpose, the locking illustration, and how to use Go deeper', () => {
@@ -324,21 +328,18 @@ describe('RSA key sizes', () => {
     ).toHaveAttribute('href', 'https://eprint.iacr.org/2013/635');
   });
 
-  it('shows a busy status while the teaching modulus is being factored', async () => {
+  it('shows a busy status while the teaching modulus is being factored', () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-    try {
-      renderSizes();
-      await user.click(screen.getByRole('button', { name: 'Factor the known teaching modulus' }));
-      expect(screen.getByRole('status')).toHaveTextContent(/Factoring the teaching modulus/i);
-      await vi.runAllTimersAsync();
-      expect(screen.queryByText(/Factoring the teaching modulus/i)).not.toBeInTheDocument();
-      expect(
-        screen.getByRole('heading', { name: 'The known teaching modulus factored' }),
-      ).toBeInTheDocument();
-    } finally {
-      vi.useRealTimers();
-    }
+    renderSizes();
+    fireEvent.click(screen.getByRole('button', { name: 'Factor the known teaching modulus' }));
+    expect(screen.getByRole('status')).toHaveTextContent(/Factoring the teaching modulus/i);
+    act(() => {
+      vi.runAllTimers();
+    });
+    expect(screen.queryByText(/Factoring the teaching modulus/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'The known teaching modulus factored' }),
+    ).toBeInTheDocument();
   });
 
   it('lists citations that link out to the primary sources', () => {
