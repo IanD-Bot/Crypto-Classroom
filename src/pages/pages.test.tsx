@@ -5,12 +5,14 @@ import { describe, expect, it } from 'vitest';
 import {
   HOW_ENCRYPTION_WORKS_SOURCES,
   PUBLIC_AND_PRIVATE_KEYS_SOURCES,
+  RSA_KEY_SIZES_SOURCES,
   TYPES_AND_USES_SOURCES,
 } from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
 import { TypesAndUses } from './TypesAndUses';
 import { PublicAndPrivateKeys } from './PublicAndPrivateKeys';
+import { RsaKeySizes } from './RsaKeySizes';
 
 function renderHome() {
   return render(
@@ -249,6 +251,59 @@ describe('Public and private keys', () => {
       PUBLIC_AND_PRIVATE_KEYS_SOURCES.length,
     );
     for (const source of PUBLIC_AND_PRIVATE_KEYS_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
+  });
+});
+
+function renderSizes() {
+  return render(
+    <MemoryRouter initialEntries={['/rsa-key-sizes']}>
+      <RsaKeySizes />
+    </MemoryRouter>,
+  );
+}
+
+describe('RSA key sizes', () => {
+  it('says 1024-bit RSA must not be used and cites NIST deprecation status', () => {
+    renderSizes();
+    expect(screen.getByRole('heading', { level: 1, name: 'RSA key sizes' })).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/1024-bit RSA must not be used for new keys/).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText(/SP 800-131A Rev\. 2/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/disallowed/i).length).toBeGreaterThan(0);
+  });
+
+  it('shows the teaching demo, disclaimer, and an estimate table with labels and citations', () => {
+    renderSizes();
+    expect(screen.getByLabelText('Demo disclaimer')).toHaveTextContent(/for learning only/i);
+    expect(
+      screen.getByRole('heading', { name: 'Demo: factor a tiny teaching modulus' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Factor the known teaching modulus' }),
+    ).toBeInTheDocument();
+    const table = screen.getByRole('table');
+    expect(table).toBeInTheDocument();
+    expect(screen.getAllByText('Estimate').length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText('No published time estimate in the sources cited here').length,
+    ).toBeGreaterThan(0);
+    expect(within(table).getAllByRole('link', { name: 'SP 800-131A Rev. 2' })[0]).toHaveAttribute(
+      'href',
+      'https://doi.org/10.6028/NIST.SP.800-131Ar2',
+    );
+  });
+
+  it('lists citations that link out to the primary sources', () => {
+    renderSizes();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(RSA_KEY_SIZES_SOURCES.length);
+    for (const source of RSA_KEY_SIZES_SOURCES) {
       expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
         'href',
         source.url,

@@ -212,3 +212,71 @@ export const PUBLIC_AND_PRIVATE_KEYS_SOURCES = [
   SOURCE_FIPS_186_5,
   SOURCE_SP_800_186,
 ] as const satisfies readonly CitationInput[];
+
+/** NIST SP 800-131A Rev. 2, final 21 March 2019. Current final as of December 2026. */
+export const SOURCE_SP_800_131A_R2 = {
+  title: 'Transitioning the Use of Cryptographic Algorithms and Key Lengths',
+  body: 'NIST',
+  docNumber: 'SP 800-131A Rev. 2',
+  year: 2019,
+  url: 'https://doi.org/10.6028/NIST.SP.800-131Ar2',
+} as const satisfies CitationInput;
+
+/**
+ * NIST IR 8547, final 27 October 2026. An initial public draft dated 12 November
+ * 2024 was withdrawn when the final was issued. This report describes NIST's
+ * approach to transitioning away from quantum-vulnerable public-key algorithms;
+ * SP 800-131A Rev. 2 remains the current final algorithm-transition recommendation.
+ */
+export const SOURCE_IR_8547 = {
+  title: 'Transition to Post-Quantum Cryptography Standards',
+  body: 'NIST',
+  docNumber: 'IR 8547',
+  year: 2026,
+  url: 'https://doi.org/10.6028/NIST.IR.8547',
+} as const satisfies CitationInput;
+
+/**
+ * IACR Cryptology ePrint Archive 2009/389, version 2.1 dated 1 September 2009.
+ * Title taken from the live ePrint record on 5 December 2026.
+ */
+export const SOURCE_BOS_2009 = {
+  title: 'On the Security of 1024-bit RSA and 160-bit Elliptic Curve Cryptography',
+  body: 'IACR Cryptology ePrint Archive',
+  docNumber: '2009/389',
+  year: 2009,
+  url: 'https://eprint.iacr.org/2009/389',
+} as const satisfies CitationInput;
+
+/**
+ * IACR Cryptology ePrint Archive 2010/006. Reports the 12 December 2009
+ * factorization of the 768-bit RSA Challenge modulus RSA-768.
+ */
+export const SOURCE_KLEINJUNG_2010 = {
+  title: 'Factorization of a 768-bit RSA modulus',
+  body: 'IACR Cryptology ePrint Archive',
+  docNumber: '2010/006',
+  year: 2010,
+  url: 'https://eprint.iacr.org/2010/006',
+} as const satisfies CitationInput;
+
+/**
+ * IACR Cryptology ePrint Archive 2013/635. Title taken from the live ePrint
+ * record on 5 December 2026.
+ */
+export const SOURCE_LENSTRA_2013 = {
+  title: 'Universal security; from bits and mips to pools, lakes -- and beyond',
+  body: 'IACR Cryptology ePrint Archive',
+  docNumber: '2013/635',
+  year: 2013,
+  url: 'https://eprint.iacr.org/2013/635',
+} as const satisfies CitationInput;
+
+export const RSA_KEY_SIZES_SOURCES = [
+  SOURCE_SP_800_57_PT1_R5,
+  SOURCE_SP_800_131A_R2,
+  SOURCE_IR_8547,
+  SOURCE_KLEINJUNG_2010,
+  SOURCE_BOS_2009,
+  SOURCE_LENSTRA_2013,
+] as const satisfies readonly CitationInput[];
