@@ -185,7 +185,7 @@ export const HANDSHAKE_STEPS: readonly HandshakeStep[] = [
           sender: 'client',
           protection: 'handshake',
           detail:
-            'Confirms the handshake under encryption. No premaster secret is encrypted to a long-term RSA key.',
+            'Confirms the handshake under encryption. There is no ClientKeyExchange and no static RSA key exchange.',
         },
         {
           id: '13-app-early',
