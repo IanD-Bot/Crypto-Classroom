@@ -2,10 +2,15 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { HOW_ENCRYPTION_WORKS_SOURCES, TYPES_AND_USES_SOURCES } from '../sources';
+import {
+  HOW_ENCRYPTION_WORKS_SOURCES,
+  PUBLIC_AND_PRIVATE_KEYS_SOURCES,
+  TYPES_AND_USES_SOURCES,
+} from '../sources';
 import { Home } from './Home';
 import { HowEncryptionWorks } from './HowEncryptionWorks';
 import { TypesAndUses } from './TypesAndUses';
+import { PublicAndPrivateKeys } from './PublicAndPrivateKeys';
 
 function renderHome() {
   return render(
@@ -164,6 +169,88 @@ describe('Where it is used, and the types', () => {
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(TYPES_AND_USES_SOURCES.length);
     for (const source of TYPES_AND_USES_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
+  });
+});
+
+function renderKeys() {
+  return render(
+    <MemoryRouter initialEntries={['/public-and-private-keys']}>
+      <PublicAndPrivateKeys />
+    </MemoryRouter>,
+  );
+}
+
+describe('Public and private keys', () => {
+  it('explains a key pair and keeps the two directions distinct', () => {
+    renderKeys();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Public and private keys' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('The two directions of a public and private key pair'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('To hide a message')).toBeInTheDocument();
+    expect(screen.getByText('To sign a message')).toBeInTheDocument();
+    expect(
+      screen.getByText('Only the matching private key can open it'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Passes, or fails if even one character was changed'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'What a key pair is' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Encrypt with the public key, decrypt with the private key',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Sign with the private key, verify with the public key',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Verification does not/i)).toBeInTheDocument();
+  });
+
+  it('shows the disclaimer and controls on both demos', () => {
+    renderKeys();
+    expect(screen.getAllByLabelText('Demo disclaimer')).toHaveLength(2);
+    expect(
+      screen.getByRole('heading', {
+        name: 'Demo: encrypt with a public key, decrypt with a private key',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Demo: sign with a private key, verify with a public key',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Generate key pair' })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Encrypt with the public key' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Decrypt with the private key' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Try decrypting with the public key' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign with the private key' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Verify with the public key' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Change one character of the message' }),
+    ).toBeInTheDocument();
+  });
+
+  it('lists citations that link out to the primary sources', () => {
+    renderKeys();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(
+      PUBLIC_AND_PRIVATE_KEYS_SOURCES.length,
+    );
+    for (const source of PUBLIC_AND_PRIVATE_KEYS_SOURCES) {
       expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
         'href',
         source.url,

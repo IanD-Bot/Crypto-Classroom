@@ -430,6 +430,14 @@ meter {
   margin: 0 0 1rem;
   color: var(--color-text);
 }
+.diagram-row-label {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.diagram-flow + .diagram-row-label {
+  margin-top: 1.25rem;
+}
 .diagram-flow {
   display: flex;
   flex-wrap: wrap;
