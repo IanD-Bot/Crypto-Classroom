@@ -122,6 +122,9 @@ test.describe('Task 6: Certificate authorities, roots, and intermediates', () =>
     ).toBeVisible();
     await expect(page.getByText(/not a complete guarantee/i).first()).toBeVisible();
     await expect(page.getByText(/does not claim that revocation always works/i)).toBeVisible();
+    await expect(
+      page.getByText(/Firefox 142.0, released 19 August 2025, disabled OCSP/),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Certificate Transparency' })).toBeVisible();
     await expect(page.getByText(/RFC 9162/).first()).toBeVisible();
 

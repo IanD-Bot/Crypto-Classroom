@@ -118,6 +118,10 @@ test.describe('Task 5: RSA key sizes and the factoring demo', () => {
     await expect(page.getByText('700057')).toBeVisible();
     await expect(page.getByText(/p × q equals n/)).toBeVisible();
 
+    await expect(page.getByText(/RSA-240/).first()).toBeVisible();
+    await expect(page.getByText(/approximate security level of 106 bits/)).toBeVisible();
+    await expect(page.getByText(/2048-bit RSA with 112 bits of security/)).toBeVisible();
+
     const table = page.getByRole('table');
     await expect(table).toBeVisible();
     await expect(table.getByText('Estimate', { exact: true }).first()).toBeVisible();

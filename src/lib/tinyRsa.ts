@@ -4,7 +4,7 @@
 
 const PRIME_BITS = 20;
 const MIN_MODULUS_BITS = 36;
-const MAX_MODULUS_BITS = 42;
+export const MAX_MODULUS_BITS = 42;
 
 /** Two 20-bit primes whose product is a 39-bit teaching modulus. */
 export const KNOWN_TEACHING_P = 700001n;
@@ -89,6 +89,11 @@ export function generateTinyModulus(): TinyModulus & TinyFactors {
  */
 export function factorTinyModulus(n: bigint): TinyFactors {
   if (n < 2n) throw new TinyRsaError('The value is too small to be an RSA modulus.');
+  if (bitLength(n) > MAX_MODULUS_BITS) {
+    throw new TinyRsaError(
+      `This teaching factorizer only handles tiny moduli of at most ${MAX_MODULUS_BITS} bits.`,
+    );
+  }
   if (isPrime(n))
     throw new TinyRsaError('This value is prime, so it has no two-prime factorization.');
 
