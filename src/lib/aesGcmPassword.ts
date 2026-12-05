@@ -96,7 +96,10 @@ export function parseIterationCount(field: string): number {
   // Canonical decimal only: no 1e5, 0x, 0b, +, spaces, or leading zeros.
   // Cap the digit length before converting so a huge string cannot reach Web Crypto
   // (for example 2^32) or stall the page.
-  if (!CANONICAL_ITERATION_FIELD.test(field) || field.length > String(MAX_PBKDF2_ITERATIONS).length) {
+  if (
+    !CANONICAL_ITERATION_FIELD.test(field) ||
+    field.length > String(MAX_PBKDF2_ITERATIONS).length
+  ) {
     throw new PackedValueError(ITERATION_RANGE_MESSAGE);
   }
   const iterations = Number(field);

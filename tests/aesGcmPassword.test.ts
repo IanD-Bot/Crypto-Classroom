@@ -96,9 +96,9 @@ describe('password encrypt and decrypt', () => {
   });
 
   it('refuses an iteration count outside 1,000 to 1,000,000 when encrypting', async () => {
-    await expect(
-      encryptWithPassword(MESSAGE, PASSWORD, { iterations: 10 }),
-    ).rejects.toBeInstanceOf(PackedValueError);
+    await expect(encryptWithPassword(MESSAGE, PASSWORD, { iterations: 10 })).rejects.toBeInstanceOf(
+      PackedValueError,
+    );
     await expect(
       encryptWithPassword(MESSAGE, PASSWORD, { iterations: 4_294_967_296 }),
     ).rejects.toBeInstanceOf(PackedValueError);
@@ -116,7 +116,6 @@ describe('password encrypt and decrypt', () => {
     expect(first.ciphertext).not.toEqual(second.ciphertext);
   });
 });
-
 
 describe('iteration count in the packed value', () => {
   const salt = new Uint8Array(SALT_BYTES).map((_, i) => i + 1);

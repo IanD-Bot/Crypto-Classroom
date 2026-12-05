@@ -23,9 +23,9 @@ export function TypesAndUses() {
       <ul>
         <li>
           <strong>Websites.</strong> When a site is served over HTTPS, the connection is protected
-          by TLS, currently TLS 1.3 in the IETF standard (RFC 9846, which obsoletes RFC 8446). Encryption is what keeps the
-          page and the data you send from being readable to someone who only sees the traffic on the
-          path.
+          by TLS, currently TLS 1.3 in the IETF standard (RFC 9846, which obsoletes RFC 8446).
+          Encryption is what keeps the page and the data you send from being readable to someone who
+          only sees the traffic on the path.
         </li>
         <li>
           <strong>Phones and disks.</strong> Many phones and computers can encrypt stored files or
@@ -167,8 +167,8 @@ export function TypesAndUses() {
           final. Current OWASP password-storage guidance, checked in December 2026, recommends
           Argon2id, with a minimum of 19 MiB of memory, an iteration count of 2, and 1 degree of
           parallelism. When PBKDF2 with HMAC-SHA-256 is used, that guidance recommends 600,000
-          iterations. This demo's count of {DEMO_PBKDF2_ITERATIONS.toLocaleString('en-US')} is only a
-          teaching default, not a recommendation for real systems.
+          iterations. This demo's count of {DEMO_PBKDF2_ITERATIONS.toLocaleString('en-US')} is only
+          a teaching default, not a recommendation for real systems.
         </p>
         <p>
           The packed value stores the version, the iteration count, the salt, the nonce, and the

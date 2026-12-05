@@ -131,7 +131,6 @@ export const SOURCE_SP_800_132 = {
   url: 'https://doi.org/10.6028/NIST.SP.800-132',
 } as const satisfies CitationInput;
 
-
 /**
  * OWASP Password Storage Cheat Sheet. Living document; wording and figures
  * were checked against the live page on 5 December 2026.
