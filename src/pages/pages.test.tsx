@@ -6,6 +6,7 @@ import {
   HOW_ENCRYPTION_WORKS_SOURCES,
   PUBLIC_AND_PRIVATE_KEYS_SOURCES,
   RSA_KEY_SIZES_SOURCES,
+  CERTIFICATES_SOURCES,
   TYPES_AND_USES_SOURCES,
 } from '../sources';
 import { Home } from './Home';
@@ -13,6 +14,7 @@ import { HowEncryptionWorks } from './HowEncryptionWorks';
 import { TypesAndUses } from './TypesAndUses';
 import { PublicAndPrivateKeys } from './PublicAndPrivateKeys';
 import { RsaKeySizes } from './RsaKeySizes';
+import { Certificates } from './Certificates';
 
 function renderHome() {
   return render(
@@ -304,6 +306,56 @@ describe('RSA key sizes', () => {
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(RSA_KEY_SIZES_SOURCES.length);
     for (const source of RSA_KEY_SIZES_SOURCES) {
+      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+        'href',
+        source.url,
+      );
+    }
+  });
+});
+
+function renderCertificates() {
+  return render(
+    <MemoryRouter initialEntries={['/certificates']}>
+      <Certificates />
+    </MemoryRouter>,
+  );
+}
+
+describe('Certificate authorities', () => {
+  it('explains the chain of trust and shows a readable diagram', () => {
+    renderCertificates();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Certificate authorities' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/A chain of trust from a root already in the device's root store/),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Root certificate')).toBeInTheDocument();
+    expect(screen.getByText('Intermediate certificate')).toBeInTheDocument();
+    expect(screen.getByText('Site certificate')).toBeInTheDocument();
+    expect(screen.getAllByText(/shop\.example\.test/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/invented for teaching/i)).toBeInTheDocument();
+  });
+
+  it('covers roots, revocation limits, and Certificate Transparency, with citations', () => {
+    renderCertificates();
+    expect(
+      screen.getByRole('heading', { name: 'Why roots are kept isolated' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What a root store is' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Revocation, and why it is not perfect' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/not a complete guarantee/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
+    expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RFC 5280/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/RFC 6960/).length).toBeGreaterThan(0);
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(CERTIFICATES_SOURCES.length);
+    for (const source of CERTIFICATES_SOURCES) {
       expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
         'href',
         source.url,

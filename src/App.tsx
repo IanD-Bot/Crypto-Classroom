@@ -6,6 +6,7 @@ import { HowEncryptionWorks } from './pages/HowEncryptionWorks';
 import { TypesAndUses } from './pages/TypesAndUses';
 import { PublicAndPrivateKeys } from './pages/PublicAndPrivateKeys';
 import { RsaKeySizes } from './pages/RsaKeySizes';
+import { Certificates } from './pages/Certificates';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -26,13 +27,15 @@ export function App() {
         <Route path="/types-and-uses" element={<TypesAndUses />} />
         <Route path="/public-and-private-keys" element={<PublicAndPrivateKeys />} />
         <Route path="/rsa-key-sizes" element={<RsaKeySizes />} />
+        <Route path="/certificates" element={<Certificates />} />
         {SITE_ROUTES.filter(
           (route) =>
             route.path !== '/' &&
             route.path !== '/how-encryption-works' &&
             route.path !== '/types-and-uses' &&
             route.path !== '/public-and-private-keys' &&
-            route.path !== '/rsa-key-sizes',
+            route.path !== '/rsa-key-sizes' &&
+            route.path !== '/certificates',
         ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}
