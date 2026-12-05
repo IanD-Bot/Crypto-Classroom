@@ -586,10 +586,14 @@ describe('MlDsa', () => {
     expect(screen.getByText(/derived from CRYSTALS-Dilithium/i)).toBeInTheDocument();
     expect(screen.getAllByText(/FIPS 204/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ML-DSA-44/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { name: 'ML-KEM, the key-encapsulation companion' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'ML-KEM, the key-encapsulation companion' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/derived from CRYSTALS-KYBER/i)).toBeInTheDocument();
     expect(screen.getByText(/ML-KEM-512/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'SLH-DSA, a hash-based alternative' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'SLH-DSA, a hash-based alternative' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/based on SPHINCS\+/i)).toBeInTheDocument();
     expect(screen.getAllByText(/FIPS 203/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/FIPS 205/).length).toBeGreaterThan(0);

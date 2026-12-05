@@ -109,7 +109,9 @@ test.describe('Task 9: ML-DSA, ML-KEM, and SLH-DSA', () => {
     ).toBeVisible();
     await expect(page.getByText(/derived from CRYSTALS-KYBER/i)).toBeVisible();
     await expect(page.getByText(/ML-KEM-512/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'SLH-DSA, a hash-based alternative' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'SLH-DSA, a hash-based alternative' }),
+    ).toBeVisible();
     await expect(page.getByText(/based on SPHINCS\+/i)).toBeVisible();
 
     const sources = page.getByRole('region', { name: 'Sources' });
@@ -117,7 +119,9 @@ test.describe('Task 9: ML-DSA, ML-KEM, and SLH-DSA', () => {
       sources.getByRole('link', { name: 'Module-Lattice-Based Digital Signature Standard' }),
     ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.FIPS.204');
     await expect(
-      sources.getByRole('link', { name: 'Module-Lattice-Based Key-Encapsulation Mechanism Standard' }),
+      sources.getByRole('link', {
+        name: 'Module-Lattice-Based Key-Encapsulation Mechanism Standard',
+      }),
     ).toHaveAttribute('href', 'https://doi.org/10.6028/NIST.FIPS.203');
     await expect(
       sources.getByRole('link', { name: 'Stateless Hash-Based Digital Signature Standard' }),
@@ -169,8 +173,10 @@ test.describe('Task 9: ML-DSA, ML-KEM, and SLH-DSA', () => {
     await page.keyboard.press('Enter');
     await expect(heading).toBeVisible();
     await expect(page.getByText(/not a recipe for an implementation/i)).toBeVisible();
-    await expect(page.getByText(/Module Learning with Errors/i)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Standards that are still being written' })).toBeVisible();
+    await expect(page.getByText(/Module Learning with Errors, or module-LWE/i)).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Standards that are still being written' }),
+    ).toBeVisible();
     await expect(page.getByText(/FIPS 206/)).toBeVisible();
     await expect(page.getByText(/HQC was selected/i)).toBeVisible();
   });
