@@ -155,7 +155,7 @@ test.describe('Task 9: ML-DSA, ML-KEM, and SLH-DSA', () => {
       }),
     ).toHaveAttribute(
       'href',
-      'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-from-random-number-generator-recommendations',
+      'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations',
     );
   });
 

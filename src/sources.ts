@@ -710,7 +710,7 @@ export const SOURCE_NIST_DUAL_EC_REMOVAL_2014 = {
   title: 'NIST Removes Cryptography Algorithm from Random Number Generator Recommendations',
   body: 'NIST',
   year: 2014,
-  url: 'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-from-random-number-generator-recommendations',
+  url: 'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations',
 } as const satisfies CitationInput;
 
 export const ML_DSA_SOURCES = [
