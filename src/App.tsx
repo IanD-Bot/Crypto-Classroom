@@ -1,0 +1,38 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
+import { StubPage } from './pages/StubPage';
+import { SITE_ROUTES } from './routes';
+
+// The style gallery is for tests and development only. `import.meta.env.MODE`
+// is replaced at build time, so the production bundle does not contain it.
+const showGallery = import.meta.env.MODE !== 'production';
+const StyleGallery = showGallery
+  ? lazy(() => import('./pages/StyleGallery').then((m) => ({ default: m.StyleGallery })))
+  : null;
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        {SITE_ROUTES.filter((route) => route.path !== '/').map((route) => (
+          <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
+        ))}
+        {StyleGallery ? (
+          <Route
+            path="/_gallery"
+            element={
+              <Suspense fallback={null}>
+                <StyleGallery />
+              </Suspense>
+            }
+          />
+        ) : null}
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
