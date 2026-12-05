@@ -12,19 +12,19 @@ export function PostQuantum() {
       <h1>{TITLE}</h1>
       <p className="lede">
         A large quantum computer of a certain kind could break the public-key systems that protect
-        much of today’s internet. Symmetric cryptography, such as AES, is affected much less.
-        Nobody can say in what year such a machine will exist, but an attacker can already copy
-        ciphertext today and wait. That risk is called harvest now, decrypt later, and it is why
-        the transition to post-quantum cryptography is already underway. The next page covers the
-        new signature and key-encapsulation standards themselves.
+        much of today’s internet. Symmetric cryptography, such as AES, is affected much less. Nobody
+        can say in what year such a machine will exist, but an attacker can already copy ciphertext
+        today and wait. That risk is called harvest now, decrypt later, and it is why the transition
+        to post-quantum cryptography is already underway. The next page covers the new signature and
+        key-encapsulation standards themselves.
       </p>
 
       <h2>Shor’s algorithm, in plain language</h2>
       <p>
-        In the 1990s, Peter Shor described algorithms that a large enough quantum computer could
-        use to factor large integers and to compute discrete logarithms in a practical amount of
-        time. Those two problems are what make today’s widely used public-key systems hard for
-        ordinary computers. RSA, Diffie–Hellman, and elliptic-curve schemes all rest on them. If a
+        In the 1990s, Peter Shor described algorithms that a large enough quantum computer could use
+        to factor large integers and to compute discrete logarithms in a practical amount of time.
+        Those two problems are what make today’s widely used public-key systems hard for ordinary
+        computers. RSA, Diffie–Hellman, and elliptic-curve schemes all rest on them. If a
         cryptanalytically relevant quantum computer — a machine able to run such an attack on real
         public-key sizes — were built, those public-key systems would no longer be safe.
       </p>
@@ -42,10 +42,10 @@ export function PostQuantum() {
       <p>
         An attacker does not have to wait for a quantum computer before doing any harm. They can
         record encrypted traffic or stored ciphertext today, keep the copy, and try to decrypt it
-        later if a suitable quantum computer appears. NIST, CISA, and NSA all describe this
-        “harvest now, decrypt later” threat. It applies especially to data protected by a
-        quantum-vulnerable key exchange, because a later break of the key exchange can reveal the
-        symmetric keys that were agreed in that session.
+        later if a suitable quantum computer appears. NIST, CISA, and NSA all describe this “harvest
+        now, decrypt later” threat. It applies especially to data protected by a quantum-vulnerable
+        key exchange, because a later break of the key exchange can reveal the symmetric keys that
+        were agreed in that session.
       </p>
       <p>
         The risk depends on how long the secret must stay secret. A short-lived message may already
@@ -89,19 +89,19 @@ export function PostQuantum() {
       <GoDeeper>
         <h2>Mosca’s theorem, without invented numbers</h2>
         <p>
-          NIST IR 8547 presents Mosca’s theorem as a planning comparison: if X is how many years
-          the data must stay secure, and Y is how long the transition will take, organizations need
-          to start moving before X + Y exceeds Z, the expected time until a cryptanalytically
-          relevant quantum computer is built. This page does not invent a value for Y or for Z.
-          The demo lets you choose only X, the secrecy period, and it leaves Z unmarked because no
-          one knows that year.
+          NIST IR 8547 presents Mosca’s theorem as a planning comparison: if X is how many years the
+          data must stay secure, and Y is how long the transition will take, organizations need to
+          start moving before X + Y exceeds Z, the expected time until a cryptanalytically relevant
+          quantum computer is built. This page does not invent a value for Y or for Z. The demo lets
+          you choose only X, the secrecy period, and it leaves Z unmarked because no one knows that
+          year.
         </p>
         <p>
-          IR 8547 also notes that digital signatures are not vulnerable to harvest-now, decrypt-later
-          attacks in the same way, though migrating signatures is still urgent for other reasons.
-          The harvest-now risk that the demo illustrates is about confidentiality, especially key
-          exchange. The next page covers the standardized replacements: ML-KEM, ML-DSA, and
-          SLH-DSA.
+          IR 8547 also notes that digital signatures are not vulnerable to harvest-now,
+          decrypt-later attacks in the same way, though migrating signatures is still urgent for
+          other reasons. The harvest-now risk that the demo illustrates is about confidentiality,
+          especially key exchange. The next page covers the standardized replacements: ML-KEM,
+          ML-DSA, and SLH-DSA.
         </p>
       </GoDeeper>
 

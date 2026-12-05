@@ -576,7 +576,8 @@ export const TLS_HISTORY_SOURCES = [
 
 /** Peter W. Shor, SIAM Journal on Computing 26(5), 1484–1509, October 1997. */
 export const SOURCE_SHOR_1997 = {
-  title: 'Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer',
+  title:
+    'Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer',
   body: 'SIAM Journal on Computing',
   year: 1997,
   url: 'https://doi.org/10.1137/S0097539795293172',

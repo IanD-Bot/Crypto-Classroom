@@ -101,7 +101,9 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
     ).toBeVisible();
     await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Shor’s algorithm, in plain language' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Shor’s algorithm, in plain language' }),
+    ).toBeVisible();
     await expect(page.getByText(/harvest now, decrypt later/i).first()).toBeVisible();
     await expect(page.getByText(/No one knows that year|no one knows when/i).first()).toBeVisible();
     await expect(page.getByText(/few years to a few decades/i).first()).toBeVisible();
@@ -134,9 +136,13 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
     await expect(demo).toBeVisible();
     await expect(demo.getByLabel('Demo disclaimer')).toBeVisible();
     await expect(
-      demo.getByText(/does not pick a year when a cryptanalytically relevant quantum computer will exist/i),
+      demo.getByText(
+        /does not pick a year when a cryptanalytically relevant quantum computer will exist/i,
+      ),
     ).toBeVisible();
-    await expect(demo.getByText(/Experts’ published estimates range from a few years to a few decades/i)).toBeVisible();
+    await expect(
+      demo.getByText(/Experts’ published estimates range from a few years to a few decades/i),
+    ).toBeVisible();
     await expect(demo.getByRole('radio', { name: '25 years' })).toBeChecked();
     await expect(demo.getByText(/must stay secret for 25 years/i)).toBeVisible();
 
@@ -145,7 +151,9 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
     await expect(demo.getByText(/must stay secret for 100 years/i)).toBeVisible();
     await expect(demo.getByText(/1 year from now/)).toHaveCount(0);
     await expect(
-      demo.getByText(/does not pick a year when a cryptanalytically relevant quantum computer will exist/i),
+      demo.getByText(
+        /does not pick a year when a cryptanalytically relevant quantum computer will exist/i,
+      ),
     ).toBeVisible();
   });
 
@@ -155,7 +163,9 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
     await page.goto(PATH);
     const details = page.locator('details.go-deeper');
     const summary = details.locator('summary');
-    const heading = page.getByRole('heading', { name: 'Mosca’s theorem, without invented numbers' });
+    const heading = page.getByRole('heading', {
+      name: 'Mosca’s theorem, without invented numbers',
+    });
     await expect(heading).toBeHidden();
     await summary.focus();
     await page.keyboard.press('Enter');
