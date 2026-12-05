@@ -66,3 +66,31 @@ export function EncryptionFlowIllustration() {
     </figure>
   );
 }
+
+export function PublicPrivateDirectionsIllustration() {
+  return (
+    <figure className="diagram">
+      <figcaption>The two directions of a public and private key pair</figcaption>
+      <p className="diagram-row-label">To hide a message</p>
+      <div className="diagram-flow">
+        <StepCard title="A short message" body="Meet me at noon" />
+        <ArrowLabel label="Encrypt with the public key" direction="right" />
+        <ArrowLabel label="Encrypt with the public key" direction="down" />
+        <StepCard title="Ciphertext" body="Looks like nonsense to anyone without the private key" />
+        <ArrowLabel label="Decrypt with the private key" direction="right" />
+        <ArrowLabel label="Decrypt with the private key" direction="down" />
+        <StepCard title="Readable again" body="Only the matching private key can open it" />
+      </div>
+      <p className="diagram-row-label">To sign a message</p>
+      <div className="diagram-flow">
+        <StepCard title="A short message" body="Meet me at noon, sent in the clear" />
+        <ArrowLabel label="Sign with the private key" direction="right" />
+        <ArrowLabel label="Sign with the private key" direction="down" />
+        <StepCard title="Signature" body="Travels with the message, not instead of it" />
+        <ArrowLabel label="Verify with the public key" direction="right" />
+        <ArrowLabel label="Verify with the public key" direction="down" />
+        <StepCard title="The check" body="Passes, or fails if even one character was changed" />
+      </div>
+    </figure>
+  );
+}
