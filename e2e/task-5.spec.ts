@@ -99,7 +99,9 @@ test.describe('Task 5: RSA key sizes and the factoring demo', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'RSA key sizes' })).toBeVisible();
     await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
-    await expect(page.getByText(/1024-bit RSA must not be used for new keys/).first()).toBeVisible();
+    await expect(
+      page.getByText(/1024-bit RSA must not be used for new keys/).first(),
+    ).toBeVisible();
     await expect(page.getByText(/SP 800-131A Rev\. 2/)).toBeVisible();
     await expect(page.getByText(/disallowed/i).first()).toBeVisible();
     await expect(page.getByLabel('Demo disclaimer')).toBeVisible();
