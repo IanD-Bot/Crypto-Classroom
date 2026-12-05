@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
+import { HowEncryptionWorks } from './pages/HowEncryptionWorks';
 import { NotFound } from './pages/NotFound';
 import { StubPage } from './pages/StubPage';
 import { SITE_ROUTES } from './routes';
@@ -18,7 +19,10 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        {SITE_ROUTES.filter((route) => route.path !== '/').map((route) => (
+        <Route path="/how-encryption-works" element={<HowEncryptionWorks />} />
+        {SITE_ROUTES.filter(
+          (route) => route.path !== '/' && route.path !== '/how-encryption-works',
+        ).map((route) => (
           <Route key={route.path} path={route.path} element={<StubPage route={route} />} />
         ))}
         {StyleGallery ? (
