@@ -50,8 +50,9 @@ export function Home() {
         ))}
       </ul>
       <p className="stub-note">
-        This site is still being built. The first two topics are written. The other pages are listed
-        so you can see where the guide is going, and their content will be added one page at a time.
+        This site is still being built. The first three topics are written. The other pages are
+        listed so you can see where the guide is going, and their content will be added one page at
+        a time.
       </p>
     </>
   );

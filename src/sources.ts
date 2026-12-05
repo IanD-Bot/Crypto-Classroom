@@ -155,3 +155,60 @@ export const TYPES_AND_USES_SOURCES = [
   SOURCE_RFC_9846,
   SOURCE_RFC_8551,
 ] as const satisfies readonly CitationInput[];
+
+/**
+ * NIST FIPS 186-5, final 3 February 2023. A 12 May 2025 CSRC planning note
+ * recorded issues to be corrected in a future update or revision; as of
+ * December 2026 the February 2023 publication is still the current final.
+ */
+export const SOURCE_FIPS_186_5 = {
+  title: 'Digital Signature Standard (DSS)',
+  body: 'NIST',
+  docNumber: 'FIPS 186-5',
+  year: 2023,
+  url: 'https://doi.org/10.6028/NIST.FIPS.186-5',
+} as const satisfies CitationInput;
+
+/** IETF RFC 8017, November 2016. Informational; obsoletes RFC 3447. */
+export const SOURCE_RFC_8017 = {
+  title: 'PKCS #1: RSA Cryptography Specifications Version 2.2',
+  body: 'IETF',
+  docNumber: 'RFC 8017',
+  year: 2016,
+  url: 'https://www.rfc-editor.org/rfc/rfc8017',
+} as const satisfies CitationInput;
+
+/**
+ * NIST SP 800-56B Rev. 2, final March 2019. Reaffirmed as current on 6 January
+ * 2026; see the CSRC publication record. The 2019 publication is still the
+ * current final.
+ */
+export const SOURCE_SP_800_56B_R2 = {
+  title: 'Recommendation for Pair-Wise Key-Establishment Using Integer Factorization Cryptography',
+  body: 'NIST',
+  docNumber: 'SP 800-56B Rev. 2',
+  year: 2019,
+  url: 'https://doi.org/10.6028/NIST.SP.800-56Br2',
+} as const satisfies CitationInput;
+
+/**
+ * NIST SP 800-186, final 3 February 2023. A 17 April 2023 CSRC planning note
+ * recorded an issue in Section 3.2.2.1 to be corrected in a later revision;
+ * as of December 2026 the February 2023 publication is still the current final.
+ */
+export const SOURCE_SP_800_186 = {
+  title:
+    'Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters',
+  body: 'NIST',
+  docNumber: 'SP 800-186',
+  year: 2023,
+  url: 'https://doi.org/10.6028/NIST.SP.800-186',
+} as const satisfies CitationInput;
+
+export const PUBLIC_AND_PRIVATE_KEYS_SOURCES = [
+  SOURCE_SP_800_57_PT1_R5,
+  SOURCE_RFC_8017,
+  SOURCE_SP_800_56B_R2,
+  SOURCE_FIPS_186_5,
+  SOURCE_SP_800_186,
+] as const satisfies readonly CitationInput[];
