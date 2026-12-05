@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import { DemoDisclaimer } from './DemoDisclaimer';
 import {
-  HANDSHAKE_STEPS,
   LAST_HANDSHAKE_STEP,
   TLS12_COLUMN_LABEL,
   TLS13_COLUMN_LABEL,
   clampHandshakeStep,
+  handshakeStepAt,
   isNewAtStep,
   messagesThroughStep,
   type HandshakeMessage,
@@ -53,7 +53,7 @@ function Column({
   version: 'tls12' | 'tls13';
   step: number;
 }) {
-  const flight = HANDSHAKE_STEPS[step][version];
+  const flight = handshakeStepAt(step)[version];
   const messages = messagesThroughStep(version, step);
   return (
     <section className="handshake-column demo-panel" aria-labelledby={headingId}>
@@ -78,7 +78,7 @@ export function TlsHandshakeDemo() {
   const tls12HeadingId = useId();
   const tls13HeadingId = useId();
   const [step, setStep] = useState(0);
-  const current = HANDSHAKE_STEPS[step];
+  const current = handshakeStepAt(step);
   const stepLabel = `Step ${step + 1} of ${LAST_HANDSHAKE_STEP + 1}: ${current.title}`;
 
   function goTo(next: number) {

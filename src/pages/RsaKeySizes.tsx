@@ -65,6 +65,17 @@ export function RsaKeySizes() {
         number. Some of the factoring estimates are more than a decade old, they assume then-current
         hardware, and they do not always use the same wording; the table says that too.
       </p>
+      <p>
+        Later measured factoring records are still far smaller than the sizes NIST allows today.
+        The RSA-240 challenge, a 795-bit modulus, was factored in December 2019, and RSA-250, a
+        250-decimal-digit challenge modulus, was factored on 28 February 2020, both with the number
+        field sieve, as announced by Boudot, Gaudry, Guillevic, Heninger, Thomé, and Zimmermann.
+        Those are measurements of specific challenge numbers, not estimates for 2048-bit keys.
+        Published estimates for 2048-bit RSA differ: Lenstra, Kleinjung, and Thomé (2013) give an
+        approximate security level of 106 bits, while NIST SP 800-57 Part 1, Table 2, groups
+        2048-bit RSA with 112 bits of security. This page cites both figures and does not invent a
+        third.
+      </p>
 
       <RsaSizeEstimateTable />
 

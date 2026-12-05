@@ -272,6 +272,28 @@ export const SOURCE_LENSTRA_2013 = {
   url: 'https://eprint.iacr.org/2013/635',
 } as const satisfies CitationInput;
 
+/**
+ * CARAMBA team announcement of the RSA-240 factorization (795 bits),
+ * December 2019. Checked on 5 December 2026.
+ */
+export const SOURCE_RSA_240 = {
+  title: '795-bit factoring and discrete logarithms',
+  body: 'CARAMBA, Inria',
+  year: 2019,
+  url: 'https://caramba.loria.fr/dlp240-rsa240.txt',
+} as const satisfies CitationInput;
+
+/**
+ * CARAMBA team announcement of the RSA-250 factorization, 28 February 2020.
+ * Checked on 5 December 2026.
+ */
+export const SOURCE_RSA_250 = {
+  title: 'Factorization of RSA-250',
+  body: 'CARAMBA, Inria',
+  year: 2020,
+  url: 'https://caramba.inria.fr/rsa250.txt',
+} as const satisfies CitationInput;
+
 export const RSA_KEY_SIZES_SOURCES = [
   SOURCE_SP_800_57_PT1_R5,
   SOURCE_SP_800_131A_R2,
@@ -279,6 +301,8 @@ export const RSA_KEY_SIZES_SOURCES = [
   SOURCE_KLEINJUNG_2010,
   SOURCE_BOS_2009,
   SOURCE_LENSTRA_2013,
+  SOURCE_RSA_240,
+  SOURCE_RSA_250,
 ] as const satisfies readonly CitationInput[];
 
 /** RFC 5280, May 2008, still the current Proposed Standard (updated, not replaced). */
@@ -291,13 +315,25 @@ export const SOURCE_RFC_5280 = {
   url: 'https://www.rfc-editor.org/rfc/rfc5280',
 } as const satisfies CitationInput;
 
-/** RFC 6960, June 2013, current Proposed Standard for OCSP; obsoletes RFC 2560. */
+/** RFC 6960, June 2013, current Proposed Standard for OCSP; obsoletes RFC 2560 and RFC 6277. */
 export const SOURCE_RFC_6960 = {
   title: 'X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP',
   body: 'IETF',
   docNumber: 'RFC 6960',
   year: 2013,
   url: 'https://www.rfc-editor.org/rfc/rfc6960',
+} as const satisfies CitationInput;
+
+/**
+ * IETF RFC 9654, August 2024. Standards Track. Obsoletes RFC 8954 and updates
+ * RFC 6960. Checked on 5 December 2026.
+ */
+export const SOURCE_RFC_9654 = {
+  title: 'Online Certificate Status Protocol (OCSP) Nonce Extension',
+  body: 'IETF',
+  docNumber: 'RFC 9654',
+  year: 2024,
+  url: 'https://www.rfc-editor.org/rfc/rfc9654',
 } as const satisfies CitationInput;
 
 /**
@@ -390,6 +426,7 @@ export const SOURCE_MOZILLA_CRLITE_2025 = {
 export const CERTIFICATES_SOURCES = [
   SOURCE_RFC_5280,
   SOURCE_RFC_6960,
+  SOURCE_RFC_9654,
   SOURCE_RFC_9162,
   SOURCE_CABF_TLS_BR_2_3_2,
   SOURCE_CABF_NSR_2_0_6,
