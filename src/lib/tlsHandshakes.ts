@@ -157,7 +157,7 @@ export const HANDSHAKE_STEPS: readonly HandshakeStep[] = [
           sender: 'client',
           protection: 'clear',
           detail:
-            'Carries a premaster secret encrypted to the server’s RSA certificate key. If that private key is stolen later, recorded traffic can be decrypted. This is the static RSA key exchange that TLS 1.3 removed.',
+            'Carries a premaster secret encrypted to the server’s RSA certificate key. If that private key is stolen later, recorded traffic can be decrypted. This is the static RSA key exchange that TLS 1.3 removed, and it does not provide forward secrecy.',
         },
         {
           id: '12-ccs',

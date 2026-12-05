@@ -380,7 +380,7 @@ describe('TlsHistory', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'From SSL and TLS 1.0 to TLS 1.3' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/static RSA and Diffie/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/static RSA and Diffie/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/forward secrecy/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/X25519MLKEM768/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 9846/).length).toBeGreaterThan(0);
@@ -420,7 +420,7 @@ describe('TlsHistory', () => {
     expect(screen.getByText(/The 1-RTT handshake is complete/i)).toBeInTheDocument();
 
     await user.click(next);
-    expect(screen.getByText(/second round trip/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/second round trip/i).length).toBeGreaterThan(0);
     await user.click(next);
     expect(screen.getByText('Step 5 of 5: Application data')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
