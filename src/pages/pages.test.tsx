@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -9,7 +10,9 @@ import {
   CERTIFICATES_SOURCES,
   TYPES_AND_USES_SOURCES,
   TLS_HISTORY_SOURCES,
+  ALL_SOURCES,
   POST_QUANTUM_SOURCES,
+  PRACTICES_SOURCES,
   ML_DSA_SOURCES,
 } from '../sources';
 import { Home } from './Home';
@@ -21,6 +24,11 @@ import { Certificates } from './Certificates';
 import { TlsHistory } from './TlsHistory';
 import { PostQuantum } from './PostQuantum';
 import { MlDsa } from './MlDsa';
+import { Practices } from './Practices';
+import { Demos } from './Demos';
+import { About } from './About';
+import { DEMOS } from '../lib/demos';
+import { GLOSSARY } from '../lib/glossary';
 import { TIMELINE_UNCERTAINTY } from '../lib/secrecyTimeline';
 
 function renderHome() {
@@ -397,9 +405,20 @@ describe('Certificate authorities', () => {
     expect(screen.getByText(/does not claim that revocation always works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Certificate Transparency' })).toBeInTheDocument();
     expect(
-      screen.getByText(/Firefox 142\.0, released 19 August 2025, disabled OCSP/),
+      screen.getByText(
+        /Firefox 142 also disabled the OCSP fallback for domain-validated certificates that the user’s CRLite data does not cover/,
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText(/planned to disable OCSP/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Firefox 142\.0, released/)).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Sources' })).getByRole('link', {
+        name: 'Current state of CRLite (comment of 19 August 2025)',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/mozilla/crlite/issues/313#issuecomment-3202280938',
+    );
     expect(screen.getAllByText(/RFC 9162/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 5280/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/RFC 6960/).length).toBeGreaterThan(0);
@@ -485,12 +504,29 @@ describe('TlsHistory', () => {
       screen.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/The 1-RTT handshake is complete/i)).toBeInTheDocument();
+    // TLS 1.2 has no handshake keys: its Finished is the first message under the new keys.
+    expect(screen.getAllByText('Encrypted with the newly negotiated keys')).toHaveLength(1);
+    expect(
+      within(screen.getByRole('region', { name: 'TLS 1.2, with RSA key exchange' })).queryByText(
+        /handshake keys/i,
+      ),
+    ).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'TLS 1.3' })).getAllByText(
+        'Encrypted with handshake keys',
+      ).length,
+    ).toBeGreaterThan(0);
 
     await user.click(next);
     expect(screen.getAllByText(/second round trip/i).length).toBeGreaterThan(0);
     await user.click(next);
     expect(screen.getByText('Step 5 of 5: Application data')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+    // aria-disabled (not disabled) keeps keyboard focus on the button that was just activated.
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('button', { name: 'Next' })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByText('Step 5 of 5: Application data')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Previous' }));
     expect(screen.getByText('Step 4 of 5: The last TLS 1.2 flight')).toBeInTheDocument();
@@ -499,21 +535,39 @@ describe('TlsHistory', () => {
     expect(screen.queryByText('ClientKeyExchange')).not.toBeInTheDocument();
   });
 
+  it('separates Google’s Chrome 131 announcement from the sources that confirm it shipped', () => {
+    renderTls();
+    const paragraph = screen.getByText(/Google announced in September 2024 that Chrome 131 would/);
+    expect(paragraph).toHaveTextContent(/ML-KEM was enabled by default as of Chrome 131/);
+    expect(paragraph).toHaveTextContent(/stable channel on 12 November 2024/);
+    expect(screen.queryByText(/Chrome 131 switched/)).not.toBeInTheDocument();
+    const sources = within(screen.getByRole('region', { name: 'Sources' }));
+    expect(
+      sources.getByRole('link', { name: 'Q4 2024 Summary from Chrome Security' }),
+    ).toHaveAttribute(
+      'href',
+      'https://groups.google.com/a/chromium.org/g/security-dev/c/c8TwbxJVERk',
+    );
+    expect(sources.getByRole('link', { name: 'Chrome 131' })).toHaveAttribute(
+      'href',
+      'https://developer.chrome.com/release-notes/131',
+    );
+  });
+
   it('cites RFC 9846 and current hybrid post-quantum references', () => {
     renderTls();
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(TLS_HISTORY_SOURCES.length);
+    // RFC 8446 and RFC 9846 share a title, so match each source by its link target.
+    const links = within(sources).getAllByRole('link');
     for (const source of TLS_HISTORY_SOURCES) {
-      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
-        'href',
-        source.url,
-      );
+      const link = links.find((candidate) => candidate.getAttribute('href') === source.url);
+      expect(link, source.url).toBeDefined();
+      expect(link).toHaveTextContent(source.title);
     }
-    expect(
-      within(sources).getByRole('link', {
-        name: 'The Transport Layer Security (TLS) Protocol Version 1.3',
-      }),
-    ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9846');
+    expect(TLS_HISTORY_SOURCES.map((source) => source.url)).toContain(
+      'https://www.rfc-editor.org/rfc/rfc9846',
+    );
     expect(
       within(sources).getByRole('link', {
         name: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
@@ -561,6 +615,79 @@ describe('PostQuantum', () => {
     fireEvent.click(within(demo).getByRole('radio', { name: '100 years' }));
     expect(within(demo).getByText(/must stay secret for 100 years/i)).toBeInTheDocument();
     expect(within(demo).getByText(TIMELINE_UNCERTAINTY)).toBeInTheDocument();
+  });
+
+  it('announces the new period politely, and draws the bar in proportion to it', () => {
+    renderPostQuantum();
+    const demo = screen.getByRole('region', { name: 'Demo 5: How long must this stay secret?' });
+    const explanation = within(demo).getByText(/must stay secret for 25 years/i);
+    const live = explanation.closest('[aria-live]');
+    expect(live).toHaveAttribute('aria-live', 'polite');
+    expect(live).toHaveAttribute('aria-atomic', 'true');
+    expect(live).toHaveTextContent(/A 25 years secrecy period starting today/);
+    // The static uncertainty note is not part of the live region and is not a status role.
+    expect(live).not.toContainElement(within(demo).getByText(TIMELINE_UNCERTAINTY));
+    expect(within(demo).queryByRole('status')).not.toBeInTheDocument();
+    expect(within(demo).getByTestId('secrecy-fill')).toHaveStyle({ width: '25%' });
+    expect(within(demo).getByText(/drawn to scale/i)).toBeInTheDocument();
+
+    fireEvent.click(within(demo).getByRole('radio', { name: '1 year' }));
+    expect(live).toHaveTextContent(/A 1 year secrecy period starting today/);
+    expect(within(demo).getByTestId('secrecy-fill')).toHaveStyle({ width: '1%' });
+    fireEvent.click(within(demo).getByRole('radio', { name: '100 years' }));
+    expect(within(demo).getByTestId('secrecy-fill')).toHaveStyle({ width: '100%' });
+  });
+
+  it('attributes the 2030 and 2031 federal dates to EO 14412 and OMB M-26-15, as cited by IR 8547', () => {
+    renderPostQuantum();
+    const dates = screen.getByText(/It cites Executive Order 14412 and OMB Memorandum M-26-15/);
+    expect(dates).toHaveTextContent(/high value assets and high impact systems/);
+    expect(dates).toHaveTextContent(/31 December 2030/);
+    expect(dates).toHaveTextContent(/31 December 2031/);
+    expect(dates).toHaveTextContent(/federal policy, not NIST’s/);
+    expect(dates).not.toHaveTextContent(/most sensitive/);
+    expect(dates).toHaveTextContent(
+      /deprecate quantum-vulnerable public-key cryptography after 2030/,
+    );
+  });
+
+  it('labels the signature explanation as its own, not IR 8547’s wording', () => {
+    renderPostQuantum();
+    const paragraph = screen.getByText(/IR 8547 describes the harvest-now threat/);
+    expect(paragraph).toHaveTextContent(/key establishment/);
+    expect(paragraph).toHaveTextContent(/This page’s own explanation, not NIST’s wording/);
+    expect(paragraph).not.toHaveTextContent(/IR 8547 also notes that digital signatures/);
+  });
+
+  it('cites Mosca’s primary papers alongside IR 8547', () => {
+    renderPostQuantum();
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Cybersecurity in an Era with Quantum Computers: Will We Be Ready?',
+      }),
+    ).toHaveAttribute('href', 'https://doi.org/10.1109/MSP.2018.3761723');
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Cybersecurity in an era with quantum computers: will we be ready?',
+      }),
+    ).toHaveAttribute('href', 'https://eprint.iacr.org/2015/1075');
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Securing the Nation Against Advanced Cryptographic Attacks',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks',
+    );
+    expect(
+      within(sources).getByRole('link', {
+        name: 'Execution of the Migration to Post-Quantum Cryptography',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf',
+    );
   });
 
   it('cites Shor, NIST IR 8547, the NIST explainer, and the CISA and NSA materials', () => {
@@ -612,15 +739,195 @@ describe('MlDsa', () => {
     expect(screen.queryByText(/NSA backdoor/i)).not.toBeInTheDocument();
   });
 
-  it('cites FIPS 203, 204, and 205 and the Dual_EC_DRBG materials', () => {
+  it('words the Dual_EC_DRBG timeline as 2013 advice, then the 2014 removal from the draft', () => {
+    renderMlDsa();
+    const timeline = screen.getByText(/In September 2013, news reports prompted public concern/);
+    expect(timeline).toHaveTextContent(/NIST immediately recommended against using it/);
+    expect(timeline).toHaveTextContent(/reissued SP 800-90A for public comment/);
+    expect(timeline).toHaveTextContent(/In April 2014, after the comment period, NIST removed/);
+    expect(timeline).toHaveTextContent(/draft revision/);
+    expect(timeline).toHaveTextContent(/In June 2015, NIST published SP 800-90A Revision 1/);
+    expect(screen.queryByText(/In April 2014, NIST recommended against/)).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/specified in NIST SP 800-90, published in June 2006/),
+    ).toHaveTextContent(/August 2007, Dan Shumow and Niels Ferguson of Microsoft/);
+  });
+
+  it('states ML-DSA’s security basis, and the first-round announcement date', () => {
+    renderMlDsa();
+    expect(screen.getByText(/It includes three approved parameter sets/)).toHaveTextContent(
+      /based on the Module Learning with Errors \(MLWE\) problem together with a nonstandard variant of the Module Short Integer Solution problem that it calls SelfTargetMSIS/,
+    );
+    expect(
+      screen.getByText(/first-round candidates were announced in December 2017/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/first round of candidates was accepted/)).not.toBeInTheDocument();
+  });
+
+  it('labels the signature explanation as the page’s own, not IR 8547’s wording', () => {
+    renderMlDsa();
+    const paragraph = screen.getByText(
+      /Harvest now, decrypt later is mainly a confidentiality problem/,
+    );
+    expect(paragraph).toHaveTextContent(
+      /IR 8547 describes that threat in terms of encrypted data and key establishment/,
+    );
+    expect(paragraph).toHaveTextContent(/this page’s own explanation, not NIST’s wording/);
+    expect(paragraph).not.toHaveTextContent(/IR 8547 notes that signatures are not vulnerable/);
+  });
+
+  it('cites FIPS 203, 204, 205, 186-5, SP 800-208, and the Dual_EC_DRBG materials', () => {
     renderMlDsa();
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getAllByRole('listitem')).toHaveLength(ML_DSA_SOURCES.length);
+    // Two entries share one title (SP 800-90 of 2006 and SP 800-90A Rev. 1), so match by URL.
+    const hrefs = within(sources)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
     for (const source of ML_DSA_SOURCES) {
-      expect(within(sources).getByRole('link', { name: source.title })).toHaveAttribute(
+      expect(hrefs).toContain(source.url);
+      expect(within(sources).getByText(source.url)).toBeInTheDocument();
+    }
+    expect(hrefs).toContain('https://doi.org/10.6028/NIST.FIPS.186-5');
+    expect(hrefs).toContain('https://doi.org/10.6028/NIST.SP.800-208');
+    expect(hrefs).toContain('https://rump2007.cr.yp.to/15-shumow.pdf');
+  });
+});
+
+function renderAt(element: ReactElement, path: string) {
+  return render(<MemoryRouter initialEntries={[path]}>{element}</MemoryRouter>);
+}
+
+describe('Practices', () => {
+  it('covers the five practices', () => {
+    renderAt(<Practices />, '/practices');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Good practices and glossary' }),
+    ).toBeInTheDocument();
+    for (const name of [
+      'Never roll your own crypto for real systems',
+      'Use well-reviewed libraries and high-level APIs',
+      'Key management and storage matter as much as the algorithm',
+      'Randomness must come from a cryptographic generator',
+      'End-to-end, in transit, and at rest',
+    ]) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
+    }
+    expect(screen.getByText(/“Don’t do this\.”/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Web Crypto/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/does not provide cryptographically secure random numbers/),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/crypto\.getRandomValues\(\)/).length).toBeGreaterThan(0);
+  });
+
+  it('says what end-to-end, in-transit, and at-rest encryption do and do not protect', () => {
+    renderAt(<Practices />, '/practices');
+    for (const name of ['Encryption in transit', 'Encryption at rest', 'End-to-end encryption']) {
+      expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument();
+    }
+    expect(screen.getAllByText(/What it protects\./)).toHaveLength(3);
+    expect(screen.getAllByText(/What it does not\./)).toHaveLength(3);
+    expect(
+      screen.getByText(/gives no protection if an attacker compromises the server remotely/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/the server at the far end decrypts the data/i)).toBeInTheDocument();
+  });
+
+  it('renders the glossary with a link back to a topic page for every term', () => {
+    renderAt(<Practices />, '/practices');
+    const terms = document.querySelectorAll('dl.glossary dt');
+    expect(terms).toHaveLength(GLOSSARY.length);
+    const aes = document.getElementById('term-aes-gcm');
+    expect(aes).toHaveTextContent('AES-GCM');
+    const definition = aes?.nextElementSibling as HTMLElement;
+    expect(definition).toHaveTextContent(/authenticated encryption mode/);
+    expect(
+      within(definition).getByRole('link', { name: 'Where it is used, and the types' }),
+    ).toHaveAttribute('href', '/types-and-uses');
+    for (const dd of document.querySelectorAll('dl.glossary dd')) {
+      expect(within(dd as HTMLElement).getAllByRole('link').length).toBeGreaterThan(0);
+    }
+  });
+
+  it('cites its sources', () => {
+    renderAt(<Practices />, '/practices');
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(PRACTICES_SOURCES.length);
+    for (const source of PRACTICES_SOURCES) {
+      expect(within(sources).getByText(source.url)).toBeInTheDocument();
+    }
+  });
+});
+
+describe('Demos', () => {
+  it('lists all six demos with the disclaimer and a link to each', () => {
+    renderAt(<Demos />, '/demos');
+    expect(screen.getByRole('heading', { level: 1, name: 'Demo index' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Demo disclaimer')).toHaveTextContent(/For learning only/);
+    expect(DEMOS).toHaveLength(6);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
+    for (const demo of DEMOS) {
+      expect(
+        screen.getByRole('heading', { level: 2, name: `Demo ${demo.number}: ${demo.title}` }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: `Open Demo ${demo.number}` })).toHaveAttribute(
         'href',
-        source.url,
+        `${demo.path}#${demo.headingId}`,
       );
     }
+  });
+
+  it('points every link at a heading that really exists on that page', async () => {
+    const pages: Record<string, ReactElement> = {
+      '/types-and-uses': <TypesAndUses />,
+      '/public-and-private-keys': <PublicAndPrivateKeys />,
+      '/rsa-key-sizes': <RsaKeySizes />,
+      '/post-quantum': <PostQuantum />,
+      '/tls': <TlsHistory />,
+    };
+    for (const demo of DEMOS) {
+      const page = pages[demo.path];
+      expect(page, demo.path).toBeDefined();
+      const { unmount } = renderAt(page as ReactElement, demo.path);
+      const heading = document.getElementById(demo.headingId);
+      expect(heading, `${demo.path}#${demo.headingId}`).not.toBeNull();
+      expect(heading?.tagName).toBe('H2');
+      expect(heading?.textContent?.toLowerCase()).toContain(demo.title.toLowerCase());
+      unmount();
+    }
+  });
+});
+
+describe('About', () => {
+  it('states the purpose and how to report a mistake, with no personal contact details', () => {
+    renderAt(<About />, '/about');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'About and sources' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What this site is for' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Report a mistake' })).toBeInTheDocument();
+    const report = screen.getByRole('link', { name: 'report a mistake on GitHub' });
+    expect(report).toHaveAttribute('href', 'https://github.com/IanD-Bot/Crypto-Classroom/issues');
+    expect(report).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.getByText(/issues are public/)).toBeInTheDocument();
+    expect(screen.getByText(/for learning only/i)).toBeInTheDocument();
+    const main = document.body.textContent ?? '';
+    expect(main).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    expect(document.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
+  });
+
+  it('lists every source once, in the combined list', () => {
+    renderAt(<About />, '/about');
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getAllByRole('listitem')).toHaveLength(ALL_SOURCES.length);
+    expect(
+      screen.getByText(new RegExp(`The list has ${ALL_SOURCES.length} entries`)),
+    ).toBeInTheDocument();
+    const hrefs = within(sources)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    for (const source of ALL_SOURCES) expect(hrefs).toContain(source.url);
   });
 });

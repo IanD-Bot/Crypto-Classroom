@@ -30,8 +30,8 @@ export function Home() {
         follow.
       </p>
       <p>
-        Later pages add short demos that run in your browser. They are for learning. Do not use them
-        to protect real secrets.
+        Some pages have short demos that run in your browser. They are for learning. Do not use them
+        to protect real secrets. The <Link to="/demos">demo index</Link> lists all six.
       </p>
 
       <h2>Start here</h2>
@@ -49,10 +49,10 @@ export function Home() {
           </li>
         ))}
       </ul>
-      <p className="stub-note">
-        This site is still being built. The first eight topics are written. The other pages are
-        listed so you can see where the guide is going, and their content will be added one page at
-        a time.
+      <p className="home-note">
+        Every topic is written. If you find a mistake, see{' '}
+        <Link to="/about">About and sources</Link> for how to report it, and for the full list of
+        sources.
       </p>
     </>
   );

@@ -423,6 +423,23 @@ export const SOURCE_MOZILLA_CRLITE_2025 = {
   url: 'https://hacks.mozilla.org/2025/08/crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox/',
 } as const satisfies CitationInput;
 
+/**
+ * Comment of 19 August 2025 on mozilla/crlite issue 313 by a CRLite maintainer
+ * (GitHub collaborator on the repository, profile company Mozilla). It says that
+ * Firefox 142 disabled the OCSP fallback for domain-validated certificates that
+ * the user's CRLite data does not cover. The Mozilla Hacks post above, published
+ * the same day, still words that change in the future tense ("we will be
+ * disabling"), so it is cited for background only, not for the shipped change.
+ * Checked on 5 December 2026.
+ */
+export const SOURCE_MOZILLA_CRLITE_ISSUE_313 = {
+  title: 'Current state of CRLite (comment of 19 August 2025)',
+  body: 'Mozilla CRLite issue tracker',
+  docNumber: 'Issue 313',
+  year: 2025,
+  url: 'https://github.com/mozilla/crlite/issues/313#issuecomment-3202280938',
+} as const satisfies CitationInput;
+
 export const CERTIFICATES_SOURCES = [
   SOURCE_RFC_5280,
   SOURCE_RFC_6960,
@@ -435,6 +452,7 @@ export const CERTIFICATES_SOURCES = [
   SOURCE_CHROME_CT_POLICY,
   SOURCE_APPLE_TLS_SECURITY,
   SOURCE_MOZILLA_CRLITE_2025,
+  SOURCE_MOZILLA_CRLITE_ISSUE_313,
 ] as const satisfies readonly CitationInput[];
 
 /** IETF RFC 2246, January 1999. Historic. */
@@ -516,9 +534,11 @@ export const SOURCE_RFC_10024 = {
 } as const satisfies CitationInput;
 
 /**
- * Google Online Security Blog, 13 September 2024. Announces Chrome 131
- * switching the TLS 1.3 hybrid from the experimental X25519Kyber768
- * code point to the ML-KEM hybrid at 0x11EC. Checked on 5 December 2026.
+ * Google Online Security Blog, 13 September 2024. This post announces the plan
+ * and is written in the future tense: Chrome "will be making" the change in
+ * Chrome 131 (switch from the experimental X25519Kyber768 code point to the
+ * ML-KEM hybrid at 0x11EC). It does not confirm that the change shipped; the
+ * two sources below do. Checked on 5 December 2026.
  */
 export const SOURCE_CHROME_MLKEM_2024 = {
   title: 'A new path for Kyber on the web',
@@ -558,17 +578,46 @@ export const SOURCE_FIREFOX_PQ_POLICY = {
  * from the TLS history page prose rather than this list, because it shares
  * its official title with RFC 9846, the current standard.
  */
+/**
+ * "Q4 2024 Summary from Chrome Security", posted 27 February 2025 to the
+ * chromium.org security-dev group. Says ML-KEM is enabled by default in Chrome
+ * on Windows, Mac, Linux, ChromeOS, and Android as of Chrome 131. Checked on
+ * 5 December 2026.
+ */
+export const SOURCE_CHROME_SECURITY_Q4_2024 = {
+  title: 'Q4 2024 Summary from Chrome Security',
+  body: 'Chrome Security, chromium.org security-dev group',
+  year: 2025,
+  url: 'https://groups.google.com/a/chromium.org/g/security-dev/c/c8TwbxJVERk',
+} as const satisfies CitationInput;
+
+/**
+ * Chrome 131 release notes: stable release date 12 November 2024. The notes do
+ * not mention ML-KEM, so they are cited for the date only. Checked on 5
+ * December 2026.
+ */
+export const SOURCE_CHROME_131_RELEASE_NOTES = {
+  title: 'Chrome 131',
+  body: 'Chrome for Developers',
+  docNumber: 'Release notes',
+  year: 2024,
+  url: 'https://developer.chrome.com/release-notes/131',
+} as const satisfies CitationInput;
+
 export const TLS_HISTORY_SOURCES = [
   SOURCE_RFC_6176,
   SOURCE_RFC_7568,
   SOURCE_RFC_2246,
   SOURCE_RFC_4346,
   SOURCE_RFC_5246,
+  SOURCE_RFC_8446,
   SOURCE_RFC_8996,
   SOURCE_RFC_9846,
   SOURCE_RFC_9954,
   SOURCE_RFC_10024,
   SOURCE_CHROME_MLKEM_2024,
+  SOURCE_CHROME_SECURITY_Q4_2024,
+  SOURCE_CHROME_131_RELEASE_NOTES,
   SOURCE_FIREFOX_132_NOTES,
   SOURCE_FIREFOX_PQ_POLICY,
   SOURCE_APPLE_TLS_SECURITY,
@@ -618,9 +667,62 @@ export const SOURCE_NSA_PQC_ARMOR_2026 = {
   url: 'https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4616296/post-quantum-cryptography-a-digital-armor/',
 } as const satisfies CitationInput;
 
+/**
+ * Michele Mosca, "Cybersecurity in an Era with Quantum Computers: Will We Be
+ * Ready?", IEEE Security & Privacy 16(5), pp. 38–41, September/October 2018
+ * (published 11 October 2018). Checked on 5 December 2026. The DOI resolves to
+ * the IEEE Xplore record, https://ieeexplore.ieee.org/document/8490169.
+ */
+export const SOURCE_MOSCA_IEEE_2018 = {
+  title: 'Cybersecurity in an Era with Quantum Computers: Will We Be Ready?',
+  body: 'IEEE Security & Privacy 16(5)',
+  year: 2018,
+  url: 'https://doi.org/10.1109/MSP.2018.3761723',
+} as const satisfies CitationInput;
+
+/**
+ * The same paper as a free preprint: IACR Cryptology ePrint Archive Report
+ * 2015/1075, received 5 November 2015. Checked on 5 December 2026.
+ */
+export const SOURCE_MOSCA_EPRINT_2015 = {
+  title: 'Cybersecurity in an era with quantum computers: will we be ready?',
+  body: 'IACR Cryptology ePrint Archive',
+  docNumber: 'Report 2015/1075',
+  year: 2015,
+  url: 'https://eprint.iacr.org/2015/1075',
+} as const satisfies CitationInput;
+
+/**
+ * Executive Order 14412, signed 22 June 2026, 91 FR 38483, published in the
+ * Federal Register on 25 June 2026. Checked on 5 December 2026.
+ */
+export const SOURCE_EO_14412 = {
+  title: 'Securing the Nation Against Advanced Cryptographic Attacks',
+  body: 'Executive Office of the President',
+  docNumber: 'EO 14412',
+  year: 2026,
+  url: 'https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks',
+} as const satisfies CitationInput;
+
+/**
+ * OMB Memorandum M-26-15, 24 June 2026. It does not apply to national security
+ * systems. Checked on 5 December 2026.
+ */
+export const SOURCE_OMB_M_26_15 = {
+  title: 'Execution of the Migration to Post-Quantum Cryptography',
+  body: 'Office of Management and Budget',
+  docNumber: 'M-26-15',
+  year: 2026,
+  url: 'https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf',
+} as const satisfies CitationInput;
+
 export const POST_QUANTUM_SOURCES = [
   SOURCE_SHOR_1997,
+  SOURCE_MOSCA_IEEE_2018,
+  SOURCE_MOSCA_EPRINT_2015,
   SOURCE_IR_8547,
+  SOURCE_EO_14412,
+  SOURCE_OMB_M_26_15,
   SOURCE_NIST_PQC_EXPLAINER,
   SOURCE_CISA_QUANTUM_READINESS_2023,
   SOURCE_NSA_PQC_ARMOR_2026,
@@ -713,14 +815,165 @@ export const SOURCE_NIST_DUAL_EC_REMOVAL_2014 = {
   url: 'https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations',
 } as const satisfies CitationInput;
 
+/** NIST SP 800-208, final October 2020. Checked on 5 December 2026. */
+export const SOURCE_SP_800_208 = {
+  title: 'Recommendation for Stateful Hash-Based Signature Schemes',
+  body: 'NIST',
+  docNumber: 'SP 800-208',
+  year: 2020,
+  url: 'https://doi.org/10.6028/NIST.SP.800-208',
+} as const satisfies CitationInput;
+
+/**
+ * The original NIST SP 800-90, June 2006, archived by NIST. Withdrawn in March
+ * 2007 and superseded in its entirety by SP 800-90 Revised. It is the document
+ * whose Dual_EC_DRBG the 2007 talk below examined. The title carries the
+ * edition note so it stays distinct from the SP 800-90A Rev. 1 entry, whose
+ * title is otherwise identical. Checked on 5 December 2026.
+ */
+export const SOURCE_SP_800_90_2006 = {
+  title:
+    'Recommendation for Random Number Generation Using Deterministic Random Bit Generators (June 2006 edition, withdrawn)',
+  body: 'NIST',
+  docNumber: 'SP 800-90',
+  year: 2006,
+  url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-90.pdf',
+} as const satisfies CitationInput;
+
+/**
+ * Dan Shumow and Niels Ferguson (Microsoft), Crypto 2007 rump session, Tuesday
+ * 21 August 2007. Their last slide says they are not saying NIST intentionally
+ * put a back door in the generator. Checked on 5 December 2026.
+ */
+export const SOURCE_SHUMOW_FERGUSON_2007 = {
+  title: 'On the Possibility of a Back Door in the NIST SP800-90 Dual Ec Prng',
+  body: 'Crypto 2007 rump session, slides',
+  year: 2007,
+  url: 'https://rump2007.cr.yp.to/15-shumow.pdf',
+} as const satisfies CitationInput;
+
+/**
+ * Checkoway et al., USENIX Security 2014. States that RSA's crypto libraries
+ * use Dual EC by default; its tables list Dual EC as the default generator in
+ * the versions of RSA BSAFE it studied. Checked on 5 December 2026.
+ */
+export const SOURCE_CHECKOWAY_DUAL_EC_2014 = {
+  title: 'On the Practical Exploitability of Dual EC in TLS Implementations',
+  body: 'USENIX Security Symposium',
+  year: 2014,
+  url: 'https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/checkoway',
+} as const satisfies CitationInput;
+
 export const ML_DSA_SOURCES = [
   SOURCE_FIPS_204,
   SOURCE_FIPS_203,
   SOURCE_FIPS_205,
+  SOURCE_FIPS_186_5,
+  SOURCE_SP_800_208,
   SOURCE_NIST_PQC_FIPS_ANNOUNCEMENT_2024,
   SOURCE_IR_8413_UPD1,
   SOURCE_IR_8545,
   SOURCE_IR_8547,
+  SOURCE_SP_800_90_2006,
+  SOURCE_SHUMOW_FERGUSON_2007,
   SOURCE_SP_800_90A_R1,
   SOURCE_NIST_DUAL_EC_REMOVAL_2014,
+  SOURCE_CHECKOWAY_DUAL_EC_2014,
 ] as const satisfies readonly CitationInput[];
+
+/**
+ * OWASP Cryptographic Storage Cheat Sheet. Living document; wording was
+ * checked against the live page on 5 December 2026. It says of custom
+ * algorithms, "Don't do this."
+ */
+export const SOURCE_OWASP_CRYPTO_STORAGE = {
+  title: 'Cryptographic Storage Cheat Sheet',
+  body: 'OWASP',
+  docNumber: 'Cryptographic Storage Cheat Sheet',
+  url: 'https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html',
+} as const satisfies CitationInput;
+
+/**
+ * MDN Web Docs, SubtleCrypto. Living document; checked on 5 December 2026. It
+ * warns that the API is low-level and easy to misuse, and that secure key
+ * management and overall system design are extremely hard to get right.
+ */
+export const SOURCE_MDN_SUBTLECRYPTO = {
+  title: 'SubtleCrypto',
+  body: 'MDN Web Docs',
+  docNumber: 'Web API reference',
+  url: 'https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto',
+} as const satisfies CitationInput;
+
+/** MDN Web Docs, Crypto.getRandomValues(). Living document; checked on 5 December 2026. */
+export const SOURCE_MDN_GETRANDOMVALUES = {
+  title: 'Crypto: getRandomValues() method',
+  body: 'MDN Web Docs',
+  docNumber: 'Web API reference',
+  url: 'https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues',
+} as const satisfies CitationInput;
+
+/**
+ * MDN Web Docs, Math.random(). Living document; checked on 5 December 2026. It
+ * says the method does not provide cryptographically secure random numbers.
+ */
+export const SOURCE_MDN_MATH_RANDOM = {
+  title: 'Math.random()',
+  body: 'MDN Web Docs',
+  docNumber: 'JavaScript reference',
+  url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random',
+} as const satisfies CitationInput;
+
+/**
+ * W3C Recommendation, 26 January 2017 (Level 1). The unversioned address now
+ * shows the Level 2 working draft, so the dated Recommendation is cited.
+ * Checked on 5 December 2026.
+ */
+export const SOURCE_W3C_WEBCRYPTO_2017 = {
+  title: 'Web Cryptography API',
+  body: 'W3C',
+  docNumber: 'W3C Recommendation',
+  year: 2017,
+  url: 'https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/',
+} as const satisfies CitationInput;
+
+export const PRACTICES_SOURCES = [
+  SOURCE_OWASP_CRYPTO_STORAGE,
+  SOURCE_MDN_SUBTLECRYPTO,
+  SOURCE_MDN_GETRANDOMVALUES,
+  SOURCE_MDN_MATH_RANDOM,
+  SOURCE_W3C_WEBCRYPTO_2017,
+  SOURCE_SP_800_57_PT1_R5,
+  SOURCE_SP_800_90A_R1,
+  SOURCE_RFC_4949,
+  SOURCE_RFC_9846,
+] as const satisfies readonly CitationInput[];
+
+/** Every source cited anywhere on the site, once each, for the About page. */
+const SOURCES_BY_PAGE: readonly (readonly CitationInput[])[] = [
+  HOW_ENCRYPTION_WORKS_SOURCES,
+  TYPES_AND_USES_SOURCES,
+  PUBLIC_AND_PRIVATE_KEYS_SOURCES,
+  RSA_KEY_SIZES_SOURCES,
+  CERTIFICATES_SOURCES,
+  TLS_HISTORY_SOURCES,
+  POST_QUANTUM_SOURCES,
+  ML_DSA_SOURCES,
+  PRACTICES_SOURCES,
+];
+
+function compareSources(a: CitationInput, b: CitationInput): number {
+  return (
+    a.title.localeCompare(b.title, 'en') ||
+    (a.docNumber ?? '').localeCompare(b.docNumber ?? '', 'en') ||
+    a.url.localeCompare(b.url, 'en')
+  );
+}
+
+/**
+ * The combined, de-duplicated source list, sorted by title, then document
+ * number, then URL. Two sources are the same source when they share a URL.
+ */
+export const ALL_SOURCES: readonly CitationInput[] = [
+  ...new Map(SOURCES_BY_PAGE.flat().map((source) => [source.url, source])).values(),
+].sort(compareSources);

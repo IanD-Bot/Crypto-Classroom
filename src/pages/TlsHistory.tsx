@@ -64,8 +64,10 @@ export function TlsHistory() {
         named X25519MLKEM768 combines ML-KEM-768 with X25519, so the shared secret holds if either
         algorithm remains unbroken. That is key exchange only; this page does not claim that
         certificates or signatures are post-quantum. A browser that offers the group by default will
-        use it only when the server also agrees to it. Chrome 131 switched to this standardized
-        hybrid (code point 0x11EC) in 2024. Firefox 132 added support the same year, under the
+        use it only when the server also agrees to it. Google announced in September 2024 that
+        Chrome 131 would switch to this standardized hybrid (code point 0x11EC). Chrome’s security
+        team later reported that ML-KEM was enabled by default as of Chrome 131, which reached the
+        stable channel on 12 November 2024. Firefox 132 added support the same year, under the
         earlier name mlkem768x25519; Mozilla’s administrator documentation, last updated 4 December
         2026, says Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default. Apple
         Platform Security, published 28 January 2026, says X25519MLKEM768 is enabled by default for

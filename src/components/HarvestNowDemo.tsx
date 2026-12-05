@@ -2,14 +2,17 @@ import { useId, useState } from 'react';
 import { DemoDisclaimer } from './DemoDisclaimer';
 import {
   DEFAULT_SECRECY_YEARS,
+  MAX_SECRECY_YEARS,
   SECRECY_PERIODS,
   TIMELINE_UNCERTAINTY,
   harvestExplanation,
+  periodSharePercent,
   secrecyPeriodByYears,
 } from '../lib/secrecyTimeline';
 
 export function HarvestNowDemo() {
-  const headingId = useId();
+  // Stable id so the demo index can link straight to this demo.
+  const headingId = 'demo-5-heading';
   const groupId = useId();
   const [years, setYears] = useState(DEFAULT_SECRECY_YEARS);
   const period = secrecyPeriodByYears(years);
@@ -49,21 +52,34 @@ export function HarvestNowDemo() {
         </fieldset>
         <figure className="secrecy-timeline" aria-labelledby={`${headingId}-caption`}>
           <figcaption id={`${headingId}-caption`}>
-            A {period.label} secrecy period starting today, with no year marked for a quantum
-            computer.
+            Secrecy period, drawn to scale. The filled part of the bar is proportional to the period
+            you chose, on a scale from today to {MAX_SECRECY_YEARS} years from now.
           </figcaption>
           <div className="secrecy-track" aria-hidden="true">
-            <div className="secrecy-span">
-              <span className="secrecy-endpoint">Today</span>
-              <span className="secrecy-mid">Secrecy period: {period.label}</span>
-              <span className="secrecy-endpoint">{period.label} from now</span>
+            <div className="secrecy-bar" data-testid="secrecy-bar">
+              <div
+                className="secrecy-fill"
+                data-testid="secrecy-fill"
+                style={{ width: `${periodSharePercent(years)}%` }}
+              />
+            </div>
+            <div className="secrecy-scale">
+              <span>Today</span>
+              <span>{MAX_SECRECY_YEARS} years from now</span>
             </div>
           </div>
-          <p className="secrecy-uncertain" role="status">
-            {TIMELINE_UNCERTAINTY}
-          </p>
+          <p className="secrecy-uncertain">{TIMELINE_UNCERTAINTY}</p>
         </figure>
-        <p className="secrecy-explanation">{explanation}</p>
+        {/* One polite live region, so a screen reader hears the new period and explanation once. */}
+        <div className="secrecy-live" aria-live="polite" aria-atomic="true">
+          <p className="secrecy-summary">
+            <strong>
+              A {period.label} secrecy period starting today, with no year marked for a quantum
+              computer.
+            </strong>
+          </p>
+          <p className="secrecy-explanation">{explanation}</p>
+        </div>
       </div>
     </section>
   );
