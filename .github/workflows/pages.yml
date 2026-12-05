@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+# Publishes the production build from main. GitHub Pages is OFF in the repository
+# settings until the site owner says to go live, so this workflow first asks the
+# Pages API whether the site is set up to deploy from GitHub Actions. While Pages is
+# off, the run ends green with a notice and deploys nothing. The workflow never
+# enables Pages itself. To go live, see "Go-live steps" in docs/BUILD-AND-TEST.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check whether Pages is enabled
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>error.txt); then
+            if [ "${build_type}" = "workflow" ]; then
+              echo "enabled=true" >> "${GITHUB_OUTPUT}"
+            else
+              echo "::warning title=Pages source::Pages is on, but its source is '${build_type}', not GitHub Actions. Nothing was deployed. Set Settings > Pages > Source to GitHub Actions."
+              echo "enabled=false" >> "${GITHUB_OUTPUT}"
+            fi
+          elif grep -q 'HTTP 404' error.txt; then
+            echo "::notice title=Pages is off::GitHub Pages is not enabled for this repository, so nothing was deployed. This is expected until the owner goes live."
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+          else
+            cat error.txt
+            echo "::error title=Could not read the Pages settings::The Pages API call failed for a reason other than Pages being off."
+            exit 1
+          fi
+
+  build:
+    name: Build the site
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

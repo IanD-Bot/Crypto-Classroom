@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { HowEncryptionWorks } from './pages/HowEncryptionWorks';
@@ -22,34 +22,49 @@ const StyleGallery = showGallery
   ? lazy(() => import('./pages/StyleGallery').then((m) => ({ default: m.StyleGallery })))
   : null;
 
+/**
+ * GitHub Pages serves each page from a directory, so a reader can land on /tls/ as well as
+ * /tls. The nav and the routes use the form without the slash, so send the slash form there.
+ */
+function RemoveTrailingSlash() {
+  const { pathname, search, hash } = useLocation();
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    return <Navigate to={{ pathname: pathname.replace(/\/+$/, ''), search, hash }} replace />;
+  }
+  return null;
+}
+
 export function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="/how-encryption-works" element={<HowEncryptionWorks />} />
-        <Route path="/types-and-uses" element={<TypesAndUses />} />
-        <Route path="/public-and-private-keys" element={<PublicAndPrivateKeys />} />
-        <Route path="/rsa-key-sizes" element={<RsaKeySizes />} />
-        <Route path="/certificates" element={<Certificates />} />
-        <Route path="/tls" element={<TlsHistory />} />
-        <Route path="/post-quantum" element={<PostQuantum />} />
-        <Route path="/ml-dsa" element={<MlDsa />} />
-        <Route path="/practices" element={<Practices />} />
-        <Route path="/demos" element={<Demos />} />
-        <Route path="/about" element={<About />} />
-        {StyleGallery ? (
-          <Route
-            path="/_gallery"
-            element={
-              <Suspense fallback={null}>
-                <StyleGallery />
-              </Suspense>
-            }
-          />
-        ) : null}
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <RemoveTrailingSlash />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="/how-encryption-works" element={<HowEncryptionWorks />} />
+          <Route path="/types-and-uses" element={<TypesAndUses />} />
+          <Route path="/public-and-private-keys" element={<PublicAndPrivateKeys />} />
+          <Route path="/rsa-key-sizes" element={<RsaKeySizes />} />
+          <Route path="/certificates" element={<Certificates />} />
+          <Route path="/tls" element={<TlsHistory />} />
+          <Route path="/post-quantum" element={<PostQuantum />} />
+          <Route path="/ml-dsa" element={<MlDsa />} />
+          <Route path="/practices" element={<Practices />} />
+          <Route path="/demos" element={<Demos />} />
+          <Route path="/about" element={<About />} />
+          {StyleGallery ? (
+            <Route
+              path="/_gallery"
+              element={
+                <Suspense fallback={null}>
+                  <StyleGallery />
+                </Suspense>
+              }
+            />
+          ) : null}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

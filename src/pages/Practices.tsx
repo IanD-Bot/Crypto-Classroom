@@ -76,8 +76,8 @@ export function Practices() {
         </li>
         <li>
           Encrypt stored data with a data-encryption key, and protect that key with a separate
-          key-encryption key kept on another system. OWASP notes that when both keys sit together,
-          an attacker who finds one is likely to find the other, so the separation adds little.
+          key-encryption key. OWASP says this is only effective if the key-encryption key is stored
+          separately from the data-encryption key.
         </li>
       </ul>
 
@@ -121,8 +121,10 @@ export function Practices() {
       <p>
         <strong>What it does not.</strong> The server at the far end decrypts the data, so it sees
         the plaintext, and what happens to the data after that is outside the protection of the
-        connection. A virtual private network is the same kind of protection for one leg of the
-        trip; it does not by itself encrypt a message all the way to its final recipient.
+        connection. RFC 4949 describes a virtual private network as a restricted-use network built
+        over a public one, often by using encryption at hosts or gateways. That protects the legs
+        the VPN covers. It does not by itself make a message end to end, which RFC 4949 defines,
+        below, as staying encrypted until it reaches its intended final destination.
       </p>
 
       <h3>Encryption at rest</h3>

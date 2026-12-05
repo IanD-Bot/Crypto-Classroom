@@ -20,7 +20,10 @@ export function RsaOaepDemo() {
   const [publicTry, setPublicTry] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // aria-disabled, not disabled: a disabled button that has focus drops focus to <body>,
+  // so the handlers below ignore activation while busy or not ready.
   async function onGenerate() {
+    if (busy) return;
     setError(null);
     setPublicTry(null);
     setPlaintext(null);
@@ -38,7 +41,7 @@ export function RsaOaepDemo() {
 
   async function onEncrypt(event: FormEvent) {
     event.preventDefault();
-    if (!keys) return;
+    if (busy || !keys) return;
     setError(null);
     setPublicTry(null);
     setPlaintext(null);
@@ -54,7 +57,7 @@ export function RsaOaepDemo() {
   }
 
   async function onDecrypt() {
-    if (!keys) return;
+    if (busy || !keys || ciphertext.trim() === '') return;
     setError(null);
     setPublicTry(null);
     setPlaintext(null);
@@ -69,7 +72,7 @@ export function RsaOaepDemo() {
   }
 
   async function onTryPublic() {
-    if (!keys) return;
+    if (busy || !keys || ciphertext.trim() === '') return;
     setError(null);
     setPlaintext(null);
     setBusy(true);
@@ -98,7 +101,7 @@ export function RsaOaepDemo() {
 
       <div className="demo-panel">
         <p>
-          <button type="button" onClick={onGenerate} disabled={busy}>
+          <button type="button" onClick={onGenerate} aria-disabled={busy || undefined}>
             Generate key pair
           </button>
         </p>
@@ -125,7 +128,7 @@ export function RsaOaepDemo() {
           />
         </div>
         <p>
-          <button type="submit" disabled={busy || !keys}>
+          <button type="submit" aria-disabled={busy || !keys || undefined}>
             Encrypt with the public key
           </button>
         </p>
@@ -151,14 +154,14 @@ export function RsaOaepDemo() {
           <button
             type="button"
             onClick={onDecrypt}
-            disabled={busy || !keys || ciphertext.trim() === ''}
+            aria-disabled={busy || !keys || ciphertext.trim() === '' || undefined}
           >
             Decrypt with the private key
           </button>{' '}
           <button
             type="button"
             onClick={onTryPublic}
-            disabled={busy || !keys || ciphertext.trim() === ''}
+            aria-disabled={busy || !keys || ciphertext.trim() === '' || undefined}
           >
             Try decrypting with the public key
           </button>

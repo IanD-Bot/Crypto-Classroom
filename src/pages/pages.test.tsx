@@ -355,6 +355,23 @@ describe('RSA key sizes', () => {
     ).toBeInTheDocument();
   });
 
+  it('keeps focus on a demo button that dims while the demo is busy', () => {
+    vi.useFakeTimers();
+    renderSizes();
+    const button = screen.getByRole('button', { name: 'Factor the known teaching modulus' });
+    button.focus();
+    fireEvent.click(button);
+    // aria-disabled, not disabled: a disabled button would drop focus to <body>.
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).not.toBeDisabled();
+    expect(button).toHaveFocus();
+    act(() => {
+      vi.runAllTimers();
+    });
+    expect(button).not.toHaveAttribute('aria-disabled');
+    expect(button).toHaveFocus();
+  });
+
   it('lists citations that link out to the primary sources', () => {
     renderSizes();
     const sources = screen.getByRole('region', { name: 'Sources' });

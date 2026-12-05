@@ -142,18 +142,68 @@ export const SOURCE_OWASP_PASSWORD_STORAGE = {
   url: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
 } as const satisfies CitationInput;
 
+/**
+ * NIST CSRC publication page for SP 800-38D. Its planning note of 6 March 2024
+ * says NIST decided to revise the publication; the page still lists the
+ * November 2007 document as the current final. Checked on 5 December 2026.
+ */
+export const SOURCE_SP_800_38D_STATUS = {
+  title: 'Recommendation for Block Cipher Modes of Operation: GCM and GMAC (CSRC publication page)',
+  body: 'NIST',
+  docNumber: 'SP 800-38D',
+  url: 'https://csrc.nist.gov/pubs/sp/800/38/d/final',
+} as const satisfies CitationInput;
+
+/**
+ * NIST CSRC publication page for SP 800-132. Its planning note of 11 May 2023
+ * says NIST is planning to revise the publication; the page still lists the
+ * December 2010 document as the current final. Checked on 5 December 2026.
+ */
+export const SOURCE_SP_800_132_STATUS = {
+  title: 'Recommendation for Password-Based Key Derivation (CSRC publication page)',
+  body: 'NIST',
+  docNumber: 'SP 800-132',
+  url: 'https://csrc.nist.gov/pubs/sp/800/132/final',
+} as const satisfies CitationInput;
+
+/** NIST SP 800-111, November 2007. Covers storage encryption on end user devices. */
+export const SOURCE_SP_800_111 = {
+  title: 'Guide to Storage Encryption Technologies for End User Devices',
+  body: 'NIST',
+  docNumber: 'SP 800-111',
+  year: 2007,
+  url: 'https://doi.org/10.6028/NIST.SP.800-111',
+} as const satisfies CitationInput;
+
+/**
+ * ICAO Doc 9303 Part 11, Eighth Edition, 2021. The consolidated PDF on icao.int
+ * includes later amendments; the landing page below lists every part.
+ */
+export const SOURCE_ICAO_9303_P11 = {
+  title: 'Machine Readable Travel Documents, Part 11: Security Mechanisms for MRTDs',
+  body: 'ICAO',
+  docNumber: 'Doc 9303',
+  year: 2021,
+  url: 'https://www.icao.int/publications/doc-series/doc-9303',
+} as const satisfies CitationInput;
+
 export const TYPES_AND_USES_SOURCES = [
   SOURCE_SP_800_57_PT1_R5,
   SOURCE_FIPS_197,
   SOURCE_FIPS_180_4,
   SOURCE_SP_800_38D,
+  SOURCE_SP_800_38D_STATUS,
   SOURCE_RFC_5116,
   SOURCE_RFC_8018,
   SOURCE_SP_800_132,
+  SOURCE_SP_800_132_STATUS,
   SOURCE_OWASP_PASSWORD_STORAGE,
   SOURCE_RFC_4648,
   SOURCE_RFC_9846,
   SOURCE_RFC_8551,
+  SOURCE_RFC_4949,
+  SOURCE_SP_800_111,
+  SOURCE_ICAO_9303_P11,
 ] as const satisfies readonly CitationInput[];
 
 /**
@@ -205,12 +255,40 @@ export const SOURCE_SP_800_186 = {
   url: 'https://doi.org/10.6028/NIST.SP.800-186',
 } as const satisfies CitationInput;
 
+/**
+ * W3C Recommendation, 26 January 2017 (Level 1). The unversioned address now
+ * shows the Level 2 working draft, so the dated Recommendation is cited.
+ * Checked on 5 December 2026.
+ */
+export const SOURCE_W3C_WEBCRYPTO_2017 = {
+  title: 'Web Cryptography API',
+  body: 'W3C',
+  docNumber: 'W3C Recommendation',
+  year: 2017,
+  url: 'https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/',
+} as const satisfies CitationInput;
+
+/**
+ * IETF RFC 3279, April 2002 (document header; the RFC Editor index lists May
+ * 2002). Defines the ASN.1 ECDSA-Sig-Value SEQUENCE of two INTEGERs.
+ */
+export const SOURCE_RFC_3279 = {
+  title:
+    'Algorithms and Identifiers for the Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile',
+  body: 'IETF',
+  docNumber: 'RFC 3279',
+  year: 2002,
+  url: 'https://www.rfc-editor.org/rfc/rfc3279',
+} as const satisfies CitationInput;
+
 export const PUBLIC_AND_PRIVATE_KEYS_SOURCES = [
   SOURCE_SP_800_57_PT1_R5,
   SOURCE_RFC_8017,
   SOURCE_SP_800_56B_R2,
   SOURCE_FIPS_186_5,
   SOURCE_SP_800_186,
+  SOURCE_RFC_3279,
+  SOURCE_W3C_WEBCRYPTO_2017,
 ] as const satisfies readonly CitationInput[];
 
 /** NIST SP 800-131A Rev. 2, final 21 March 2019. Current final as of December 2026. */
@@ -853,15 +931,16 @@ export const SOURCE_SHUMOW_FERGUSON_2007 = {
 } as const satisfies CitationInput;
 
 /**
- * Checkoway et al., USENIX Security 2014. States that RSA's crypto libraries
- * use Dual EC by default; its tables list Dual EC as the default generator in
+ * Checkoway et al., USENIX Security 2014 (paper PDF; the abstract page does not
+ * contain the claim). Its introduction states that RSA's crypto libraries use
+ * Dual EC by default, and its tables list Dual EC as the default generator in
  * the versions of RSA BSAFE it studied. Checked on 5 December 2026.
  */
 export const SOURCE_CHECKOWAY_DUAL_EC_2014 = {
   title: 'On the Practical Exploitability of Dual EC in TLS Implementations',
   body: 'USENIX Security Symposium',
   year: 2014,
-  url: 'https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/checkoway',
+  url: 'https://www.usenix.org/system/files/conference/usenixsecurity14/sec14-paper-checkoway.pdf',
 } as const satisfies CitationInput;
 
 export const ML_DSA_SOURCES = [
@@ -922,19 +1001,6 @@ export const SOURCE_MDN_MATH_RANDOM = {
   body: 'MDN Web Docs',
   docNumber: 'JavaScript reference',
   url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random',
-} as const satisfies CitationInput;
-
-/**
- * W3C Recommendation, 26 January 2017 (Level 1). The unversioned address now
- * shows the Level 2 working draft, so the dated Recommendation is cited.
- * Checked on 5 December 2026.
- */
-export const SOURCE_W3C_WEBCRYPTO_2017 = {
-  title: 'Web Cryptography API',
-  body: 'W3C',
-  docNumber: 'W3C Recommendation',
-  year: 2017,
-  url: 'https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/',
 } as const satisfies CitationInput;
 
 export const PRACTICES_SOURCES = [

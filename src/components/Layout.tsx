@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { SITE_ROUTES } from '../routes';
+import { SITE_DESCRIPTION, SITE_ROUTES, findRoute, routeDescription } from '../routes';
 import { REPO_URL } from '../site';
 
 export function Layout() {
@@ -23,6 +23,15 @@ export function Layout() {
     }
     window.scrollTo(0, 0);
     main.current?.focus();
+  }, [pathname]);
+
+  // Keep the meta description in step with the page. The static HTML carries it for readers
+  // without scripts; this covers client-side navigation.
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!meta) return;
+    const route = findRoute(pathname);
+    meta.content = route ? routeDescription(route) : SITE_DESCRIPTION;
   }, [pathname]);
 
   // A link such as /tls#demo-6-heading lands on that element. Runs after the effect above, so
