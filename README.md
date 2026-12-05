@@ -5,11 +5,27 @@ A free educational website about encryption, certificates, TLS, and post-quantum
 The planned public URL is [https://iand-bot.github.io/Crypto-Classroom/](https://iand-bot.github.io/Crypto-Classroom/). The site is not live yet.
 
 ## Status
-This repository currently holds the build plan only. The site itself is built in the tasks listed in [`docs/PLAN.md`](docs/PLAN.md).
+
+The site scaffold is in place: the layout, light and dark themes, the shared components (Go deeper, Citation, and Demo disclaimer), and a placeholder page for every path in the site map. The content and demos are added one task at a time, as listed in [`docs/PLAN.md`](docs/PLAN.md).
+
+## Quick start
+
+You need Node.js 22 or later.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/Crypto-Classroom/
+npm test         # unit tests
+npm run build    # production build into dist/
+```
+
+See [Build and test](docs/BUILD-AND-TEST.md) for the full command list, the Playwright tests, and CI.
 
 ## Docs
+
 - [Build plan](docs/PLAN.md) — objective, scope, site map, and the task-by-task work for Code Writer and Code Tester
-- [Build and test](docs/BUILD-AND-TEST.md) — how to run, preview, and test locally once the scaffold lands
+- [Build and test](docs/BUILD-AND-TEST.md) — how to run, preview, and test locally
 
 ## License
-The project will be licensed under MIT when the site scaffold (Task 1) is added.
+
+[MIT](LICENSE), for the code and the site content.

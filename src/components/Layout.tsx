@@ -1,0 +1,88 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { SITE_ROUTES } from '../routes';
+
+const REPO_URL = 'https://github.com/IanD-Bot/Crypto-Classroom';
+
+export function Layout() {
+  const { pathname } = useLocation();
+  // The phone menu is open only for the page it was opened on, so navigating
+  // anywhere (links, back button) closes it without an effect.
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null);
+  const menuOpen = openOnPath === pathname;
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+  const navId = useId();
+
+  // After a client-side navigation, scroll to the top and move focus to the page
+  // so keyboard and screen-reader users start at its top.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    main.current?.focus();
+  }, [pathname]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+      <header className="site-header">
+        <Link className="site-title" to="/">
+          Crypto Classroom
+        </Link>
+        <button
+          ref={menuButton}
+          type="button"
+          className="menu-button"
+          aria-expanded={menuOpen}
+          aria-controls={navId}
+          onClick={() => setOpenOnPath(menuOpen ? null : pathname)}
+        >
+          {menuOpen ? 'Close menu' : 'Menu'}
+        </button>
+      </header>
+      <div className="site-body">
+        <nav
+          id={navId}
+          className="site-nav"
+          aria-label="Topics"
+          data-open={menuOpen}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && menuOpen) {
+              setOpenOnPath(null);
+              menuButton.current?.focus();
+            }
+          }}
+        >
+          <ul>
+            {SITE_ROUTES.map((route) => (
+              <li key={route.path}>
+                <NavLink to={route.path} end>
+                  {route.navLabel}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <main id="main" className="site-main" tabIndex={-1} ref={main}>
+          <Outlet />
+        </main>
+      </div>
+      <footer className="site-footer">
+        <p>
+          Crypto Classroom is a free learning site. It has no accounts, no tracking, and no cookies.
+        </p>
+        <p>
+          The demos are for learning and must not be used to protect real secrets. Code and content
+          are released under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT license</a>. Source
+          code: <a href={REPO_URL}>GitHub</a>.
+        </p>
+      </footer>
+    </>
+  );
+}

@@ -1,0 +1,83 @@
+/*
+ * Theme tokens. The site follows the visitor's system setting through
+ * prefers-color-scheme: light is the default, dark overrides it below.
+ *
+ * Every color pair used by the shared chrome and form controls is checked
+ * against WCAG AA by src/styles/theme.test.ts, so change colors here and run
+ * `npm test` to see whether the pairs still pass.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #ffffff;
+  --color-surface: #f2f4f8;
+  --color-text: #1b1f27;
+  --color-text-muted: #4b5362;
+  --color-border: #7a8394;
+
+  --color-link: #0a4fc0;
+  --color-link-visited: #6a2fa8;
+  --color-focus: #0b57d0;
+
+  --color-accent: #0b57d0;
+  --color-accent-text: #ffffff;
+
+  --color-control-bg: #ffffff;
+  --color-control-text: #1b1f27;
+  --color-control-border: #6b7486;
+  --color-placeholder: #596273;
+
+  --color-code-bg: #e8ecf3;
+  --color-code-text: #1b1f27;
+
+  --color-note-bg: #fff6d6;
+  --color-note-border: #8a6a00;
+  --color-note-text: #3a2d00;
+
+  --color-nav-active-bg: #dce7fb;
+  --color-nav-active-text: #0a2f73;
+
+  --color-scrollbar-thumb: #6b7486;
+  --color-scrollbar-track: #e3e7ee;
+
+  --color-selection-bg: #b8d1fa;
+  --color-selection-text: #0b1a33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #11141a;
+    --color-surface: #1a1f29;
+    --color-text: #e9ecf2;
+    --color-text-muted: #b3bac8;
+    --color-border: #6f7a8f;
+
+    --color-link: #8fb6ff;
+    --color-link-visited: #c6a6ff;
+    --color-focus: #8fb6ff;
+
+    --color-accent: #8fb6ff;
+    --color-accent-text: #0b1a33;
+
+    --color-control-bg: #0b0e13;
+    --color-control-text: #e9ecf2;
+    --color-control-border: #8791a5;
+    --color-placeholder: #a3acbd;
+
+    --color-code-bg: #232a36;
+    --color-code-text: #e9ecf2;
+
+    --color-note-bg: #2d2608;
+    --color-note-border: #d4aa30;
+    --color-note-text: #f5e6b0;
+
+    --color-nav-active-bg: #26324a;
+    --color-nav-active-text: #d6e4ff;
+
+    --color-scrollbar-thumb: #8791a5;
+    --color-scrollbar-track: #1f2530;
+
+    --color-selection-bg: #3a5a99;
+    --color-selection-text: #ffffff;
+  }
+}

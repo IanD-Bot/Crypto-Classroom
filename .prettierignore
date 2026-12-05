@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-e2e
+playwright-report
+test-results
+coverage
+package-lock.json
+# The build plan is maintained by the planner and is not reformatted.
+docs/PLAN.md
