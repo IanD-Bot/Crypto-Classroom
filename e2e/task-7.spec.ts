@@ -112,11 +112,13 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
     );
 
     const sources = page.getByRole('region', { name: 'Sources' });
-    await expect(
-      sources.getByRole('link', {
-        name: 'The Transport Layer Security (TLS) Protocol Version 1.3',
-      }),
-    ).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9846');
+    // RFC 8446 and RFC 9846 share a title, so tell them apart by link target.
+    await expect(sources.locator('a[href="https://www.rfc-editor.org/rfc/rfc9846"]')).toHaveText(
+      'The Transport Layer Security (TLS) Protocol Version 1.3',
+    );
+    await expect(sources.locator('a[href="https://www.rfc-editor.org/rfc/rfc8446"]')).toHaveText(
+      'The Transport Layer Security (TLS) Protocol Version 1.3',
+    );
     await expect(
       sources.getByRole('link', {
         name: 'Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',
@@ -131,6 +133,20 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
       'href',
       'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html',
     );
+    await expect(
+      sources.getByRole('link', { name: 'Q4 2024 Summary from Chrome Security' }),
+    ).toHaveAttribute(
+      'href',
+      'https://groups.google.com/a/chromium.org/g/security-dev/c/c8TwbxJVERk',
+    );
+    await expect(sources.getByRole('link', { name: 'Chrome 131', exact: true })).toHaveAttribute(
+      'href',
+      'https://developer.chrome.com/release-notes/131',
+    );
+    await expect(page.getByText(/Chrome 131 switched/)).toHaveCount(0);
+    await expect(
+      page.getByText(/Google announced in September 2024 that Chrome 131 would/),
+    ).toBeVisible();
     await expect(sources.getByRole('link', { name: 'TLS security' })).toHaveAttribute(
       'href',
       'https://support.apple.com/guide/security/tls-security-sec100a75d12/web',
@@ -163,19 +179,32 @@ test.describe('Task 7: TLS history and the handshake walk-through', () => {
       demo.getByText(/This is the static RSA key exchange that TLS 1.3 removed/i),
     ).toBeVisible();
     await expect(demo.getByText(/The 1-RTT handshake is complete/i)).toBeVisible();
+    await expect(demo.getByText('Encrypted with the newly negotiated keys')).toBeVisible();
+    await expect(
+      demo
+        .getByRole('region', { name: 'TLS 1.2, with RSA key exchange' })
+        .getByText(/handshake keys/i),
+    ).toHaveCount(0);
 
     await next.click();
     await expect(demo.getByText(/second round trip/i).first()).toBeVisible();
     await next.click();
     await expect(demo.getByText('Step 5 of 5: Application data')).toBeVisible();
     await expect(demo.getByText('Encrypted application data').first()).toBeVisible();
-    await expect(next).toBeDisabled();
+    // aria-disabled, not disabled, so the focused button keeps focus when it dims.
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await expect(next).toBeFocused();
 
     await demo.getByRole('button', { name: 'Previous' }).click();
     await expect(demo.getByText('Step 4 of 5: The last TLS 1.2 flight')).toBeVisible();
     await demo.getByRole('button', { name: 'Start over' }).click();
     await expect(demo.getByText('Step 1 of 5: The client hello')).toBeVisible();
     await expect(demo.getByText('ClientKeyExchange', { exact: true })).toHaveCount(0);
+    await expect(demo.getByRole('button', { name: 'Start over' })).toBeFocused();
+    await expect(demo.getByRole('button', { name: 'Previous' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   test('Go deeper opens from the keyboard and maps the walk-through to the RFCs', async ({

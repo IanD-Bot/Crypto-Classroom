@@ -101,3 +101,27 @@ describe('layout', () => {
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
   });
 });
+
+describe('links to a heading inside a page', () => {
+  it('focuses the heading named by the fragment when the page is opened directly', () => {
+    renderAt('/tls#demo-6-heading');
+    expect(document.getElementById('demo-6-heading')).toHaveFocus();
+  });
+
+  it('moves focus to the demo when a visitor follows a link from the demo index', async () => {
+    const user = userEvent.setup();
+    renderAt('/demos');
+    await user.click(screen.getByRole('link', { name: 'Open Demo 6' }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'From SSL and TLS 1.0 to TLS 1.3' }),
+    ).toBeInTheDocument();
+    expect(document.getElementById('demo-6-heading')).toHaveFocus();
+  });
+
+  it('still moves focus to the page when the link has no fragment', async () => {
+    const user = userEvent.setup();
+    renderAt('/demos');
+    await user.click(screen.getByRole('link', { name: 'From SSL and TLS 1.0 to TLS 1.3' }));
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+});

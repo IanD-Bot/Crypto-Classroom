@@ -88,6 +88,7 @@ export function generateTinyModulus(): TinyModulus & TinyFactors {
  * This is feasible only because teaching moduli here are a few tens of bits.
  */
 export function factorTinyModulus(n: bigint): TinyFactors {
+  if (typeof n !== 'bigint') throw new TinyRsaError('The modulus must be a BigInt.');
   if (n < 2n) throw new TinyRsaError('The value is too small to be an RSA modulus.');
   if (bitLength(n) > MAX_MODULUS_BITS) {
     throw new TinyRsaError(
@@ -115,6 +116,11 @@ export function factorTinyModulus(n: bigint): TinyFactors {
   if (p * q !== n) throw new TinyRsaError('The division did not recover the original modulus.');
   if (!isPrime(p) || !isPrime(q)) {
     throw new TinyRsaError('This teaching factorizer only handles a product of two primes.');
+  }
+  if (p === q) {
+    throw new TinyRsaError(
+      'This value is the square of a prime. A real RSA modulus uses two different primes.',
+    );
   }
   return p < q ? { p, q } : { p: q, q: p };
 }

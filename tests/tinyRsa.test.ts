@@ -44,6 +44,20 @@ describe('tiny RSA teaching factorizer', () => {
     expect(() => factorTinyModulus(tooLarge)).toThrow(/at most 42 bits/i);
     expect(() => factorTinyModulus(KNOWN_TEACHING_MODULUS)).not.toThrow();
   });
+
+  it('rejects the square of a prime, because a real modulus uses two different primes', () => {
+    for (const square of [4n, 9n, 25n, 49n, 65537n * 65537n]) {
+      expect(() => factorTinyModulus(square)).toThrow(TinyRsaError);
+      expect(() => factorTinyModulus(square)).toThrow(/square of a prime/i);
+    }
+    expect(factorTinyModulus(15n)).toEqual({ p: 3n, q: 5n });
+  });
+
+  it('throws TinyRsaError, not TypeError, when the input is not a BigInt', () => {
+    for (const bad of [15, '15', null, undefined, {}]) {
+      expect(() => factorTinyModulus(bad as unknown as bigint)).toThrow(TinyRsaError);
+    }
+  });
 });
 
 describe('RSA size estimate table data', () => {
