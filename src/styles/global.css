@@ -257,15 +257,52 @@ meter {
   font-weight: 700;
 }
 
+/* "On this page": the h2 sections of the current page, indented under its nav entry. The
+   section being read is marked with aria-current="location", a stripe, and bold text, so the
+   mark does not rest on color alone. */
+.site-nav .site-subnav {
+  margin: 0.25rem 0 0.5rem 1.25rem;
+  padding: 0 0 0 0.25rem;
+  gap: 0;
+  border-left: 2px solid var(--color-border);
+}
+.site-nav .site-subnav a {
+  padding: 0.4rem 0.6rem;
+  border-left: 4px solid transparent;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.site-nav .site-subnav a[aria-current='location'] {
+  background: var(--color-nav-active-bg);
+  border-left-color: var(--color-accent);
+  color: var(--color-nav-active-text);
+  font-weight: 700;
+}
+
 .site-main {
   padding: 1.25rem 1rem 2rem;
+  min-width: 0;
+}
+/* The page uses the whole width of its column. Reading text keeps a comfortable line length;
+   tables and diagrams, which need room, may use up to the wide limit. */
+.site-main > * {
   max-width: 48rem;
+}
+.site-main > :is(.diagram, .estimate-table-wrap, .demo:has(.handshake-columns)) {
+  max-width: 80rem;
 }
 
 /* Scripted focus (the skip link, or a client-side navigation) does not match
    :focus-visible in current browsers, so the skip and route target uses :focus
    for a visible ring in both themes. */
-.site-main:focus {
+.site-main h2 {
+  /* Room above a heading reached from the sidebar, so its focus ring is not cut off at the
+     top of the window. */
+  scroll-margin-top: 1rem;
+}
+.site-main:focus,
+.site-main h2:focus {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -287,7 +324,7 @@ meter {
   }
   .site-body {
     display: grid;
-    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     align-items: start;
   }
   .site-nav,
@@ -303,7 +340,12 @@ meter {
     padding-top: 1rem;
   }
   .site-main {
-    padding: 2rem 2rem 3rem;
+    padding: 2rem 1.5rem 3rem;
+  }
+}
+@media (min-width: 72rem) {
+  .site-main {
+    padding-inline: 2rem;
   }
 }
 
@@ -430,10 +472,14 @@ meter {
   }
 }
 
-/* Topic-page diagrams. The flow is a wrapping row on a wide screen and a
-   stack on a narrow one. Arrow labels for the unused direction are hidden, so
-   each step is announced once in the caption and shown once visually. */
+/* Topic-page diagrams. A flow is step, arrow, step, arrow, step. By default (a narrow
+   container) it is a column with downward arrows. When the diagram has room for three steps
+   and two arrows on one line, it becomes a row that never wraps, with sideways arrows. The
+   switch follows the width of the diagram, not the window, because the sidebar takes room
+   from the page on a desktop. Each arrow is one box holding its label and its drawing, so a
+   label never separates from its arrow. */
 .diagram {
+  container-type: inline-size;
   margin: 1.5rem 0;
   padding: 1rem;
   background: var(--color-surface);
@@ -455,15 +501,15 @@ meter {
 }
 .diagram-flow {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  flex-wrap: nowrap;
   align-items: stretch;
-  justify-content: center;
-  gap: 0.35rem 0.5rem;
+  gap: 0.35rem;
 }
 .diagram-card {
-  flex: 1 1 10rem;
-  max-width: 16rem;
-  padding: 0.75rem 1rem;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0.75rem;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 8px;
@@ -477,13 +523,16 @@ meter {
   margin: 0;
   color: var(--color-text);
 }
-.diagram-arrow-wrap {
+.diagram-arrow {
+  flex: 0 0 auto;
+  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
+  padding: 0 0.25rem;
   color: var(--color-text-muted);
-  min-width: 7rem;
 }
 .diagram-arrow-label {
   font-size: 0.9rem;
@@ -492,39 +541,45 @@ meter {
   color: var(--color-text-muted);
 }
 .diagram-arrow-svg {
-  width: 4.5rem;
-  height: 1rem;
   stroke: var(--color-accent);
   stroke-width: 2;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.diagram-arrow-down .diagram-arrow-svg {
+.diagram-arrow-svg-right {
+  display: none;
+  width: 4.5rem;
+  height: 1rem;
+}
+.diagram-arrow-svg-down {
+  display: block;
   width: 1rem;
   height: 2.5rem;
 }
 
-/* Wide layout: hide the downward arrows. Narrow layout: stack the cards and
-   hide the sideways arrows. */
-.diagram-arrow-down {
-  display: none;
-}
-@media (max-width: 40rem) {
+/* Room for the row: three steps of at least 8rem and two 8rem arrows, with the gaps. */
+@container (min-width: 43rem) {
   .diagram-flow {
-    flex-direction: column;
+    flex-direction: row;
     align-items: stretch;
+    gap: 0.5rem;
   }
   .diagram-card {
-    max-width: none;
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 8rem;
   }
-  .diagram-arrow-right {
+  .diagram-arrow {
+    flex: 0 0 8rem;
+    width: 8rem;
+    /* A long word in a label (set in a wide font) widens the box rather than spilling out of it. */
+    min-width: min-content;
+  }
+  .diagram-arrow-svg-right {
+    display: block;
+  }
+  .diagram-arrow-svg-down {
     display: none;
-  }
-  .diagram-arrow-down {
-    display: flex;
-    min-width: 0;
   }
 }
 
@@ -550,15 +605,10 @@ meter {
 .type-grid {
   display: grid;
   gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
 .type-grid .diagram-card {
-  max-width: none;
   flex: none;
-}
-@media (min-width: 40rem) {
-  .type-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .demo {
@@ -630,11 +680,23 @@ meter {
   word-break: break-all;
 }
 
+/* The table keeps whole words: cells never break inside a word. Columns share the width, and
+   the first column (the modulus size) does not wrap at all. If a window is too narrow for the
+   table, the wrapper scrolls sideways (it is focusable and labeled, so the keyboard can scroll
+   it), and below the container width where four columns no longer fit, each row becomes a
+   stacked card instead. */
 .estimate-table-wrap {
+  container-type: inline-size;
   margin: 1rem 0;
+  overflow-x: auto;
+}
+.estimate-table-wrap:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .estimate-table {
   width: 100%;
+  min-width: 40rem;
   border-collapse: collapse;
   color: var(--color-text);
 }
@@ -651,7 +713,12 @@ meter {
   padding: 0.6rem 0.7rem;
   vertical-align: top;
   text-align: left;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.estimate-table th[scope='row'] {
+  white-space: nowrap;
+  min-width: 7rem;
 }
 .estimate-table thead th {
   background: var(--color-surface);
@@ -664,10 +731,13 @@ meter {
   margin: 0.5rem 0 0;
 }
 .estimate-table .estimate-cite a {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
-@media (max-width: 40rem) {
+@container (max-width: 39.99rem) {
+  .estimate-table {
+    min-width: 0;
+  }
   .estimate-table thead {
     position: absolute;
     width: 1px;
@@ -698,6 +768,7 @@ meter {
     background: var(--color-surface);
     border: 0;
     font-size: 1.05rem;
+    white-space: normal;
   }
   .estimate-table td {
     border: 0;

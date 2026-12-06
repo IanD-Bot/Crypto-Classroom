@@ -2,7 +2,7 @@
 
 A free educational website about encryption, certificates, TLS, and post-quantum cryptography. It is written so a non-technical reader can follow the main text, with expandable "Go deeper" sections for technical detail. Six in-browser demos use the Web Crypto API (and one clearly labeled toy RSA implementation for tiny keys). There is no server, no tracking, and no cookies.
 
-The planned public URL is [https://iand-bot.github.io/Crypto-Classroom/](https://iand-bot.github.io/Crypto-Classroom/). The site is not live yet: the deploy workflow is ready and GitHub Pages is switched off until the owner goes live (see [Build and test](docs/BUILD-AND-TEST.md)).
+The site is live at [https://iand-bot.github.io/Crypto-Classroom/](https://iand-bot.github.io/Crypto-Classroom/). GitHub Pages publishes it from `main` with the deploy workflow (see [Build and test](docs/BUILD-AND-TEST.md)).
 
 ## Status
 

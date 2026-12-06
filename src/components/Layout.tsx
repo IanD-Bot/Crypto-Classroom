@@ -1,10 +1,14 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { collectSections, publishSections, revealSection } from '../lib/pageSections';
+import { useActiveSection, usePageSections } from '../lib/useSections';
 import { SITE_DESCRIPTION, SITE_ROUTES, findRoute, routeDescription } from '../routes';
 import { REPO_URL } from '../site';
+import { SectionNav } from './SectionNav';
 
 export function Layout() {
   const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
   // The phone menu is open only for the page it was opened on, so navigating
   // anywhere (links, back button) closes it without an effect.
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
@@ -13,6 +17,28 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
   const navId = useId();
+  const sections = usePageSections();
+  const [activeSection, setActiveSection] = useActiveSection(sections);
+  // The section a click asked for. Showing it waits until the render that closes the phone menu
+  // has been drawn, because closing the menu moves the page.
+  const [revealRequest, setRevealRequest] = useState<{ id: string; count: number } | null>(null);
+  const currentPath = findRoute(pathname)?.path;
+
+  // List the page's h2 headings for the sidebar, and give each one an id. This runs before the
+  // effects below, so a link such as /tls#what-changed-in-tls-1-3-and-why-it-matters finds its
+  // target. The page's content is in the DOM by now, and it is scanned again if it changes (for
+  // example when a lazy part of the page arrives).
+  useLayoutEffect(() => {
+    const root = main.current;
+    if (!root) return;
+    publishSections(collectSections(root));
+    const observer = new MutationObserver(() => publishSections(collectSections(root)));
+    observer.observe(root, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      publishSections([]);
+    };
+  }, [pathname]);
 
   // After a client-side navigation, scroll to the top and move focus to the page
   // so keyboard and screen-reader users start at its top.
@@ -46,9 +72,25 @@ export function Layout() {
     }
     const target = document.getElementById(id);
     if (!target) return;
-    target.tabIndex = -1;
-    target.focus();
+    revealSection(target);
   }, [pathname, hash]);
+
+  // A click on an "On this page" entry: show the heading, move focus to it, close the phone
+  // menu, and keep the address in step so the section can be shared.
+  function goToSection(id: string, event: MouseEvent<HTMLAnchorElement>) {
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
+    navigate({ pathname, hash: `#${id}` }, { replace: hash === `#${id}` });
+    setRevealRequest((previous) => ({ id, count: (previous?.count ?? 0) + 1 }));
+    setActiveSection(id);
+    setOpenOnPath(null);
+  }
+
+  useEffect(() => {
+    if (!revealRequest) return;
+    const target = document.getElementById(revealRequest.id);
+    if (target) revealSection(target);
+  }, [revealRequest]);
 
   return (
     <>
@@ -89,6 +131,9 @@ export function Layout() {
                 <NavLink to={route.path} end>
                   {route.navLabel}
                 </NavLink>
+                {route.path === currentPath ? (
+                  <SectionNav sections={sections} activeId={activeSection} onSelect={goToSection} />
+                ) : null}
               </li>
             ))}
           </ul>

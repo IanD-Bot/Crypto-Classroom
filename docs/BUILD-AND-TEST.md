@@ -71,6 +71,12 @@ Playwright builds the site in `e2e` mode into `dist-e2e/`, serves it on `http://
 
 The `e2e` build also contains a `/_gallery` page that shows every shared component and form control so tests can check them. It is included only in development and in the `e2e` build. The production build (`npm run build`) does not contain it, and `scripts/check-dist.mjs` enforces that.
 
+Three specs cover the page width, the sidebar sections, and the diagrams:
+
+- `e2e/subnav.spec.ts`: the "On this page" list under the current nav entry on every page (entries match the page's h2 headings and link to stable ids), focus moving to the heading, the address and the marked entry, the phone menu closing, keyboard use, the skip link, a heading inside a closed "Go deeper," scrollspy, and axe with an entry marked.
+- `e2e/diagrams.spec.ts`: for every flow diagram at 360, 1024, 1280, 1440, and 1920 px wide, measures the real layout. Each arrow sits between its source and target box, in order; 1280 and wider is a row that does not wrap and 360 is a column with downward arrows; nothing overflows.
+- `e2e/layout-width.spec.ts`: on every page at 360, 1024, 1440, and 1920 px wide, the page does not scroll sideways, no word in a table cell, glossary entry, diagram box, handshake message, heading, or sidebar entry is broken across lines, and the content column uses the width it is given (reading text stops at 48rem; tables and diagrams go up to 80rem).
+
 Task 2 adds `e2e/task-2.spec.ts`, which smokes the home page and `/how-encryption-works` in all four projects: it checks the illustrations, keyboard use of "Go deeper," citation links, axe, and that body text, the illustration, and the open disclosure meet WCAG AA contrast.
 
 Task 3 adds `e2e/task-3.spec.ts`, which smokes `/types-and-uses` in all four projects and completes an AES-GCM password encrypt and decrypt round trip plus a wrong-password failure.
@@ -102,11 +108,11 @@ The full suite is `npm run lint`, `npm test`, `npm run build`, and `npm run test
 
 `.github/workflows/pages.yml` is the deploy workflow. It runs on pushes to `main` and by hand. It first asks the Pages API whether the site is set up to deploy from GitHub Actions. While Pages is off, the API answers 404 and the run ends green with a notice and deploys nothing. If Pages is on with a different source, it warns and deploys nothing. Any other API error fails the run. Only when the source is GitHub Actions does it lint, test, build, upload `dist/`, and deploy. The workflow never enables Pages and never changes repository settings.
 
-## GitHub Pages (not enabled yet)
+## GitHub Pages
 
-The planned public URL is `https://iand-bot.github.io/Crypto-Classroom/`. Pages is off in the repository settings and the deploy workflow is in place, so the only remaining go-live step is for the site owner to enable it.
+The site is live at `https://iand-bot.github.io/Crypto-Classroom/`. Pages Source is set to GitHub Actions, and the deploy workflow publishes `dist/` on every push to `main`. The steps below are how the owner turned it on, and how to turn it off again.
 
-### Go-live steps (owner only)
+### Go-live steps (done; owner only)
 
 1. Merge the open Task PRs (#10 and the Task 11 PR) into `main`, so `main` has the final site and the deploy workflow.
 2. In the repository, open Settings, then Pages, and set Source to **GitHub Actions**. Nothing else on that page needs to change.

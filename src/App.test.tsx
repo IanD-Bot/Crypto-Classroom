@@ -1,7 +1,7 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { SITE_DESCRIPTION, SITE_ROUTES, routeDescription } from './routes';
 
@@ -127,7 +127,10 @@ describe('layout', () => {
   it('has a nav link for every route and marks the current one', () => {
     renderAt('/tls');
     const nav = screen.getByRole('navigation', { name: 'Topics' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(SITE_ROUTES.length);
+    const topLevel = within(nav)
+      .getAllByRole('link')
+      .filter((link) => !link.closest('.site-subnav'));
+    expect(topLevel).toHaveLength(SITE_ROUTES.length);
     expect(within(nav).getByRole('link', { name: 'SSL to TLS 1.3' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -198,5 +201,173 @@ describe('links to a heading inside a page', () => {
     renderAt('/demos');
     await user.click(screen.getByRole('link', { name: 'From SSL and TLS 1.0 to TLS 1.3' }));
     expect(screen.getByRole('main')).toHaveFocus();
+  });
+});
+
+describe('On this page (sidebar sections)', () => {
+  const sectionsOf = () =>
+    within(screen.getByRole('navigation', { name: 'Topics' })).getByRole('list', {
+      name: 'On this page',
+    });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('lists the h2 headings of the current page under its nav entry, and no other page', () => {
+    renderAt('/public-and-private-keys');
+    const nav = screen.getByRole('navigation', { name: 'Topics' });
+    const entry = within(nav)
+      .getByRole('link', { name: 'Public and private keys' })
+      .closest('li') as HTMLElement;
+    expect(entry).toContainElement(sectionsOf());
+    expect(within(nav).getAllByRole('list', { name: 'On this page' })).toHaveLength(1);
+
+    const headings = within(screen.getByRole('main'))
+      .getAllByRole('heading', { level: 2 })
+      .map((h) => h.textContent);
+    expect(
+      within(sectionsOf())
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(headings);
+    expect(headings).toContain('Demo: sign with a private key, verify with a public key');
+  });
+
+  it('links each entry to a heading that has that id, and keeps the ids the demos already use', () => {
+    renderAt('/public-and-private-keys');
+    const main = screen.getByRole('main');
+    const links = within(sectionsOf()).getAllByRole('link');
+    const ids = links.map((a) => (a.getAttribute('href') ?? '').slice(1));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const [index, link] of links.entries()) {
+      const heading = main.querySelector(`[id="${ids[index]}"]`);
+      expect(heading?.tagName).toBe('H2');
+      expect(heading).toHaveTextContent(link.textContent ?? '');
+    }
+    expect(
+      within(sectionsOf()).getByRole('link', {
+        name: 'Demo: sign with a private key, verify with a public key',
+      }),
+    ).toHaveAttribute('href', '#demo-3-heading');
+    expect(within(sectionsOf()).getByRole('link', { name: 'What a key pair is' })).toHaveAttribute(
+      'href',
+      '#what-a-key-pair-is',
+    );
+  });
+
+  it.each(SITE_ROUTES.map((r) => r.path))('%s lists its sections', (path) => {
+    renderAt(path);
+    const count = within(screen.getByRole('main')).getAllByRole('heading', { level: 2 }).length;
+    expect(within(sectionsOf()).getAllByRole('link')).toHaveLength(count);
+  });
+
+  it('moves focus to the heading when an entry is activated with the keyboard', async () => {
+    const user = userEvent.setup();
+    renderAt('/public-and-private-keys');
+    const link = within(sectionsOf()).getByRole('link', {
+      name: 'Demo: sign with a private key, verify with a public key',
+    });
+    link.focus();
+    await user.keyboard('{Enter}');
+    expect(document.getElementById('demo-3-heading')).toHaveFocus();
+    expect(link).toHaveAttribute('aria-current', 'location');
+  });
+
+  it('opens a closed Go deeper that holds the heading', async () => {
+    const user = userEvent.setup();
+    renderAt('/ml-dsa');
+    const link = within(sectionsOf()).getByRole('link', {
+      name: 'Module-LWE, module-SIS, and hash-based signatures',
+    });
+    const heading = document.getElementById(link.getAttribute('href')?.slice(1) ?? '');
+    expect(heading?.closest('details')).not.toHaveAttribute('open');
+    await user.click(link);
+    expect(heading?.closest('details')).toHaveAttribute('open');
+    expect(heading).toHaveFocus();
+  });
+
+  it('closes the phone menu after an entry is chosen', async () => {
+    const user = userEvent.setup();
+    renderAt('/public-and-private-keys');
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await user.click(within(sectionsOf()).getByRole('link', { name: 'What a key pair is' }));
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('what-a-key-pair-is')).toHaveFocus();
+  });
+
+  it('opens a page at a section named in the address and marks it', () => {
+    renderAt('/public-and-private-keys#demo-3-heading');
+    expect(document.getElementById('demo-3-heading')).toHaveFocus();
+  });
+
+  it('marks the section being read as the page scrolls (scrollspy)', async () => {
+    let report: () => void = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: () => void) {
+          report = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    // jsdom has no layout: give each heading a position, and say which are on screen.
+    window.innerHeight = 800;
+    let scrolled = 0;
+    const tops = new Map<string, number>();
+    const spy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        const top = (tops.get(this.id) ?? 5000) - scrolled;
+        return {
+          top,
+          bottom: top + 30,
+          left: 0,
+          right: 100,
+          width: 100,
+          height: 30,
+          x: 0,
+          y: top,
+          toJSON() {},
+        };
+      });
+    const rects = vi
+      .spyOn(HTMLElement.prototype, 'getClientRects')
+      .mockImplementation(() => [{}] as unknown as DOMRectList);
+    try {
+      renderAt('/public-and-private-keys');
+      const links = within(sectionsOf()).getAllByRole('link');
+      const ids = links.map((a) => (a.getAttribute('href') ?? '').slice(1));
+      ids.forEach((id, i) => tops.set(id, 600 + i * 1000));
+
+      const current = () =>
+        links
+          .filter((a) => a.getAttribute('aria-current') === 'location')
+          .map((a) => a.textContent);
+
+      // Above the first heading: nothing is marked.
+      act(() => report());
+      expect(current()).toEqual([]);
+
+      // Each heading, once scrolled to the upper part of the window, becomes the marked one.
+      for (const [i, link] of links.entries()) {
+        scrolled = 600 + i * 1000 - 100;
+        act(() => report());
+        expect(current()).toEqual([link.textContent]);
+      }
+      // Scrolling back up marks the earlier section again.
+      scrolled = 600 + 1000 - 100;
+      act(() => report());
+      expect(current()).toEqual([links[1]?.textContent]);
+    } finally {
+      spy.mockRestore();
+      rects.mockRestore();
+    }
   });
 });

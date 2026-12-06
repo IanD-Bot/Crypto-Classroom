@@ -69,7 +69,10 @@ describe('the per-route static pages written at build time', () => {
     expect(indexHtml).toContain(
       'content="https://iand-bot.github.io/Crypto-Classroom/social-preview.png"',
     );
-    expect(indexHtml).toContain('href="%BASE_URL%favicon.svg"');
+    // A root-relative path to a file in public/: Vite adds the base path itself, once, in dev and
+    // in the build. A hand-written %BASE_URL% gets the base added a second time in dev.
+    expect(indexHtml).toContain('href="/favicon.svg"');
+    expect(indexHtml).not.toContain('%BASE_URL%');
     expect(indexHtml).toContain('name="twitter:card" content="summary_large_image"');
   });
 });
