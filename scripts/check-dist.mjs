@@ -13,6 +13,8 @@ import {
 } from './pages.mjs';
 
 const outDir = process.argv[2] ?? 'dist';
+// The favicon link as it must appear in every page: the base path, once, then the file name.
+const FAVICON_LINK = 'href="/Crypto-Classroom/favicon.svg"';
 const problems = [];
 
 function files(dir) {
@@ -57,6 +59,7 @@ if (existsSync(join(outDir, 'index.html'))) {
     }
     if (!html.includes(`content="${urlForRoute(route)}"`))
       problems.push(`${page} has the wrong og:url`);
+    if (!html.includes(FAVICON_LINK)) problems.push(`${page} has the wrong favicon link`);
   }
 }
 if (existsSync(join(outDir, '404.html'))) {
@@ -66,6 +69,7 @@ if (existsSync(join(outDir, '404.html'))) {
   }
   if (!html.includes(`<title>${NOT_FOUND_TITLE}</title>`))
     problems.push('404.html has the wrong <title>');
+  if (!html.includes(FAVICON_LINK)) problems.push('404.html has the wrong favicon link');
 }
 
 for (const path of files(outDir).filter((p) => /\.(js|css|html)$/.test(p))) {

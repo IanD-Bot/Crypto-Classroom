@@ -104,7 +104,12 @@ test.describe('Task 8: Post-quantum cryptography and harvest now, decrypt later'
     await expect(
       page.getByRole('heading', { name: 'Shor’s algorithm, in plain language' }),
     ).toBeVisible();
-    await expect(page.getByText(/harvest now, decrypt later/i).first()).toBeVisible();
+    await expect(
+      page
+        .getByRole('main')
+        .getByText(/harvest now, decrypt later/i)
+        .first(),
+    ).toBeVisible();
     await expect(page.getByText(/No one knows that year|no one knows when/i).first()).toBeVisible();
     await expect(page.getByText(/few years to a few decades/i).first()).toBeVisible();
     await expect(

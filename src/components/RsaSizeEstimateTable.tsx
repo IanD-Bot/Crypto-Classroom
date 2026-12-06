@@ -20,7 +20,12 @@ function FigureCell({ figure }: { figure: CitedFigure }) {
 
 export function RsaSizeEstimateTable({ rows = RSA_SIZE_ROWS }: { rows?: readonly RsaSizeRow[] }) {
   return (
-    <div className="estimate-table-wrap">
+    <div
+      className="estimate-table-wrap"
+      role="region"
+      aria-label="RSA key size estimates (scrolls sideways if the window is narrow)"
+      tabIndex={0}
+    >
       <table className="estimate-table">
         <caption>
           Published estimates and current NIST status for 1024-, 2048-, 3072-, and 4096-bit RSA.

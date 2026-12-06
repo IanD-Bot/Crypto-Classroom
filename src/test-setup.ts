@@ -4,6 +4,7 @@ import { afterEach } from 'vitest';
 
 // jsdom does not implement scrolling.
 window.scrollTo = () => {};
+Element.prototype.scrollIntoView = () => {};
 
 afterEach(() => {
   cleanup();
