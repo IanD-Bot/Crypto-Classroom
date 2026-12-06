@@ -558,8 +558,8 @@ meter {
   height: 2.5rem;
 }
 
-/* Room for the row: three steps of at least 9rem and two 6rem arrows, with the gaps. */
-@container (min-width: 41rem) {
+/* Room for the row: three steps of at least 8rem and two 8rem arrows, with the gaps. */
+@container (min-width: 43rem) {
   .diagram-flow {
     flex-direction: row;
     align-items: stretch;
@@ -567,11 +567,13 @@ meter {
   }
   .diagram-card {
     flex: 1 1 0;
-    min-width: 9rem;
+    min-width: 8rem;
   }
   .diagram-arrow {
-    flex: 0 0 6rem;
-    width: 6rem;
+    flex: 0 0 8rem;
+    width: 8rem;
+    /* A long word in a label (set in a wide font) widens the box rather than spilling out of it. */
+    min-width: min-content;
   }
   .diagram-arrow-svg-right {
     display: block;

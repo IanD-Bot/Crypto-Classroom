@@ -181,4 +181,34 @@ test.describe('flow diagrams', () => {
       for (const overshoot of result.cards) expect(overshoot).toBeLessThanOrEqual(1);
     }
   });
+
+  // Fonts differ between machines (CI has wider ones than a laptop). A very wide font must make the
+  // arrow box wider, not let a label spill out of it or past the figure.
+  test('arrow labels stay inside their arrow boxes in a wide font', async ({ page }) => {
+    for (const path of DIAGRAM_PAGES.map((p) => p.path)) {
+      for (const width of [360, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await page.addStyleTag({ content: '* { font-family: monospace !important; }' });
+        const result = await page.locator('.diagram-arrow').evaluateAll((arrows) =>
+          arrows.map((arrow) => {
+            const label = arrow.querySelector('.diagram-arrow-label')!;
+            const a = arrow.getBoundingClientRect();
+            const l = label.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const t = range.getBoundingClientRect();
+            return {
+              left: Math.min(l.left, t.left) - a.left,
+              right: a.right - Math.max(l.right, t.right),
+            };
+          }),
+        );
+        for (const r of result) {
+          expect(r.left).toBeGreaterThanOrEqual(-1);
+          expect(r.right).toBeGreaterThanOrEqual(-1);
+        }
+      }
+    }
+  });
 });
